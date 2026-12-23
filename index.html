@@ -1337,6 +1337,7 @@ html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-th
 html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .qcard-ribbon .qr-s i{background:var(--chip)!important}
 html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) #wrPlayTag:not(#_){color:#fff!important;-webkit-text-fill-color:#fff}
 html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) #keyDel:not(#_){color:#7d0f22!important}
+.dc-word-head{flex-wrap:wrap}.dc-word-main{flex:1 1 100%}.dc-word-title{overflow-wrap:break-word}
 </style>
 </head>
 <body>
@@ -4301,6 +4302,24 @@ function stopDictAudio(){
 function playDictAudio(url, word){
   stopDictAudio();
   const trySpeech = () => {
+    // Telegram ichida telefon ovozi ishlamaydi: Gemini ovozi
+    if(word && (window.Telegram?.WebApp?.initData || !window.speechSynthesis)){
+      const c = audioCtx(); if(c) c.resume();
+      // avval bepul onlayn ovoz (Gemini limitini sarflamaydi), bo'lmasa Gemini
+      const y = new Audio('https://dict.youdao.com/dictvoice?type=2&audio=' + encodeURIComponent(word));
+      DC.audioEl = y;
+      let used = false;
+      const gem = () => { if(used || DC.audioEl !== y) return; used = true;
+      toast('Ovoz tayyorlanmoqda...');
+      geminiClip(String(word)).then(buf => {
+        if(!buf){ toast('Ovoz: ' + voiceWhy); return; }
+        const src = c.createBufferSource(); src.buffer = buf; src.connect(c.destination); src.start();
+      }).catch(e => toast('Ovoz: ' + e.message));
+      };
+      y.onerror = gem;
+      const p = y.play(); if(p && p.catch) p.catch(gem);
+      return;
+    }
     if(!window.speechSynthesis || !word){
       toast("Talaffuz audiosi topilmadi");
       return;
@@ -4587,8 +4606,9 @@ function renderDictResult(entry){
   };
 
   uzBox.append(uzRow, uzNote, saveMainBtn);
-  card.append(uzBox);
+  head.after(uzBox); // o'zbekcha ma'no so'z tagida
   wrap.append(card);
+  if(!uzIn.value && getKey()) aiBtn.click(); // o'zbekcha ma'no avtomatik
 }
 
 async function lookupDictWord(rawWord){
