@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js" defer></script>
 
 <style>
 :root{
@@ -473,12 +473,12 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .dtab{
   border:0;background:transparent;border-radius:22px;padding:7px 1px 6px;min-width:0;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  color:#d8d0bc;font-size:10px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  color:#d8d0bc;font-size:11px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   transition:background .18s,color .18s;
 }
 .dtab[data-tab="dict"].on{background:rgba(99,178,255,.20);color:var(--elec-ice)}
 .dtab[data-tab="written"].on{background:rgba(66,224,150,.18);color:#9bf7cb}
-@media (max-width:375px){.dtab{font-size:9px;letter-spacing:-.02em}}
+@media (max-width:375px){.dtab{font-size:11px;letter-spacing:-.02em}}
 .dtab .dicon{height:28px;display:grid;place-items:center}
 .dtab.on{background:rgba(234,185,73,.18);color:var(--gold2)}
 .dtab[data-tab="tutor"].on{background:rgba(248,200,72,.22);color:#ffe793}
@@ -748,7 +748,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
   overflow:hidden;display:flex;flex-direction:column;
 }
 .bp-ruler-left span{
-  flex:none;height:56px;width:100%;font-size:8.5px;font-weight:700;color:rgba(210,232,255,.68);
+  flex:none;height:56px;width:100%;font-size:10px;font-weight:700;color:rgba(210,232,255,.68);
   padding:2px 0 0 3px;border-top:1px solid rgba(185,216,255,.42);position:relative;
 }
 .bp-ruler-left span::after{
@@ -947,23 +947,23 @@ button{font-family:inherit;color:inherit;cursor:pointer}
   *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) body{background:linear-gradient(160deg,#fff,#e9eef7) fixed;color:var(--tx)}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.card,.drop,.lib-card,.dock,.opt){background:var(--card)!important;color:var(--tx)!important;border-color:var(--line)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.lib-card,.drop,.card,.dock) :not(.primary){color:var(--tx)!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.lib-card,.card) button{background:var(--chip)!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .dock .on{background:linear-gradient(180deg,var(--a1),var(--a2))!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(input,textarea,select){background:#fff!important;color:#1d2233!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .modal>div{background:#fbfcfe!important;color:#1d2233!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .modal>div :is(p,label,h2,h3,b,span,small){color:#1d2233!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]):not(.hasbg) .flins-backdrop{display:none!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .flins-backdrop .vignette{background:rgba(255,255,255,.6)}
+html:is([data-theme="pearl"]) body{background:linear-gradient(160deg,#fff,#e9eef7) fixed;color:var(--tx)}
+html:is([data-theme="pearl"]) :is(.card,.drop,.lib-card,.dock,.opt){background:var(--card)!important;color:var(--tx)!important;border-color:var(--line)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+html:is([data-theme="pearl"]) :is(.lib-card,.drop,.card,.dock) :not(.primary){color:var(--tx)!important}
+html:is([data-theme="pearl"]) :is(.lib-card,.card) button{background:var(--chip)!important}
+html:is([data-theme="pearl"]) .dock .on{background:linear-gradient(180deg,var(--a1),var(--a2))!important}
+html:is([data-theme="pearl"]) :is(input,textarea,select){background:#fff!important;color:#1d2233!important}
+html:is([data-theme="pearl"]) .modal>div{background:#fbfcfe!important;color:#1d2233!important}
+html:is([data-theme="pearl"]) .modal>div :is(p,label,h2,h3,b,span,small){color:#1d2233!important}
+html:is([data-theme="pearl"]):not(.hasbg) .flins-backdrop{display:none!important}
+html:is([data-theme="pearl"]) .flins-backdrop .vignette{background:rgba(255,255,255,.6)}
 
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.lib-inner,.qcard,.play-btn,.zap-btn,.more-btn,.fchip,.icon-btn,.exit-btn,.theme-mini-btn){background:var(--card)!important;color:#1d2233!important;border-color:var(--line)!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .fchip.on{background:linear-gradient(180deg,var(--a1),var(--a2))!important;color:var(--aTx)!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.lib-inner,.qcard,.quiz-tag,.fchip,.exit-btn) *{color:#1d2233!important;text-shadow:none!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .top-title{background:none!important;-webkit-text-fill-color:#1d2233;color:#1d2233!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.quiz-tag,#qCount,#qScore){color:#1d2233!important;text-shadow:none!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .icon-btn svg{color:var(--ink)!important;stroke:var(--ink)!important}
+html:is([data-theme="pearl"]) :is(.lib-inner,.qcard,.play-btn,.zap-btn,.more-btn,.fchip,.icon-btn,.exit-btn,.theme-mini-btn){background:var(--card)!important;color:#1d2233!important;border-color:var(--line)!important}
+html:is([data-theme="pearl"]) .fchip.on{background:linear-gradient(180deg,var(--a1),var(--a2))!important;color:var(--aTx)!important}
+html:is([data-theme="pearl"]) :is(.lib-inner,.qcard,.quiz-tag,.fchip,.exit-btn) *{color:#1d2233!important;text-shadow:none!important}
+html:is([data-theme="pearl"]) .top-title{background:none!important;-webkit-text-fill-color:#1d2233;color:#1d2233!important}
+html:is([data-theme="pearl"]) :is(.quiz-tag,#qCount,#qScore){color:#1d2233!important;text-shadow:none!important}
+html:is([data-theme="pearl"]) .icon-btn svg{color:var(--ink)!important;stroke:var(--ink)!important}
 
 /* ---------- Smart Dictionary & Flashcards (Lug'at) ---------- */
 .dc-search-row{display:flex;gap:8px;align-items:center}
@@ -1098,19 +1098,19 @@ html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-th
 .dc-field label{display:block;font-size:12px;font-weight:700;color:var(--mu);margin-bottom:5px}
 
 /* Pearl & Sapphire overrides for Dictionary */
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .dc-item,
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .dc-fc-face{background:var(--card)!important;color:#1d2233!important;border-color:var(--line)!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.dc-word-title,.dc-item-w,.dc-fc-word,.dc-fc-uz,.dc-item-uz,.dc-def-txt){color:#1d2233!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.dc-phon,.dc-item-ex,.dc-ex-txt,.dc-item-def){color:#3c465e!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.dc-audio-btn,.dc-save-ico,.dc-ai-btn,.dc-rchip,.dc-syn,.dc-pill,.dc-link){background:var(--chip)!important;color:var(--ink)!important;border-color:var(--line)!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.dc-save-ico.saved,.dc-pill.ok,.dc-fc-nav .btn.ok-btn){background:#e1f8ed!important;color:#0e5a36!important;border-color:#26a76c!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .dc-pill.del{background:#ffe8ec!important;color:#9d1d2f!important;border-color:#df5367!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .dc-fc-nav .btn.rep-btn{background:#fff1d6!important;color:#7a4700!important;border-color:#d8972b!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .dc-search-btn{background:linear-gradient(180deg,var(--a1),var(--a2))!important;color:var(--aTx)!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .dc-ai-btn .dc-spin{border-color:var(--line);border-top-color:var(--ink)}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .dc-uz-note{color:#0e5a36!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .dc-uz-note.err{color:#9d1d2f!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .dtab[data-tab="dict"].on{background:linear-gradient(180deg,var(--a1),var(--a2))!important;color:var(--aTx)!important}
+html:is([data-theme="pearl"]) .dc-item,
+html:is([data-theme="pearl"]) .dc-fc-face{background:var(--card)!important;color:#1d2233!important;border-color:var(--line)!important}
+html:is([data-theme="pearl"]) :is(.dc-word-title,.dc-item-w,.dc-fc-word,.dc-fc-uz,.dc-item-uz,.dc-def-txt){color:#1d2233!important}
+html:is([data-theme="pearl"]) :is(.dc-phon,.dc-item-ex,.dc-ex-txt,.dc-item-def){color:#3c465e!important}
+html:is([data-theme="pearl"]) :is(.dc-audio-btn,.dc-save-ico,.dc-ai-btn,.dc-rchip,.dc-syn,.dc-pill,.dc-link){background:var(--chip)!important;color:var(--ink)!important;border-color:var(--line)!important}
+html:is([data-theme="pearl"]) :is(.dc-save-ico.saved,.dc-pill.ok,.dc-fc-nav .btn.ok-btn){background:#e1f8ed!important;color:#0e5a36!important;border-color:#26a76c!important}
+html:is([data-theme="pearl"]) .dc-pill.del{background:#ffe8ec!important;color:#9d1d2f!important;border-color:#df5367!important}
+html:is([data-theme="pearl"]) .dc-fc-nav .btn.rep-btn{background:#fff1d6!important;color:#7a4700!important;border-color:#d8972b!important}
+html:is([data-theme="pearl"]) .dc-search-btn{background:linear-gradient(180deg,var(--a1),var(--a2))!important;color:var(--aTx)!important}
+html:is([data-theme="pearl"]) .dc-ai-btn .dc-spin{border-color:var(--line);border-top-color:var(--ink)}
+html:is([data-theme="pearl"]) .dc-uz-note{color:#0e5a36!important}
+html:is([data-theme="pearl"]) .dc-uz-note.err{color:#9d1d2f!important}
+html:is([data-theme="pearl"]) .dtab[data-tab="dict"].on{background:linear-gradient(180deg,var(--a1),var(--a2))!important;color:var(--aTx)!important}
 
 
 /* ---------- Written Work (Yozma ish) ---------- */
@@ -1278,19 +1278,19 @@ html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-th
 .wr-ed-grid3{display:grid;grid-template-columns:1fr 82px 72px;gap:7px}
 
 /* Pearl & Sapphire overrides for Written Work */
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .dtab[data-tab="written"].on{background:linear-gradient(180deg,var(--a1),var(--a2))!important;color:var(--aTx)!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.wr-step-card,.wr-eval-card,.wr-mis-card,.wr-prev-item,.wr-eval-step,.wr-model-det){background:rgba(255,255,255,.88)!important;color:#1d2233!important;border-color:var(--line)!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.wr-step-title,.wr-mis-prompt,.wr-eval-step p,.wr-step-guide,.wr-model-det,.wr-model-det summary){color:#1d2233!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.wr-in,.wr-ta,.wr-ta.exam){background:#fff!important;color:#1d2233!important;border-color:var(--line)!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.wr-badge,.wr-kw,.wr-btn-sm,.wr-mode-pill,.wr-step-pts){background:var(--chip)!important;color:#523700!important;border-color:var(--line)!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.wr-badge.ok,.wr-kw.ok,.wr-btn-sm.ok,.wr-math-box.ok,.wr-improved){background:#e1f8ed!important;color:#0e5a36!important;border-color:#26a76c!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.wr-badge.bad,.wr-kw.miss,.wr-btn-sm.del,.wr-math-box.bad){background:#ffe8ec!important;color:#9d1d2f!important;border-color:#df5367!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.wr-badge.warn,.wr-warn-banner){background:#fff2d6!important;color:#7a4700!important;border-color:#d8972b!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.wr-warn-banner button,.wr-exam-btn,.wr-btn-sm.exam){background:#e6f1ff!important;color:#0f3a75!important;border-color:#5393e0!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .wr-mis-err,html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .wr-err-list{color:#9d1d2f!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .wr-mode-btn{background:#fff!important;color:#3b4459!important;border-color:var(--line)!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .wr-mode-btn.on{background:linear-gradient(180deg,var(--a1),var(--a2))!important;color:var(--aTx)!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .wr-math-box{background:#eaf3ff!important;color:#143b70!important;border-color:#6ea3e6!important}
+html:is([data-theme="pearl"]) .dtab[data-tab="written"].on{background:linear-gradient(180deg,var(--a1),var(--a2))!important;color:var(--aTx)!important}
+html:is([data-theme="pearl"]) :is(.wr-step-card,.wr-eval-card,.wr-mis-card,.wr-prev-item,.wr-eval-step,.wr-model-det){background:rgba(255,255,255,.88)!important;color:#1d2233!important;border-color:var(--line)!important}
+html:is([data-theme="pearl"]) :is(.wr-step-title,.wr-mis-prompt,.wr-eval-step p,.wr-step-guide,.wr-model-det,.wr-model-det summary){color:#1d2233!important}
+html:is([data-theme="pearl"]) :is(.wr-in,.wr-ta,.wr-ta.exam){background:#fff!important;color:#1d2233!important;border-color:var(--line)!important}
+html:is([data-theme="pearl"]) :is(.wr-badge,.wr-kw,.wr-btn-sm,.wr-mode-pill,.wr-step-pts){background:var(--chip)!important;color:#523700!important;border-color:var(--line)!important}
+html:is([data-theme="pearl"]) :is(.wr-badge.ok,.wr-kw.ok,.wr-btn-sm.ok,.wr-math-box.ok,.wr-improved){background:#e1f8ed!important;color:#0e5a36!important;border-color:#26a76c!important}
+html:is([data-theme="pearl"]) :is(.wr-badge.bad,.wr-kw.miss,.wr-btn-sm.del,.wr-math-box.bad){background:#ffe8ec!important;color:#9d1d2f!important;border-color:#df5367!important}
+html:is([data-theme="pearl"]) :is(.wr-badge.warn,.wr-warn-banner){background:#fff2d6!important;color:#7a4700!important;border-color:#d8972b!important}
+html:is([data-theme="pearl"]) :is(.wr-warn-banner button,.wr-exam-btn,.wr-btn-sm.exam){background:#e6f1ff!important;color:#0f3a75!important;border-color:#5393e0!important}
+html:is([data-theme="pearl"]) .wr-mis-err,html:is([data-theme="pearl"]) .wr-err-list{color:#9d1d2f!important}
+html:is([data-theme="pearl"]) .wr-mode-btn{background:#fff!important;color:#3b4459!important;border-color:var(--line)!important}
+html:is([data-theme="pearl"]) .wr-mode-btn.on{background:linear-gradient(180deg,var(--a1),var(--a2))!important;color:var(--aTx)!important}
+html:is([data-theme="pearl"]) .wr-math-box{background:#eaf3ff!important;color:#143b70!important;border-color:#6ea3e6!important}
 
 #settings, #settings *{box-sizing:border-box;min-width:0;max-width:100%}
 #settings>div{overflow-x:hidden}
@@ -1299,45 +1299,241 @@ html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-th
 :where(button,input,select,textarea){color:inherit}
 :where(select,option){background:var(--s1);color:var(--tx)}
 html[data-theme="pearl"]{--bg:#eaf0ff;--bg2:#eaf0ff;--s1:#fff;--s2:#eef1fb;--s3:#eef1fb;--tx:#141a33;--mu:#414a6b;--a1:#4b64e8;--a2:#3347c4;--aTx:#fff;--ink:#28379c;--card:rgba(255,255,255,.42);--chip:rgba(255,255,255,.6);--line:rgba(255,255,255,.85);--line-soft:rgba(255,255,255,.85);--gold:#28379c;--gold2:#28379c;--gold-mid:#3347c4;--gold-deep:#28379c;--gold-glow:transparent;--elec-ice:#28379c}
-html[data-theme="nordic"]{--bg:#e9ede6;--bg2:#e9ede6;--s1:#fff;--s2:#dfe5dc;--s3:#dfe5dc;--tx:#26302b;--mu:#536058;--a1:#527261;--a2:#3f5c4d;--aTx:#fff;--ink:#35503f;--card:#fbfcf9;--chip:#e3eae2;--line:#cbd4c9;--line-soft:#cbd4c9;--gold:#35503f;--gold2:#35503f;--gold-mid:#3f5c4d;--gold-deep:#35503f;--gold-glow:transparent;--elec-ice:#35503f}
-html[data-theme="swiss"]{--bg:#ffffff;--bg2:#ffffff;--s1:#fff;--s2:#f1f1f1;--s3:#f1f1f1;--tx:#000;--mu:#333;--a1:#d7141a;--a2:#d7141a;--aTx:#fff;--ink:#b80f14;--card:#fff;--chip:#f1f1f1;--line:#000;--line-soft:#000;--gold:#b80f14;--gold2:#b80f14;--gold-mid:#d7141a;--gold-deep:#b80f14;--gold-glow:transparent;--elec-ice:#b80f14}
-html[data-theme="journal"]{--bg:#f3ecdf;--bg2:#f3ecdf;--s1:#fff;--s2:#ece2d0;--s3:#ece2d0;--tx:#2a1d1a;--mu:#5f4d47;--a1:#7a1f33;--a2:#5e1526;--aTx:#fff;--ink:#6b182b;--card:#fffaf0;--chip:#efe4d1;--line:#bfae96;--line-soft:#bfae96;--gold:#6b182b;--gold2:#6b182b;--gold-mid:#5e1526;--gold-deep:#6b182b;--gold-glow:transparent;--elec-ice:#6b182b}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]){color-scheme:light}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) body{background:var(--bg) fixed;color:var(--tx)}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.chip.on,.btn.primary,.fchip.on,.ed-btns .mini.save,.bp-send,.bp-next-bar,.dc-search-btn,.wr-mode-btn.on){background:linear-gradient(180deg,var(--a1),var(--a2))!important;color:var(--aTx)!important;box-shadow:none}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .btn.primary *{color:var(--aTx)!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.brand h1,.top-title,.result .big,.wr-score-big){background:none!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.wr-step-card,.wr-eval-card,.wr-mis-card,.wr-prev-item){background:var(--card)!important;color:var(--tx)!important;border-color:var(--line)!important}
+
+
+
+html:is([data-theme="pearl"]){color-scheme:light}
+html:is([data-theme="pearl"]) body{background:var(--bg) fixed;color:var(--tx)}
+html:is([data-theme="pearl"]) :is(.chip.on,.btn.primary,.fchip.on,.ed-btns .mini.save,.bp-send,.bp-next-bar,.dc-search-btn,.wr-mode-btn.on){background:linear-gradient(180deg,var(--a1),var(--a2))!important;color:var(--aTx)!important;box-shadow:none}
+html:is([data-theme="pearl"]) .btn.primary *{color:var(--aTx)!important}
+html:is([data-theme="pearl"]) :is(.brand h1,.top-title,.result .big,.wr-score-big){background:none!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important}
+html:is([data-theme="pearl"]) :is(.wr-step-card,.wr-eval-card,.wr-mis-card,.wr-prev-item){background:var(--card)!important;color:var(--tx)!important;border-color:var(--line)!important}
 html[data-theme="pearl"] body{background:radial-gradient(circle at 12% 12%,#ffb3d1 0,transparent 38%),radial-gradient(circle at 88% 22%,#9fd8ff 0,transparent 42%),radial-gradient(circle at 25% 85%,#b9a7ff 0,transparent 45%),radial-gradient(circle at 85% 90%,#a8f0d4 0,transparent 40%),#eaf0ff fixed}
 html[data-theme="pearl"] :is(.card,.drop,.lib-card,.dock,.opt,.qcard,.lib-inner,.wr-step-card,.wr-eval-card,.wr-mis-card,.wr-prev-item){background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.22))!important;backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.85)!important;border-radius:24px;box-shadow:0 10px 32px rgba(60,70,140,.16),inset 0 1px 0 #fff!important}
 html[data-theme="pearl"] .modal>div{background:rgba(248,250,255,.82)!important;backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%)}
-html[data-theme="nordic"] :is(.card,.drop,.lib-card,.dock,.opt,.qcard,.modal>div){background:var(--card)!important;backdrop-filter:none;border-color:var(--line)!important;border-radius:26px!important;box-shadow:0 2px 10px rgba(40,60,45,.07)!important}
-html[data-theme="swiss"] :is(.card,.drop,.lib-card,.dock,.opt,.qcard,.modal>div){background:var(--card)!important;backdrop-filter:none;border-color:var(--line)!important;border-radius:0px!important;box-shadow:none!important;border-width:2px!important}
-html[data-theme="swiss"] :is(body,button,input,select,textarea,h1,h2,h3,.top-title){font-family:Helvetica,Arial,sans-serif!important}
-html[data-theme="journal"] :is(.card,.drop,.lib-card,.dock,.opt,.qcard,.modal>div){background:var(--card)!important;backdrop-filter:none;border-color:var(--line)!important;border-radius:4px!important;box-shadow:3px 3px 0 #d8c9ae!important}
-html[data-theme="journal"] :is(body,button,input,select,textarea,h1,h2,h3,.top-title){font-family:Georgia,"Times New Roman",serif!important}
-html[data-theme="swiss"] :is(.btn,.chip,.fchip,input,select,textarea){border-radius:0!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.empty,.menu-pop,.sheet,.modal .box,.dc-item,.dc-fc-face,.dc-fc-back,.tutor-hero,.thist-item,.ed-top,.wr-step-card,.wr-eval-card,.wr-mis-card,.wr-prev-item,.wr-ta,.wr-model-det,.wr-math-box,.wr-err-list,.wr-improved,.wr-step-guide){background:var(--card)!important;color:var(--tx)!important;border-color:var(--line)!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.empty,.menu-pop,.sheet,.modal .box,.dc-item,.dc-fc-face,.dc-fc-back,.tutor-hero,.thist-item,.ed-top,.wr-step-card,.wr-eval-card,.wr-mis-card,.wr-prev-item,.wr-ta,.wr-model-det,.wr-math-box,.wr-err-list,.wr-improved,.wr-step-guide,.card,.drop) :is(h2,h3,h4,p,li,label,small,span,b,strong,div):not(.btn,.btn *){color:var(--tx)!important;-webkit-text-fill-color:var(--tx)}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.note,.wr-warn-banner,.err-line,.lpill.warn,.lpill.warn *,.wr-badge.warn,.wr-badge.calc){color:#6e3b00!important;-webkit-text-fill-color:#6e3b00}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.note span){color:#8a1228!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.note button){background:#a5162d!important;color:#fff!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.feedback.ok,.lpill.done,.dc-pill.ok,.wr-badge.ok,.wr-kw.ok,.dc-uz-note,.wr-btn-sm.ok,.play-right,.collector-strip .cs-tier.done){color:#0d5c36!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.wr-badge.bad,.wr-kw.miss,.wr-btn-sm.del,.dc-uz-note.err,.feedback.bad){color:#96132a!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.qtext,.qhead,.idx-toggle,.field label,.wr-kw,.wr-check-row,.wr-step-pts,.wr-eval-step p,.wr-exam-btn,.wr-btn-sm.exam,.wr-mode-pill,.collector-strip .cs-tier.mid,.err-line button,.toast){color:var(--tx)!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.toast){background:#fff!important;border:1px solid var(--line)}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .dock :is(.dtab.on,.dtab[data-tab].on,.dock .on){background:linear-gradient(180deg,var(--a1),var(--a2))!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .dock :is(.dtab.on,.dtab[data-tab].on,.dock .on),html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .dock :is(.dtab.on,.dtab[data-tab].on,.dock .on) *{color:var(--aTx)!important;-webkit-text-fill-color:var(--aTx)}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .paper:not(#_) :is(.bp-title-txt,.bp-title-txt *,.bp-voice-pill,.bp-voice-pill *,.bp-simple-row,.bp-simple-row *,.bp-ruler-top,.bp-ruler-top *,.bp-ruler-left,.bp-ruler-left *){color:#f2f7ff!important;-webkit-text-fill-color:#f2f7ff}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .theme-preview:not(#_),html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .theme-preview:not(#_) *{color:#f7f2e6!important;-webkit-text-fill-color:#f7f2e6}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .modal .box :is(.btn.danger,#keyDel){color:#96132a!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .modal .box :is(#flinsReset,#keyLink,.hint a){color:var(--ink)!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.fchip.on,.fchip.on *){color:var(--aTx)!important;-webkit-text-fill-color:var(--aTx)}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) :is(.qr-s,.qr-s *,.quiz-right-top,.quiz-right-top *,.chips .chip:not(.on)){color:var(--tx)!important;-webkit-text-fill-color:var(--tx)}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) .qcard-ribbon .qr-s i{background:var(--chip)!important}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) #wrPlayTag:not(#_){color:#fff!important;-webkit-text-fill-color:#fff}
-html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-theme="journal"]) #keyDel:not(#_){color:#7d0f22!important}
+
+
+
+
+
+
+html:is([data-theme="pearl"]) :is(.empty,.menu-pop,.sheet,.modal .box,.dc-item,.dc-fc-face,.dc-fc-back,.tutor-hero,.thist-item,.ed-top,.wr-step-card,.wr-eval-card,.wr-mis-card,.wr-prev-item,.wr-ta,.wr-model-det,.wr-math-box,.wr-err-list,.wr-improved,.wr-step-guide){background:var(--card)!important;color:var(--tx)!important;border-color:var(--line)!important}
+html:is([data-theme="pearl"]) :is(.empty,.menu-pop,.sheet,.modal .box,.dc-item,.dc-fc-face,.dc-fc-back,.tutor-hero,.thist-item,.ed-top,.wr-step-card,.wr-eval-card,.wr-mis-card,.wr-prev-item,.wr-ta,.wr-model-det,.wr-math-box,.wr-err-list,.wr-improved,.wr-step-guide,.card,.drop) :is(h2,h3,h4,p,li,label,small,span,b,strong,div):not(.btn,.btn *){color:var(--tx)!important;-webkit-text-fill-color:var(--tx)}
+html:is([data-theme="pearl"]) :is(.note,.wr-warn-banner,.err-line,.lpill.warn,.lpill.warn *,.wr-badge.warn,.wr-badge.calc){color:#6e3b00!important;-webkit-text-fill-color:#6e3b00}
+html:is([data-theme="pearl"]) :is(.note span){color:#8a1228!important}
+html:is([data-theme="pearl"]) :is(.note button){background:#a5162d!important;color:#fff!important}
+html:is([data-theme="pearl"]) :is(.feedback.ok,.lpill.done,.dc-pill.ok,.wr-badge.ok,.wr-kw.ok,.dc-uz-note,.wr-btn-sm.ok,.play-right,.collector-strip .cs-tier.done){color:#0d5c36!important}
+html:is([data-theme="pearl"]) :is(.wr-badge.bad,.wr-kw.miss,.wr-btn-sm.del,.dc-uz-note.err,.feedback.bad){color:#96132a!important}
+html:is([data-theme="pearl"]) :is(.qtext,.qhead,.idx-toggle,.field label,.wr-kw,.wr-check-row,.wr-step-pts,.wr-eval-step p,.wr-exam-btn,.wr-btn-sm.exam,.wr-mode-pill,.collector-strip .cs-tier.mid,.err-line button,.toast){color:var(--tx)!important}
+html:is([data-theme="pearl"]) :is(.toast){background:#fff!important;border:1px solid var(--line)}
+html:is([data-theme="pearl"]) .dock :is(.dtab.on,.dtab[data-tab].on,.dock .on){background:linear-gradient(180deg,var(--a1),var(--a2))!important}
+html:is([data-theme="pearl"]) .dock :is(.dtab.on,.dtab[data-tab].on,.dock .on),html:is([data-theme="pearl"]) .dock :is(.dtab.on,.dtab[data-tab].on,.dock .on) *{color:var(--aTx)!important;-webkit-text-fill-color:var(--aTx)}
+html:is([data-theme="pearl"]) .paper:not(#_) :is(.bp-title-txt,.bp-title-txt *,.bp-voice-pill,.bp-voice-pill *,.bp-simple-row,.bp-simple-row *,.bp-ruler-top,.bp-ruler-top *,.bp-ruler-left,.bp-ruler-left *){color:#f2f7ff!important;-webkit-text-fill-color:#f2f7ff}
+html:is([data-theme="pearl"]) .theme-preview:not(#_),html:is([data-theme="pearl"]) .theme-preview:not(#_) *{color:#f7f2e6!important;-webkit-text-fill-color:#f7f2e6}
+html:is([data-theme="pearl"]) .modal .box :is(.btn.danger,#keyDel){color:#96132a!important}
+html:is([data-theme="pearl"]) .modal .box :is(#flinsReset,#keyLink,.hint a){color:var(--ink)!important}
+html:is([data-theme="pearl"]) :is(.fchip.on,.fchip.on *){color:var(--aTx)!important;-webkit-text-fill-color:var(--aTx)}
+html:is([data-theme="pearl"]) :is(.qr-s,.qr-s *,.quiz-right-top,.quiz-right-top *,.chips .chip:not(.on)){color:var(--tx)!important;-webkit-text-fill-color:var(--tx)}
+html:is([data-theme="pearl"]) .qcard-ribbon .qr-s i{background:var(--chip)!important}
+html:is([data-theme="pearl"]) #wrPlayTag:not(#_){color:#fff!important;-webkit-text-fill-color:#fff}
+html:is([data-theme="pearl"]) #keyDel:not(#_){color:#7d0f22!important}
 .dc-word-head{flex-wrap:wrap}.dc-word-main{flex:1 1 100%}.dc-word-title{overflow-wrap:break-word}
+
+/* ===== v2: kontrast, menyu tartibi, suyuq shisha ===== */
+:root{--mu:#d2c9b3}
+html[data-theme="pearl"]{--mu:#2c3454;--card:rgba(255,255,255,.66);--chip:rgba(255,255,255,.74);--line:rgba(60,80,170,.28);--line-soft:rgba(60,80,170,.28)}
+
+
+
+input::placeholder,textarea::placeholder{color:var(--mu);opacity:1}
+button:disabled{opacity:.65}
+html .dock{padding:6px;border-radius:36px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04)),rgba(14,21,38,.55)!important;
+  border:1px solid rgba(255,255,255,.28)!important;
+  backdrop-filter:blur(14px) saturate(190%)!important;-webkit-backdrop-filter:blur(14px) saturate(190%)!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.55),inset 0 -8px 16px rgba(255,255,255,.07)!important}
+html .dock .dtab{position:relative;z-index:1;min-height:58px;font-size:11px;color:#fff!important;background:transparent!important;box-shadow:none!important}
+html .dock .dtab.on{color:#ffe494!important}
+.lg-pill{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:30px;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.08) 55%,rgba(255,255,255,.22));
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -1px 2px rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.22);
+  transition:transform .45s cubic-bezier(.34,1.45,.5,1),width .3s}
+@media (prefers-reduced-motion:reduce){.lg-pill{transition:none}}
+.dock .dtab[data-tab="library"]{order:1}.dock .dtab[data-tab="written"]{order:2}.dock .dtab[data-tab="upload"]{order:3}
+.dock .dtab[data-tab="dict"]{order:4}.dock .dtab[data-tab="tutor"]{order:5}
+html:is([data-theme="pearl"]) .dock{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.45))!important;border-color:rgba(255,255,255,.9)!important}
+html:is([data-theme="pearl"]) .dock .dtab,html:is([data-theme="pearl"]) .dock .dtab svg{color:#161a26!important;-webkit-text-fill-color:currentColor}
+html:is([data-theme="pearl"]) .dock .dtab.on,html:is([data-theme="pearl"]) .dock .dtab.on svg{color:var(--ink)!important}
+html:is([data-theme="pearl"]) .lg-pill{background:linear-gradient(160deg,#fff,rgba(255,255,255,.55));box-shadow:inset 0 0 0 1px rgba(0,0,0,.1),0 4px 14px rgba(0,0,0,.16)}
+html .dock{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03)),rgba(14,21,38,.36)!important;backdrop-filter:blur(9px) saturate(200%)!important;-webkit-backdrop-filter:blur(9px) saturate(200%)!important}
+html:is([data-theme="pearl"]) .dock{background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.32))!important}
+.lib-actions{flex-direction:column!important;align-items:stretch!important;gap:8px!important}
+.lib-actions .zap-btn{display:none!important}
+.lib-actions .play-btn{width:100%;flex:none!important;min-height:52px}
+.lib-review{width:100%;min-height:48px;border-radius:16px;border:1.5px solid var(--gold);background:transparent;color:var(--tx);font-weight:700;font-size:14px}
+/* ochiq mavzular: to'q fonda to'q yozuv tuzatildi */
+html:is([data-theme="pearl"]) .grp-btn{background:#fff!important;border:1.5px solid var(--a1)!important;box-shadow:0 3px 10px rgba(0,0,0,.1)!important}
+html:is([data-theme="pearl"]) .grp-btn :is(.grp-eyebrow,.grp-eyebrow span,.grp-row b,.grp-row small){color:var(--tx)!important;-webkit-text-fill-color:var(--tx)!important;opacity:1}
+html:is([data-theme="pearl"]) .grp-bar{background:rgba(0,0,0,.14)!important}
+html:is([data-theme="pearl"]) .chip.on{background:var(--a2)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:is([data-theme="pearl"]) .quiz-tag{background:#fff!important;color:var(--tx)!important;-webkit-text-fill-color:var(--tx)!important}
+html .s-badge b,html .s-badge .s-tag{color:#ffe494!important;-webkit-text-fill-color:#ffe494!important;background:none!important}
+/* variant harflari to'q */
+html #opts:not(.locked) .lt{background:#16223c!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1.5px solid #eab949!important;font-weight:800}
+html #opts.locked .lt{font-weight:800}
+/* ===== Liquid Glass: bitta o'lcham, bitta ramka ===== */
+html[data-theme="pearl"][data-theme]{--tx:#10162b;--mu:#343c5c;--a1:#3b57d6;--a2:#2b43b8;--ink:#22318a}
+html[data-theme="pearl"][data-theme] :is(.lib-card,.qcard,.opts button,.grp-btn){background:linear-gradient(165deg,rgba(255,255,255,.88),rgba(255,255,255,.66))!important;border:1px solid rgba(255,255,255,.95)!important;border-radius:24px!important;
+  box-shadow:0 8px 24px rgba(30,45,110,.14),inset 0 1px 1px #fff!important;backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%)}
+html[data-theme="pearl"][data-theme] :is(.lib-card,.lib-inner)::before,html[data-theme="pearl"][data-theme] :is(.lib-card,.lib-inner)::after{display:none!important}
+html[data-theme="pearl"][data-theme] .lib-inner{background:transparent!important;border:0!important;box-shadow:none!important}
+html[data-theme="pearl"][data-theme] .opts button{min-height:58px;padding-top:10px!important;padding-bottom:10px!important}
+html[data-theme="pearl"][data-theme] .qcard{padding:18px!important}
+html[data-theme="pearl"][data-theme] :is(.play-btn,.lib-review,.exit-btn,.theme-mini-btn,.icon-btn,.more-btn,.quiz-tag){border-radius:18px!important;border:1px solid rgba(43,67,184,.25)!important;box-shadow:inset 0 1px 1px #fff,0 3px 10px rgba(30,45,110,.1)!important;color:var(--tx)!important}
+html[data-theme="pearl"][data-theme] :is(.icon-btn,.more-btn,.theme-mini-btn){width:46px;height:46px;min-width:46px}
+html[data-theme="pearl"][data-theme] :is(.exit-btn,.quiz-tag){min-height:46px}
+html[data-theme="pearl"][data-theme] .play-btn{background:linear-gradient(180deg,#3b57d6,#2b43b8)!important;min-height:52px}
+html[data-theme="pearl"][data-theme] .play-btn *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html[data-theme="pearl"][data-theme] .play-btn .play-fill{background:rgba(255,255,255,.2)!important}
+html[data-theme="pearl"][data-theme] #opts:not(.locked) .lt{background:var(--a2)!important;border-color:transparent!important}
+/* ===== butun tizim: shisha + oltin harakat + ixcham ===== */
+.grp-row-btn{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;padding:12px 16px;margin-bottom:8px;border-radius:20px;color:var(--tx);overflow-wrap:anywhere}
+.lib-card::before,.lib-card::after,.lib-inner::before,.lib-inner::after{display:none!important}
+.fchip.on{box-shadow:none!important}
+html[data-theme="night"] :is(.lib-card,.qcard,.card,.tutor-hero,.drop,.grp-btn,.grp-row-btn,#opts:not(.locked) button,.fchip:not(.on),.chip:not(.on),.lpill,.play-btn,.lib-review,.exit-btn,.icon-btn,.more-btn,.theme-mini-btn,.quiz-tag){background-color:#131c34!important;
+  background-image:linear-gradient(110deg,transparent 38%,rgba(255,224,130,.20) 48%,rgba(255,246,200,.28) 52%,rgba(140,123,255,.18) 58%,transparent 68%),linear-gradient(165deg,rgba(255,228,148,.13),rgba(255,255,255,.02) 55%,rgba(234,185,73,.10))!important;
+  background-size:260% 100%,100% 100%!important;border:1px solid rgba(255,220,130,.45)!important;
+  box-shadow:inset 0 1px 1px rgba(255,240,190,.45),0 6px 18px rgba(0,0,0,.28),0 0 12px rgba(234,185,73,.14)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:flins 6s linear infinite}
+@keyframes flins{from{background-position:160% 0,0 0}to{background-position:-60% 0,0 0}}
+@media (prefers-reduced-motion:reduce){html[data-theme="night"] :is(.lib-card,.qcard,.card,.tutor-hero,.drop,.grp-btn,.grp-row-btn,#opts:not(.locked) button,.fchip:not(.on),.chip:not(.on),.lpill,.play-btn,.lib-review,.exit-btn,.icon-btn,.more-btn,.theme-mini-btn,.quiz-tag){animation:none}}
+html[data-theme="pearl"][data-theme] :is(.card,.tutor-hero,.drop,.grp-row-btn,.fchip:not(.on),.chip:not(.on),.lpill,.lib-review){background:linear-gradient(165deg,rgba(255,255,255,.82),rgba(255,255,255,.52))!important;border:1px solid rgba(255,255,255,.95)!important;
+  box-shadow:0 6px 18px rgba(30,45,110,.12),inset 0 1px 1px #fff!important;backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%)}
+html[data-theme="pearl"][data-theme] .drop{border:2px dashed var(--a1)!important}
+html[data-theme] .card{padding:14px!important;margin-bottom:10px!important}
+html[data-theme] .drop{padding:18px 14px!important;margin-bottom:10px!important;min-height:0!important}
+html[data-theme] .tutor-hero{padding:14px!important;margin-bottom:10px!important}
+html[data-theme] .tutor-hero svg{max-height:72px;width:auto}
+html[data-theme] .lib-card{margin-bottom:10px!important}
+html[data-theme] .lib-inner{padding:12px 14px!important}
+html[data-theme] .qcard{padding:14px!important;min-height:0!important}
+html[data-theme] #opts{gap:8px!important}
+html[data-theme] #opts button{min-height:50px;padding-top:8px!important;padding-bottom:8px!important;margin-top:0!important;margin-bottom:0!important}
+/* Flins: oltin menyu, shishasiz */
+html[data-theme="night"] .dock{background:linear-gradient(180deg,#1b2440,#0d1428)!important;border:1.5px solid #eab949!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 14px rgba(234,185,73,.25)!important}
+html[data-theme="night"] .lg-pill{background:linear-gradient(180deg,rgba(255,228,148,.30),rgba(234,185,73,.14));box-shadow:inset 0 0 0 1px rgba(255,220,130,.6)}
+/* hammasi ekranga sig'sin */
+:has(> .fchip){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;overflow:visible!important}
+.fchip{min-width:0!important;padding:9px 4px!important;font-size:12px!important}
+html[data-theme] .drop{padding:12px!important}
+html[data-theme] .drop svg{width:30px;height:30px}
+html[data-theme] .card{padding:11px!important;margin-bottom:8px!important}
+html[data-theme] .stepper button{height:42px;min-height:42px;width:48px}
+html,body{overflow-x:hidden}
+/* Flins: metall oltin ramka, yorug'lik faqat ramkada yuradi */
+html[data-theme="night"][data-theme] :is(.lib-card,.qcard,.card,.tutor-hero,.drop,.grp-btn,.grp-row-btn,#opts:not(.locked) button,.fchip:not(.on),.chip:not(.on),.lpill,.lib-review,.exit-btn,.icon-btn,.more-btn,.theme-mini-btn,.quiz-tag){border:2px solid transparent!important;background-color:transparent!important;
+  background-image:linear-gradient(#121a30,#0c1224),linear-gradient(110deg,#7a5410,#eab949 18%,#fff6c4 28%,#c8901c 40%,#7a5410 55%,#ffd75e 72%,#8a6212 88%,#7a5410)!important;
+  background-origin:border-box!important;background-clip:padding-box,border-box!important;background-size:100% 100%,300% 100%!important;
+  box-shadow:0 0 10px rgba(255,196,50,.35),0 5px 14px rgba(0,0,0,.4)!important;animation:flinsgold 4s linear infinite}
+@keyframes flinsgold{from{background-position:0 0,0 0}to{background-position:0 0,150% 0}}
+html[data-theme="night"][data-theme] :is(.play-btn,.fchip.on,.chip.on){background-image:linear-gradient(110deg,#a97714,#eab949 25%,#fff3b8 45%,#d9a227 62%,#a97714)!important;background-size:250% 100%!important;border-color:#ffe494!important;animation:flinsbtn 4s linear infinite}
+@keyframes flinsbtn{from{background-position:150% 0}to{background-position:-100% 0}}
+html[data-theme="night"][data-theme] .play-btn *{color:#1b1200!important;-webkit-text-fill-color:#1b1200!important}
+html[data-theme="night"][data-theme] .play-btn .play-fill{background:rgba(255,255,255,.25)!important}
+@media (prefers-reduced-motion:reduce){html[data-theme="night"][data-theme] *{animation:none!important}}
+/* Liquid Glass: haqiqiy shaffof oyna */
+html[data-theme="pearl"][data-theme] :is(.lib-card,.qcard,.card,.tutor-hero,.drop,.grp-btn,.grp-row-btn,.opts button,.fchip:not(.on),.chip:not(.on),.lpill,.lib-review,.icon-btn,.exit-btn){
+  background:linear-gradient(160deg,rgba(255,255,255,.46),rgba(255,255,255,.14) 55%,rgba(255,255,255,.30))!important;
+  backdrop-filter:blur(8px) saturate(200%)!important;-webkit-backdrop-filter:blur(8px) saturate(200%)!important;
+  border:1px solid rgba(255,255,255,.85)!important;box-shadow:inset 0 1px 1px #fff,inset 0 -6px 14px rgba(255,255,255,.22),0 8px 22px rgba(20,30,80,.16)!important}
+html[data-theme="pearl"][data-theme] .dock{background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.14))!important}
+html[data-theme="pearl"][data-theme] :is(.qcard,.lib-card,.opts button){text-shadow:0 0 6px rgba(255,255,255,.85)}
+/* ixcham Kutubxona */
+html[data-theme] .collector-strip{display:none!important}
+html[data-theme] .lib-inner{padding:10px 12px!important}
+html[data-theme] .lib-head{gap:10px!important;margin:0!important}
+html[data-theme] .lib-head .s-badge{width:38px!important;height:38px!important;min-width:38px}
+html[data-theme] .lib-head .s-badge b{font-size:19px!important}
+html[data-theme] .lib-name{font-size:14.5px!important;line-height:1.25;margin:0!important}
+html[data-theme] .lib-sub{font-size:11.5px!important}
+html[data-theme] .more-btn{width:36px!important;height:36px!important;min-width:36px!important}
+html[data-theme] .lib-pills{margin:6px 0!important;gap:6px!important}
+html[data-theme] .lpill{padding:4px 9px!important;font-size:11px!important;min-height:0!important}
+html[data-theme] .lib-actions{margin:0!important;gap:6px!important}
+html[data-theme] :is(.play-btn,.lib-review){min-height:40px!important;height:40px;padding-top:0!important;padding-bottom:0!important;font-size:13px!important;border-radius:14px!important}
+/* ixcham Aqlli qalam */
+html[data-theme] .tutor-hero{display:grid!important;grid-template-columns:52px 1fr;column-gap:10px;align-items:center;text-align:left!important;padding:10px 12px!important}
+html[data-theme] .tutor-hero>:first-child{grid-row:span 2;width:52px!important;height:52px!important;margin:0!important;display:grid;place-items:center}
+html[data-theme] .tutor-hero svg{width:50px!important;height:50px!important}
+html[data-theme] .tutor-hero :is(h2,h3){font-size:15px!important;margin:0!important}
+html[data-theme] .tutor-hero p{font-size:11.5px!important;line-height:1.35!important;margin:2px 0 0!important}
+html[data-theme] .tutor-box textarea{height:70px!important;min-height:70px!important;font-size:13px!important;padding:9px!important}
+html[data-theme] .tutor-box button{min-height:34px!important;padding:6px 10px!important;font-size:12px!important;margin-top:4px!important;margin-bottom:0!important}
+/* tomchi linza effekti (faqat Liquid Glass) */
+html[data-theme="pearl"][data-theme] .dock{overflow:visible!important}
+html[data-theme="pearl"][data-theme] .dock .lg-pill{top:-9px;bottom:-9px;z-index:2;border-radius:999px;
+  background:radial-gradient(120% 90% at 30% 12%,rgba(255,255,255,.55),rgba(255,255,255,.06) 45%,rgba(255,255,255,.02) 70%,rgba(255,255,255,.28))!important;
+  backdrop-filter:brightness(1.08) saturate(220%) contrast(1.08);-webkit-backdrop-filter:brightness(1.08) saturate(220%) contrast(1.08);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 5px 0 9px -3px rgba(255,70,120,.40),inset -5px 0 9px -3px rgba(40,170,255,.50),
+    inset 0 -6px 9px -4px rgba(110,255,170,.40),inset 0 6px 9px -4px rgba(255,200,60,.35),0 8px 20px rgba(20,30,80,.25)!important}
+html[data-theme="pearl"][data-theme] .dock .dtab.on{background:transparent!important}
+html[data-theme="pearl"][data-theme] .dock .dtab.on,html[data-theme="pearl"][data-theme] .dock .dtab.on svg{color:#2b43b8!important;-webkit-text-fill-color:currentColor}
+html[data-theme="pearl"][data-theme] .dock .dtab>*{transition:transform .35s cubic-bezier(.34,1.6,.5,1)}
+html[data-theme="pearl"][data-theme] .dock .dtab.on .dicon{transform:scale(1.22)}
+html[data-theme="pearl"][data-theme] button:not(.dtab){transition:transform .25s cubic-bezier(.34,1.6,.5,1),box-shadow .2s}
+html[data-theme="pearl"][data-theme] button:not(.dtab):not(:disabled):active{transform:scale(1.07)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),inset 6px 0 10px -3px rgba(255,70,120,.45),inset -6px 0 10px -3px rgba(40,170,255,.55),inset 0 -6px 10px -4px rgba(110,255,170,.45),0 10px 24px rgba(20,30,80,.25)!important}
+@media (prefers-reduced-motion:reduce){html[data-theme="pearl"][data-theme] *{transition:none!important}}
+
+/* ===== tuzatishlar ===== */
+html[data-theme] .chips .chip{min-height:44px}
+html[data-theme="night"][data-theme] .dock{border:2px solid transparent!important;background:linear-gradient(#121a30,#0c1224) padding-box,linear-gradient(110deg,#7a5410,#eab949 18%,#fff6c4 28%,#c8901c 40%,#7a5410 55%,#ffd75e 72%,#8a6212 88%,#7a5410) border-box!important;background-size:100% 100%,300% 100%!important;animation:flinsgold 4s linear infinite}
+html[data-theme="night"][data-theme] .lg-pill{background:linear-gradient(110deg,#a97714,#eab949 25%,#fff3b8 45%,#d9a227 62%,#a97714);background-size:250% 100%;box-shadow:0 0 10px rgba(255,196,50,.45);animation:flinsbtn 4s linear infinite}
+html[data-theme="night"][data-theme] .dock .dtab{color:#f3dfa6!important;-webkit-text-fill-color:#f3dfa6!important}
+html[data-theme="night"][data-theme] .dock .dtab.on,html[data-theme="night"][data-theme] .dock .dtab.on *{color:#1b1200!important;-webkit-text-fill-color:#1b1200!important}
+html[data-theme="pearl"][data-theme] .dock .dtab,html[data-theme="pearl"][data-theme] .dock .dtab *{color:#161a26!important;-webkit-text-fill-color:#161a26!important}
+html[data-theme="pearl"][data-theme] .dock .dtab.on,html[data-theme="pearl"][data-theme] .dock .dtab.on *{color:#22318a!important;-webkit-text-fill-color:#22318a!important}
+html[data-theme="night"][data-theme] .btn.primary:disabled{opacity:1;background:#1a2036!important;color:#cbb87f!important;-webkit-text-fill-color:#cbb87f!important;border:1.5px dashed #8a7238!important;box-shadow:none!important;animation:none}
+html[data-theme="pearl"][data-theme] .btn.primary:disabled{opacity:1;background:#d9dce6!important;color:#4a5068!important;-webkit-text-fill-color:#4a5068!important;box-shadow:none!important}
+
+/* ===== menyu yozuvlari ===== */
+html .dock{grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 8px}
+html .dock .dtab{overflow:visible;padding-left:0;padding-right:0;letter-spacing:-.02em}
+html[data-theme="pearl"][data-theme] .dock .lg-pill{top:5px;bottom:5px;border-radius:18px!important}
+html[data-theme="pearl"][data-theme] .dock .dtab.on .dicon{transform:scale(1.12)}
+/* ===== Liquid Glass: oynalar va tugmalar ===== */
+html[data-theme="pearl"][data-theme] :is(.modal>div,.menu-pop,.toast,.wr-step-card,.wr-eval-card,.wr-mis-card,.wr-prev-item,.dc-item,.empty,.thist-item){background:linear-gradient(165deg,rgba(255,255,255,.62),rgba(255,255,255,.28))!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:inset 0 1px 1px #fff,inset 0 -6px 14px rgba(255,255,255,.35),0 8px 22px rgba(30,45,110,.14)!important;-webkit-backdrop-filter:blur(16px) saturate(190%)!important;backdrop-filter:blur(16px) saturate(190%)!important}
+html[data-theme="pearl"][data-theme] :is(.modal>div,.menu-pop){background:linear-gradient(165deg,rgba(255,255,255,.86),rgba(240,244,255,.70))!important}
+html[data-theme="pearl"][data-theme] button:not(.dtab,.primary,.on,.play-btn,.save,.bp-send,.bp-next-bar,.dc-search-btn,.ok,.bad,.saved,#voiceTest,.opts *,#opts *,.fb-btns *,.paper *){background:linear-gradient(165deg,rgba(255,255,255,.62),rgba(255,255,255,.28))!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:inset 0 1px 1px #fff,inset 0 -6px 14px rgba(255,255,255,.35),0 8px 22px rgba(30,45,110,.14)!important;-webkit-backdrop-filter:blur(16px) saturate(190%)!important;backdrop-filter:blur(16px) saturate(190%)!important}
+.tool-bar3{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px!important}
+.tool-bar3>:last-child{grid-column:1/-1}
+/* ===== o'tish animatsiyasi ===== */
+.screen.on{animation:scrIn .28s cubic-bezier(.22,.8,.3,1) backwards}
+@keyframes scrIn{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.screen.on{animation:none}}
+html[data-theme="pearl"][data-theme] #settings .theme-preview{background:rgba(255,255,255,.6)!important;border:1px solid #fff!important;backdrop-filter:blur(12px)}
+html[data-theme="pearl"][data-theme] #settings .theme-preview div:not(.theme-thumb),html[data-theme="pearl"][data-theme] #settings .theme-preview div:not(.theme-thumb) *{color:#10162b!important}
+
+/* ===== sozlamalar va ro'yxatdan o'tish dizayni ===== */
+.su-card{padding:20px 16px;border-radius:26px}
+html[data-theme="night"][data-theme] .su-screen{background:radial-gradient(90% 50% at 50% 0,rgba(234,185,73,.16),transparent),#070b15!important;color:#f4f1e8!important}
+html[data-theme="night"][data-theme] .su-card,html[data-theme="night"][data-theme] #settings>div{border:2px solid transparent!important;background:linear-gradient(#10172b,#10172b) padding-box,linear-gradient(110deg,#7a5410,#eab949 18%,#fff6c4 28%,#c8901c 40%,#7a5410 55%,#ffd75e 72%,#8a6212 88%,#7a5410) border-box!important;background-size:100% 100%,300% 100%!important;animation:flinsgold 4s linear infinite;box-shadow:0 0 18px rgba(255,196,50,.28)!important}
+html[data-theme="night"][data-theme] :is(.su-card,#settings) :is(input:not([type=range],[type=checkbox],[type=file]),select,textarea,label[style*="cursor"]){border:2px solid transparent!important;background:linear-gradient(#0a0f1f,#0a0f1f) padding-box,linear-gradient(110deg,#7a5410,#eab949 18%,#fff6c4 28%,#c8901c 40%,#7a5410 55%,#ffd75e 72%,#8a6212 88%,#7a5410) border-box!important;background-size:100% 100%,300% 100%!important;animation:flinsgold 4s linear infinite;color:#fff4cf!important}
+html[data-theme="night"][data-theme] :is(.su-card h2,#settings h2){color:#ffe494!important}
+html[data-theme="night"][data-theme] #settings button:not(.xbtn){border:2px solid transparent!important;background:linear-gradient(#141c33,#141c33) padding-box,linear-gradient(110deg,#7a5410,#eab949 18%,#fff6c4 28%,#c8901c 40%,#7a5410 55%,#ffd75e 72%,#8a6212 88%,#7a5410) border-box!important;background-size:100% 100%,300% 100%!important;animation:flinsgold 4s linear infinite;color:#ffe494!important}
+html[data-theme="night"][data-theme] :is(#suSave,.su-card button,#settings #setSave,#settings #voiceTest){background:linear-gradient(110deg,#a97714,#eab949 25%,#fff3b8 45%,#d9a227 62%,#a97714)!important;background-size:250% 100%!important;color:#1b1200!important;-webkit-text-fill-color:#1b1200;border:2px solid #ffe494!important;animation:flinsbtn 4s linear infinite}
+html[data-theme="pearl"][data-theme] .su-screen{background:radial-gradient(70% 45% at 0 0,#ffb3d1,transparent),radial-gradient(70% 50% at 100% 25%,#a5e3ff,transparent),radial-gradient(80% 50% at 20% 100%,#c2b0ff,transparent),#eef2fb!important;color:#10162b!important}
+html[data-theme="pearl"][data-theme] .su-card{background:linear-gradient(165deg,rgba(255,255,255,.68),rgba(255,255,255,.34))!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:inset 0 1px 1px #fff,inset 0 -6px 14px rgba(255,255,255,.35),0 8px 22px rgba(30,45,110,.14)!important;backdrop-filter:blur(16px) saturate(190%)!important;-webkit-backdrop-filter:blur(16px) saturate(190%)!important}
+html[data-theme="pearl"][data-theme] :is(.su-card,#settings) :is(input:not([type=range],[type=checkbox],[type=file]),select,textarea,label[style*="cursor"]){background:linear-gradient(165deg,rgba(255,255,255,.68),rgba(255,255,255,.34))!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:inset 0 1px 1px #fff,inset 0 -6px 14px rgba(255,255,255,.35),0 8px 22px rgba(30,45,110,.14)!important;backdrop-filter:blur(16px) saturate(190%)!important;-webkit-backdrop-filter:blur(16px) saturate(190%)!important;color:#10162b!important;border-radius:16px!important}
+html[data-theme="pearl"][data-theme] .su-card :is(h2,label,div,p,li,span){color:#10162b!important}
+html[data-theme="pearl"][data-theme] .su-card a{color:#22318a!important}
+html[data-theme="pearl"][data-theme] .su-card #suErr{color:#9d1d2f!important}
+html[data-theme="pearl"][data-theme] #settings>div{background:linear-gradient(165deg,rgba(255,235,244,.92),rgba(226,242,255,.88))!important;border:1px solid #fff!important;box-shadow:inset 0 1px 2px #fff,0 -10px 30px rgba(30,45,110,.2)!important;backdrop-filter:blur(22px) saturate(190%);-webkit-backdrop-filter:blur(22px) saturate(190%)}
+html[data-theme="pearl"][data-theme] #settings button{background:linear-gradient(165deg,rgba(255,255,255,.68),rgba(255,255,255,.34))!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:inset 0 1px 1px #fff,inset 0 -6px 14px rgba(255,255,255,.35),0 8px 22px rgba(30,45,110,.14)!important;backdrop-filter:blur(16px) saturate(190%)!important;-webkit-backdrop-filter:blur(16px) saturate(190%)!important;color:#10162b!important;border-radius:16px!important}
+html[data-theme="pearl"][data-theme] :is(#suSave,.su-card button,#settings #setSave,#settings #voiceTest){background:linear-gradient(180deg,#3b57d6,#2b43b8)!important;color:#fff!important;-webkit-text-fill-color:#fff;border-radius:16px!important}
+@media (prefers-reduced-motion:reduce){.su-screen *,#settings *{animation:none!important}}
+html[data-theme="pearl"][data-theme] #settings .theme-preview :not(.theme-thumb,.theme-thumb *){color:#10162b!important;-webkit-text-fill-color:#10162b!important;opacity:1!important}
+html[data-theme="night"][data-theme] #settings :is(.theme-preview,.xbtn){border:2px solid transparent!important;background:linear-gradient(#0d1428,#0d1428) padding-box,linear-gradient(110deg,#7a5410,#eab949 18%,#fff6c4 28%,#c8901c 40%,#7a5410 55%,#ffd75e 72%,#8a6212 88%,#7a5410) border-box!important;background-size:100% 100%,300% 100%!important;animation:flinsgold 4s linear infinite}
 </style>
 </head>
 <body>
@@ -1420,11 +1616,10 @@ html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-th
       <div class="s-badge logo" aria-hidden="true"><b>S</b></div>
       <div>
         <h1>Test AI · S Collector</h1>
-        <p>Oltin dizayn, Aqlli qalam &amp; katta doska</p>
+        <p>Aqlli qalam &amp; katta doska</p>
       </div>
     </div>
     <h1 class="top-title" id="topTitle" hidden>Kutubxona</h1>
-    <button class="icon-btn" id="btnProfile" type="button" aria-label="Profil">👤</button>
     <button class="icon-btn" id="btnSettings" aria-label="Sozlamalar">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffe494" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
     </button>
@@ -2083,10 +2278,17 @@ html:is([data-theme="pearl"],[data-theme="nordic"],[data-theme="swiss"],[data-th
     <p class="hint" style="margin-top:-4px;margin-bottom:10px">Galereyangizdagi Flins Ultimate rasmini tanlasangiz, u brauzer xotirasida (IndexedDB) saqlanadi va internetsiz ham ko'rinadi.</p>
 
     <hr class="sec-div">
+    <p class="sec-ttl">Profil</p>
+    <label style="display:block;margin:6px 0">Ism <input id="pfFn" maxlength="100" style="width:100%;padding:11px;border-radius:12px"></label>
+    <label style="display:block;margin:6px 0">Familiya <input id="pfLn" maxlength="100" style="width:100%;padding:11px;border-radius:12px"></label>
+    <label style="display:block;margin:6px 0">Universitet <input id="pfUn" maxlength="100" style="width:100%;padding:11px;border-radius:12px"></label>
+    <p class="hint" id="pfStat"></p>
+
+    <hr class="sec-div">
     <p class="sec-ttl">Ovoz va til</p>
     <label style="display:block;margin:8px 0">Til / Язык / Language <select id="langSel" style="width:100%;padding:12px;border-radius:12px"><option value="uz">O‘zbekcha</option><option value="ru">Русский</option><option value="en">English</option></select></label>
     <label style="display:block;margin:8px 0">Ovoz tezligi <input type="range" id="rate" min="0.7" max="1.5" step="0.1" style="width:100%"></label>
-    <label style="display:block;margin:8px 0">Dizayn <select id="themeSel" style="width:100%;padding:12px;border-radius:12px"><option value="night">Tungi oltin</option><option value="pearl">Shaffof shisha</option><option value="nordic">Skandinaviya</option><option value="swiss">Shveytsariya</option><option value="journal">Jurnal</option></select></label>
+    <label style="display:block;margin:8px 0">Dizayn <select id="themeSel" style="width:100%;padding:12px;border-radius:12px"><option value="night">Flins Gold</option><option value="pearl">Liquid Glass</option></select></label>
       <label style="display:block;margin:8px 0"><input type="checkbox" id="autoBoard"> Xato javobda doska o‘zi ochilsin</label>
       <button type="button" id="voiceTest" style="display:block;width:100%;padding:14px;border-radius:14px;border:0;background:#eab949;color:#1f1402;font-weight:800">Ovozni tekshirish</button><p id="voiceTestMsg" role="status"></p>
       <div class="row2"><button class="btn" id="bkSave" type="button">Zaxira saqlash</button><button class="btn" id="bkLoad" type="button">Nusxadan tiklash</button></div>
@@ -2227,7 +2429,7 @@ function showDialog(title, msg, isConfirm, okLabel){
     $('dlgOk').textContent = okLabel || (isConfirm ? 'Ha' : 'OK');
     const done = val => {
       m.classList.remove('open');
-      setTimeout(() => { m.hidden = true; }, 190);
+      setTimeout(() => { if(!m.classList.contains('open')) m.hidden = true; }, 190);
       $('dlgOk').onclick = $('dlgCancel').onclick = m.onclick = null;
       resolve(val);
     };
@@ -2452,7 +2654,7 @@ function openSettings(){
   
   const m = $('settings'); m.hidden = false; requestAnimationFrame(() => m.classList.add('open'));
 }
-function closeSettings(){ const m = $('settings'); m.classList.remove('open'); setTimeout(() => { m.hidden = true; }, 220); }
+function closeSettings(){ const m = $('settings'); m.classList.remove('open'); setTimeout(() => { if(!m.classList.contains('open')) m.hidden = true; }, 220); }
 $('btnSettings').onclick = openSettings;
 $('btnQuizTheme').onclick = openSettings;
 $('btnKeyNote').onclick = openSettings;
@@ -2866,7 +3068,7 @@ function choose(idx){
   if(idx === q.answer){
     S.score++;
     removeMissed(S.test, absIdx);
-    if(S.mode === 'quiz') saveProg(S.i + 1); else saveTests();
+    if(S.mode === 'quiz') saveProg(S.i + 1); else saveState();
     $('qScore').textContent = "To'g'ri: " + S.score;
     btns.forEach((b, k) => { if(k === idx) b.classList.add('ok'); else b.classList.add('dim'); });
     const fb = $('feedback'); fb.className = 'feedback ok'; fb.innerHTML = ''; fb.textContent = "✓ Barakalla, to'g'ri!";
@@ -2875,7 +3077,7 @@ function choose(idx){
   }else{
     S.wrong++;
     addMissed(S.test, absIdx);
-    if(S.mode === 'quiz') saveProg(S.i + 1); else saveTests();
+    if(S.mode === 'quiz') saveProg(S.i + 1); else saveState();
     btns.forEach((b, k) => { if(k === idx) b.classList.add('bad'); else if(k === q.answer) b.classList.add('ok'); else b.classList.add('dim'); });
     haptic('bad');
     showWrongFeedback(q, idx);
@@ -3018,11 +3220,21 @@ const TestDB = {
 };
 async function loadTests(){
   try{ const f = JSON.parse(store.get('tests')); if(Array.isArray(f)){ tests = f; return; } }catch(e){}
-  try{ const v = await TestDB.run('readonly', o => o.get('tests')); if(v){ tests = v; return; } }catch(e){}
+  try{ const v = await TestDB.run('readonly', o => o.get('tests')); if(v){
+    tests = v;
+    const st = await TestDB.run('readonly', o => o.get('state')).catch(() => null);
+    if(st) tests.forEach(t => Object.assign(t, st[t.id] || {}));
+    return;
+  } }catch(e){}
   try{ tests = JSON.parse(store.get('tests')) || []; }catch(e){}
 }
+const testState = () => Object.fromEntries(tests.map(t => [t.id, {prog:t.prog, missed:t.missed, g:t.g}]));
+/* Javob berilganda faqat natijalar yoziladi, savollar bazasi emas */
+function saveState(){
+  return TestDB.run('readwrite', o => o.put(testState(), 'state')).catch(() => saveTests());
+}
 function saveTests(){
-  return TestDB.run('readwrite', o => o.put(tests, 'tests'))
+  return TestDB.run('readwrite', o => { o.put(testState(), 'state'); return o.put(tests, 'tests'); })
     .then(() => { store.del('tests'); return true; })
     .catch(() => {
       const ok = store.set('tests', JSON.stringify(tests));
@@ -3064,14 +3276,14 @@ function saveProg(i){
   const t = S.test; if(!t || S.mode !== 'quiz') return;
   const k = t.size + '_' + S.group, was = !!(t.prog[k] && (t.prog[k].was || t.prog[k].done)) || i >= S.quiz.length;
   t.prog[k] = {i, score:S.score, wrong:S.wrong, done: i >= S.quiz.length, was};
-  saveTests();
+  saveState();
 }
 function startTest(t, g, restart){
   if(!t || !t.questions.length){ uiAlert("Bu testda savollar yo'q."); return; }
   closeGroupSheet(); closeMenus();
   let p = progOf(t, g);
   if(restart || !p || p.done) p = t.prog[t.size + '_' + g] = {i:0, score:0, wrong:0, done:false, was: !!(p && (p.was || p.done))};
-  t.g = g; saveTests();
+  t.g = g; saveState();
   S.run = (S.run || 0) + 1;
   S.mode = 'quiz'; S.reviewIdx = [];
   S.test = t; S.group = g; S.quiz = t.questions.slice(g * t.size, (g + 1) * t.size);
@@ -3186,7 +3398,7 @@ function renderBank(){
 
 /* --- Group Sheet Modal --- */
 function openGroupSheet(t){ closeMenus(); S.gsTest = t; renderGroupSheet(); const m = $('groupSheet'); m.hidden = false; requestAnimationFrame(() => m.classList.add('open')); }
-function closeGroupSheet(){ const m = $('groupSheet'); m.classList.remove('open'); setTimeout(() => { m.hidden = true; }, 220); }
+function closeGroupSheet(){ const m = $('groupSheet'); m.classList.remove('open'); setTimeout(() => { if(!m.classList.contains('open')) m.hidden = true; }, 220); }
 function renderGroupSheet(){
   const t = S.gsTest; if(!t) return;
   $('gsTitle').textContent = t.name;
@@ -3223,8 +3435,24 @@ function renderLibrary(){
   const listEl = $('libList'); listEl.innerHTML = '';
   const stats = tests.map(t => ({t, st: getTestStats(t)}));
   $('fcAll').textContent = stats.length;
-  $('fcMid').textContent = stats.filter(x => x.st.inProgress).length;
-  $('fcDone').textContent = stats.filter(x => x.st.allDone).length;
+  const gMid = [], gDone = [];
+  tests.forEach(t => { for(let g = 0; g < groups(t); g++){ const p = progOf(t, g); if(!p) continue;
+    if(!p.done && p.i > 0) gMid.push({t, g, p}); else if(p.done || p.was) gDone.push({t, g, p}); } });
+  $('fcMid').textContent = gMid.length;
+  $('fcDone').textContent = gDone.length;
+  if(S.libFilter === 'mid' || S.libFilter === 'done'){
+    const mid = S.libFilter === 'mid', arr = mid ? gMid : gDone;
+    $('libEmpty').hidden = true;
+    if(!arr.length){ const m = el('div', 'empty'); m.append(el('p', null, mid ? "Hozircha jarayonda guruh yo'q." : "Hozircha tugatilgan guruh yo'q.")); listEl.append(m); return; }
+    arr.forEach(({t, g, p}) => {
+      const n = Math.min(t.size, t.questions.length - g * t.size);
+      const b = el('button', 'grp-row-btn'); b.type = 'button';
+      b.append(el('b', null, t.name), el('span', null, (g + 1) + '-guruh · ' + (mid ? p.i + '/' + n + ' · davom ettirish' : (p.done ? p.score + '/' + n + ' ✓' : 'tugatilgan ✓'))));
+      b.onclick = () => startTest(t, g);
+      listEl.append(b);
+    });
+    return;
+  }
 
   const filtered = stats.filter(x => {
     if(S.libFilter === 'mid') return x.st.inProgress;
@@ -3293,7 +3521,7 @@ function renderLibrary(){
     const pills = el('div', 'lib-pills');
     if(st.missedCount > 0){
       const mp = el('button', 'lpill warn', '↻ ' + st.missedCount + ' takrorlash');
-      mp.type = 'button'; mp.onclick = () => startReview(t); pills.append(mp);
+      mp.type = 'button'; mp.textContent = '↻  Xatolarni takrorlash (' + st.missedCount + ')'; mp.className = 'lib-review'; mp.onclick = () => startReview(t); setTimeout(() => card.querySelector('.lib-actions')?.append(mp));
     }
     if(st.nG > 1){
       const gp = el('button', 'lpill', st.nG + ' S-guruh · ' + t.size + ' tadan');
@@ -3546,7 +3774,7 @@ function audioCtx(){
 }
 document.addEventListener('pointerdown', audioCtx, true);
 let uzVoiceOff = false;
-async function uzVoiceClip(text){
+async function uzVoiceClip(text, extSig){
   const init = window.Telegram?.WebApp?.initData;
   if(uzVoiceOff || !init || LANG() !== 'uz' || !/\s/.test(text.trim())) return null;
   try{
@@ -3559,16 +3787,22 @@ async function uzVoiceClip(text){
     }catch(e){}
     let r = store_ && await store_.match(key);
     if(!r){
-      r = await fetch('https://quiz-bot.07abrorbek.workers.dev/tts', {method:'POST', body:JSON.stringify({initData:init, text})});
+      if(extSig && extSig.aborted) return null;
+      const ac = new AbortController(), stop = () => ac.abort(), to = setTimeout(stop, 15000);
+      if(extSig) extSig.addEventListener('abort', stop, {once:true});
+      try{
+        const got = await fetch('https://quiz-bot.07abrorbek.workers.dev/tts', {method:'POST', signal:ac.signal, body:JSON.stringify({initData:init, text})});
+        r = new Response(await got.arrayBuffer(), {status:got.status, headers:got.headers});
+      }finally{ clearTimeout(to); if(extSig) extSig.removeEventListener('abort', stop); }
       if(r.status === 403){ uzVoiceOff = true; return null; }
       if(!r.ok){ toast('UzbekVoice: ' + (await r.text()).slice(0,150)); return null; }
       if(store_) await store_.put(key, r.clone());
     }
     return await audioCtx().decodeAudioData(await r.arrayBuffer());
-  }catch(e){ toast('UzbekVoice: ' + e.message); return null; }
+  }catch(e){ if(!(extSig && extSig.aborted)) toast('UzbekVoice: ' + (e.name === 'AbortError' ? 'javob kelmadi' : e.message)); return null; }
 }
 async function geminiClip(text, extSig){
-  const uz = await uzVoiceClip(String(arguments[0])); if(uz) return uz;
+  const uz = await uzVoiceClip(text, extSig); if(uz) return uz;
 
   if(clips.has(text)) return clips.get(text);
   const ctx = audioCtx(), key = getKey();
@@ -4141,7 +4375,7 @@ $('askSend').onclick = sendAsk;
 $('askInput').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); sendAsk(); } });
 
 /* ================= Dizayn va ovoz testi ================= */
-function applyTheme(v){ if(!['night','pearl','nordic','swiss','journal'].includes(v)) v = 'night'; document.documentElement.dataset.theme = v; store.set('theme', v); $('themeSel').value = v; }
+function applyTheme(v){ if(v !== 'night') v = v ? 'pearl' : 'night'; document.documentElement.dataset.theme = v; store.set('theme', v); $('themeSel').value = v; }
 applyTheme(store.get('theme') || 'night');
 $('themeSel').onchange = e => applyTheme(e.target.value);
 $('autoBoard').checked = store.get('auto_board') !== 'off';
@@ -6982,7 +7216,7 @@ function report(){
   }), el('h3', null, "O'qituvchi uchun: studentlar hisobotlarini tanlang"), inp, out);
 }
 const bar = el('div', 'wr-row-3');
-bar.append(btn('Bugungi takrorlash', review), btn('Imtihon bileti', exam), btn('Hisobot', report));
+bar.classList.add('tool-bar3'); bar.append(btn('Bugungi takrorlash', review), btn('Imtihon bileti', exam), btn('Hisobot', report));
 $('wr-pane-packs').before(bar);
 /* Qo'lyozma rasmidan matn */
 const photo = el('input'); photo.type = 'file'; photo.accept = 'image/*'; photo.hidden = true;
@@ -7022,40 +7256,96 @@ renderWrEvaluation = function(q, ev, mode){
 };
 })();
 
-/* ===== Profil ===== */
-$('btnProfile').onclick = () => {
-  const box = el('div'); box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true');
-  box.style.cssText = 'position:fixed;inset:0;z-index:2147483000;overflow:auto;background:#0b1224;color:#f4f1e8;padding:calc(20px + env(safe-area-inset-top)) 18px 40px';
-  const wrap = el('div'); wrap.style.cssText = 'max-width:480px;margin:auto;line-height:1.5'; box.append(wrap);
-  const css = 'display:block;width:100%;box-sizing:border-box;margin:4px 0 12px;padding:12px;border-radius:10px;border:1px solid #6b7391;font-size:16px;';
-  const btn = (text, fn) => { const b = el('button', null, text); b.style.cssText = css + 'background:#e8c46a;color:#1b1400;font-weight:700'; b.onclick = fn; wrap.append(b); };
-  wrap.append(el('h2', null, 'Profil'));
-  const inputs = [['reg_fn','Ism'],['reg_ln','Familiya'],['reg_un','Universitet']].map(([k, name]) => {
-    const l = el('label', null, name), i = el('input'); i.value = store.get(k) || ''; i.style.cssText = css + 'background:#fff;color:#111';
-    l.append(i); wrap.append(l); return [k, i];
-  });
+/* ===== Profil (sozlamalar ichida) ===== */
+[['pfFn','reg_fn'],['pfLn','reg_ln'],['pfUn','reg_un']].forEach(([id,k]) => { $(id).value = store.get(k) || ''; $(id).onchange = () => { if($(id).value.trim()) store.set(k, $(id).value.trim()); }; });
+$('btnSettings').addEventListener('click', () => {
+  ['pfFn','pfLn','pfUn'].forEach((id, n) => $(id).value = store.get(['reg_fn','reg_ln','reg_un'][n]) || '');
   const st = tests.map(getTestStats);
-  wrap.append(el('p', null, 'Testlar: ' + tests.length + ' · Tugatilgan: ' + st.filter(x => x.allDone).length + ' · Xato savollar: ' + st.reduce((a, x) => a + x.missedCount, 0)));
-  if(!st.length || st[0].missedCount !== undefined) tests.forEach((t, n) => {
-    if(st[n].missedCount) btn(t.name + ': ' + st[n].missedCount + ' ta xatoni takrorlash', () => { box.remove(); startReview(t); });
+  $('pfStat').textContent = 'Testlar: ' + tests.length + ' · Xato savollar: ' + st.reduce((a, x) => a + x.missedCount, 0);
+});
+/* suyuq shisha indikatori */
+(() => {
+  const dock = $('dock'), pill = el('span', 'lg-pill'); dock.append(pill);
+  let shown = false;
+  const fitLabels = () => dock.querySelectorAll('.dtab').forEach(b => {
+    b.style.fontSize = '';
+    if(!b.offsetWidth) return;
+    let n = parseFloat(getComputedStyle(b).fontSize);
+    while(n > 8 && b.scrollWidth > b.clientWidth){ n -= .5; b.style.fontSize = n + 'px'; b.style.setProperty('font-size', n + 'px', 'important'); }
   });
-  btn('Saqlash va yopish', () => { inputs.forEach(([k, i]) => { if(i.value.trim()) store.set(k, i.value.trim()); }); box.remove(); });
-  document.body.append(box);
-};
+  const move = () => { const t = dock.querySelector('.dtab.on');
+    const visible = !!(t && t.offsetWidth);
+    if(visible && !shown){ fitLabels(); pill.style.transition = 'none'; requestAnimationFrame(() => requestAnimationFrame(() => pill.style.transition = '')); }
+    shown = visible;
+    pill.style.opacity = t && t.offsetWidth ? '1' : '0';
+    if(t){ pill.style.width = (t.offsetWidth + 6) + 'px'; pill.style.transform = 'translateX(' + (t.offsetLeft - 3) + 'px)'; } };
+  new MutationObserver(r => { if(r.some(x => x.target !== pill)) move(); }).observe(dock, {subtree:true, attributes:true, attributeFilter:['class','hidden','style']  });
+  if(window.ResizeObserver) new ResizeObserver(move).observe(dock); else addEventListener('resize', move);
+  move();
+})();
+
+/* sahifani ekranga sig'dirish */
+(() => {
+  let wait;
+  const fit = () => {
+    const all = [...document.querySelectorAll('.screen')];
+    all.forEach(e => e.style.zoom = '');
+    const sc = all.find(e => e.offsetHeight); if(!sc) return;
+    const dock = $('dock'), free = innerHeight - (sc.getBoundingClientRect().top + scrollY) - (dock.offsetHeight ? dock.offsetHeight + 24 : 12);
+    const z = free / sc.offsetHeight;
+    if(z < 1 && z >= 0.72) sc.style.zoom = z.toFixed(3);
+  };
+  const later = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(fit); };
+  new MutationObserver(later).observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:['class','hidden']});
+  addEventListener('resize', later); later();
+})();
+
+/* ================= Orqaga tugmasi va Escape ================= */
+(() => {
+  const vis = id => { const n = $(id); return n && !n.hidden && n.getClientRects().length > 0; };
+  /* eng ustki ochiq narsani yopadigan amalni qaytaradi */
+  function topAction(){
+    if(vis('dialogModal')) return () => ($('dlgCancel').hidden ? $('dlgOk') : $('dlgCancel')).click();
+    if(document.querySelector('.menu-pop')) return closeMenus;
+    for(const id of ['wrEditor','editor']) if(vis(id)) return () => { const b = [...$(id).querySelectorAll('button')].find(x => x.textContent.trim() === 'Bekor'); if(b) b.click(); else $(id).hidden = true; };
+    if($('sheet').classList.contains('open')) return () => $('btnSheetClose').click();
+    if($('groupSheet').classList.contains('open')) return closeGroupSheet;
+    if($('settings').classList.contains('open')) return closeSettings;
+    const sc = document.querySelector('.screen.on');
+    if(!sc || sc.id === 'sc-upload') return null;
+    if(sc.id === 'sc-quiz') return () => $('btnExit').click();
+    if(sc.id === 'sc-written-play') return () => $('wrBtnExit').click();
+    return () => goTab(sc.id === 'sc-result' ? 'library' : 'upload');
+  }
+  const back = () => { const f = topAction(); if(f) f(); };
+  const tgBack = window.Telegram?.WebApp?.initData ? window.Telegram.WebApp.BackButton : null;
+  if(tgBack) tgBack.onClick(back);
+  let wait;
+  const sync = () => { clearTimeout(wait); wait = setTimeout(() => {
+    const can = !!topAction();
+    if(tgBack){ if(can) tgBack.show(); else tgBack.hide(); }
+    else if(can && !(history.state && history.state.ov)) history.pushState({ov:1}, '');
+  }, 250); };
+  if(!tgBack) addEventListener('popstate', () => { back(); sync(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') back(); });
+  new MutationObserver(sync).observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:['class','hidden']});
+  sync();
+})();
 
 /* ================= Majburiy sozlash (setup v2) ================= */
 (function(){
 const VER = 'v3';
 const LOG_URL = 'https://quiz-bot.07abrorbek.workers.dev/app'; // ixtiyoriy: Apps Script Web App manzili (foydalanuvchilar ro'yxati)
 const T = {
-uz:{h:"Ro'yxatdan o'tish",fn:'Ism',ln:'Familiya',un:'Universitet nomi',all:"Ism, familiya va universitetni kiriting.",priv:"Ism, familiya va universitet ilova egasiga yuborilishi mumkin. API kalit yuborilmaydi.",ok:'Tushunarli, boshlash',gh:'Bot qanday ishlaydi',g:['Yaratish: PDF yoki DOCX yuklang, AI undan test tuzadi','Kutubxona: saqlangan testlarni oching va ishlang','Aqlli qalam: xato javobni doskada tushuntiradi','Yozma ish: yozgan javobingizni tekshiradi','Lug\\\'at: so\\\'z qidiring va saqlang'],lang:'Til (interfeys va AI javoblari)',th:"Mavzu (qulay o'qish muhiti)",img:"Fon rasmi (ixtiyoriy)",pick:"Rasm tanlang",key:'Gemini API kaliti (majburiy, AI va ovoz uchun)',how:"Kalitni Google AI Studio'dan oling",save:'Saqlash va boshlash',need:"Gemini kalitini to'liq kiriting.",bad:'Kalit qabul qilinmadi. Tekshirib qayta kiriting.',wait:'Tekshirilmoqda...'},
-ru:{h:'Регистрация',fn:'Имя',ln:'Фамилия',un:'Название университета',all:'Введите имя, фамилию и университет.',ok:'Понятно, начать',gh:'Как работает бот',g:['Создать: загрузите PDF или DOCX, ИИ составит тест','Библиотека: открывайте и проходите сохранённые тесты','Умное перо: объясняет ошибку на доске','Письменная работа: проверяет ваш ответ','Словарь: ищите и сохраняйте слова'],lang:'Язык (интерфейс и ответы ИИ)',th:'Тема (удобная обстановка для учёбы)',img:"Фон (необязательно)",pick:"Выберите фото",key:'Ключ Gemini API (обязательно, для ИИ и озвучки)',how:"Получить ключ в Google AI Studio",save:'Сохранить и начать',need:'Введите ключ Gemini полностью.',bad:'Ключ не принят. Проверьте и введите снова.',wait:'Проверка...'},
-en:{h:'Registration',fn:'First name',ln:'Last name',un:'University',all:'Enter your first name, last name and university.',ok:'Got it, start',gh:'How the bot works',g:['Create: upload a PDF or DOCX and AI makes a test','Library: open and take your saved tests','Smart pen: explains a wrong answer on a board','Written work: checks your answer','Dictionary: search and save words'],lang:'Language (interface and AI replies)',th:'Theme (a comfortable study space)',img:"Background (optional)",pick:"Choose a picture",key:'Gemini API key (required, for AI and voice)',how:"Get a key from Google AI Studio",save:'Save and start',need:'Enter the full Gemini key.',bad:'The key was rejected. Check it and try again.',wait:'Checking...'}};
+uz:{h:"Ro'yxatdan o'tish",fn:'Ism',ln:'Familiya',un:'Universitet nomi',all:"Ism, familiya va universitetni kiriting.",priv:"Ism, familiya, universitet va Telegram ma'lumotlari ilova egasiga yuborilishi mumkin. API kalit yuborilmaydi.",ok:'Tushunarli, boshlash',gh:'Bot qanday ishlaydi',g:['Yaratish: PDF yoki DOCX yuklang, AI undan test tuzadi','Kutubxona: saqlangan testlarni oching va ishlang','Aqlli qalam: xato javobni doskada tushuntiradi','Yozma ish: yozgan javobingizni tekshiradi','Lug\\\'at: so\\\'z qidiring va saqlang'],lang:'Til (interfeys va AI javoblari)',th:"Mavzu (qulay o'qish muhiti)",img:"Fon rasmi (ixtiyoriy)",pick:"Rasm tanlang",key:'Gemini API kaliti (majburiy, AI va ovoz uchun)',how:"Kalitni Google AI Studio'dan oling",save:'Saqlash va boshlash',need:"Gemini kalitini to'liq kiriting.",bad:'Kalit qabul qilinmadi. Tekshirib qayta kiriting.',wait:'Tekshirilmoqda...'},
+ru:{h:'Регистрация',fn:'Имя',ln:'Фамилия',un:'Название университета',all:'Введите имя, фамилию и университет.',ok:'Понятно, начать',priv:'Имя, фамилия, университет и данные Telegram могут отправляться владельцу приложения. API-ключ не отправляется.',gh:'Как работает бот',g:['Создать: загрузите PDF или DOCX, ИИ составит тест','Библиотека: открывайте и проходите сохранённые тесты','Умное перо: объясняет ошибку на доске','Письменная работа: проверяет ваш ответ','Словарь: ищите и сохраняйте слова'],lang:'Язык (интерфейс и ответы ИИ)',th:'Тема (удобная обстановка для учёбы)',img:"Фон (необязательно)",pick:"Выберите фото",key:'Ключ Gemini API (обязательно, для ИИ и озвучки)',how:"Получить ключ в Google AI Studio",save:'Сохранить и начать',need:'Введите ключ Gemini полностью.',bad:'Ключ не принят. Проверьте и введите снова.',wait:'Проверка...'},
+en:{h:'Registration',fn:'First name',ln:'Last name',un:'University',all:'Enter your first name, last name and university.',ok:'Got it, start',priv:'Your name, university and Telegram data may be sent to the app owner. The API key is not sent.',gh:'How the bot works',g:['Create: upload a PDF or DOCX and AI makes a test','Library: open and take your saved tests','Smart pen: explains a wrong answer on a board','Written work: checks your answer','Dictionary: search and save words'],lang:'Language (interface and AI replies)',th:'Theme (a comfortable study space)',img:"Background (optional)",pick:"Choose a picture",key:'Gemini API key (required, for AI and voice)',how:"Get a key from Google AI Studio",save:'Save and start',need:'Enter the full Gemini key.',bad:'The key was rejected. Check it and try again.',wait:'Checking...'}};
 let box;
 function open(){
   if(box) return;
   box = document.createElement('div');
   box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true');
+  box.className = 'su-screen';
   box.style.cssText = 'position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#0b1224;color:#f4f1e8;padding:calc(20px + env(safe-area-inset-top)) 18px 40px';
   document.body.appendChild(box);
   [...document.body.children].forEach(e => { if(e !== box) e.inert = true; });
@@ -7065,16 +7355,19 @@ function draw(v){
   const t = T[v.lang] || T.uz;
   const inp = 'display:block;width:100%;box-sizing:border-box;margin:6px 0 16px;padding:12px;border-radius:10px;border:1px solid #6b7391;background:#fff;color:#111;font-size:16px';
   const opt = (o,c) => o.map(([a,b]) => `<option value="${a}"${a===c?' selected':''}>${b}</option>`).join('');
-  box.innerHTML = `<div style="max-width:480px;margin:auto;line-height:1.5"><h2>${t.h}</h2>
+  box.innerHTML = `<div class="su-card" style="max-width:480px;margin:auto;line-height:1.5"><h2>${t.h}</h2>
   ${['fn','ln','un'].map(k=>`<label>${t[k]}<input id="su_${k}" maxlength="100" style="${inp}"></label>`).join('')}
   <label>${t.lang}<select id="suLang" style="${inp}">${opt([['uz',"O'zbekcha"],['ru','Русский'],['en','English']],v.lang)}</select></label>
-  <label>${t.th}<select id="suTheme" style="${inp}">${opt([['night','Gold / Flins (dark)'],['pearl','Pearl'],['nordic','Nordic'],['swiss','Minimal'],['journal','Journal']],v.theme)}</select></label>
+  <label>${t.th}<select id="suTheme" style="${inp}">${opt([['night','Flins Gold'],['pearl','Liquid Glass']],v.theme === 'night' ? 'night' : 'pearl')}</select></label>
   <div>${t.img}</div><label style="${inp};text-align:center;cursor:pointer"><span id="suName">${t.pick}</span><input id="suFile" type="file" accept="image/*" hidden></label>
   <label>${t.key}<input id="suKey" type="password" autocomplete="off" style="${inp}"></label>
   <p style="margin:-6px 0 18px"><a id="suLink" href="https://aistudio.google.com/apikey" style="color:#e8c46a">${t.how}</a></p>
+  <p style="font-size:13px;opacity:.85">${t.priv}</p>
   <p id="suErr" role="alert" style="color:#ff9c9c"></p>
   <button id="suSave" style="width:100%;padding:14px;border:0;border-radius:12px;background:#e8c46a;color:#1b1400;font-size:16px;font-weight:700">${t.save}</button></div>`;
   const q = id => box.querySelector('#'+id);
+  const preview = th => { document.documentElement.dataset.theme = th; };
+  preview(q('suTheme').value); q('suTheme').onchange = () => preview(q('suTheme').value);
   q('suKey').value = v.key; ['fn','ln','un'].forEach(k => q('su_'+k).value = v[k]);
   q('suLink').onclick = e => { e.preventDefault(); openLink('https://aistudio.google.com/apikey'); };
   q('suFile').onchange = e => { const f = e.target.files[0]; if(f) q('suName').textContent = f.name; };
@@ -7094,7 +7387,7 @@ function draw(v){
       const bg = f ? await compressImage(f) : null;
       if(bg){ await WallDB.set(bg); applyFlinsStyle(bg); }
     }catch(e){}
-    store.set('lang', d.lang); store.set('theme', d.theme); store.set('gemini_key', d.key); ['fn','ln','un'].forEach(k => store.set('reg_'+k, d[k])); store.set('show_guide', '1');
+    store.set('lang', d.lang); store.set('theme', d.theme); store.set('gemini_key', d.key); ['fn','ln','un'].forEach(k => store.set('reg_'+k, d[k])); store.set('show_guide', '1'); store.set('priv_seen', '1');
     if(store.set('setup_version', VER)) return location.reload();
     [...document.body.children].forEach(e => e.inert = false);
     applyTheme(d.theme); refreshKeyNote(); box.remove(); box = null; guide();
@@ -7103,8 +7396,9 @@ function draw(v){
 function guide(){
   const t = T[LANG()] || T.uz, g = document.createElement('div');
   g.setAttribute('role','dialog'); g.setAttribute('aria-modal','true');
+  g.className = 'su-screen';
   g.style.cssText = 'position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#0b1224;color:#f4f1e8;padding:calc(20px + env(safe-area-inset-top)) 18px 40px;line-height:1.6';
-  g.innerHTML = `<div style="max-width:480px;margin:auto"><h2>${t.gh}</h2><ol>${t.g.map(x=>`<li>${x}</li>`).join('')}</ol><button style="width:100%;padding:14px;border:0;border-radius:12px;background:#e8c46a;color:#1b1400;font-size:16px;font-weight:700">${t.ok}</button></div>`;
+  g.innerHTML = `<div class="su-card" style="max-width:480px;margin:auto"><h2>${t.gh}</h2><ol>${t.g.map(x=>`<li>${x}</li>`).join('')}</ol><button style="width:100%;padding:14px;border:0;border-radius:12px;background:#e8c46a;color:#1b1400;font-size:16px;font-weight:700">${t.ok}</button></div>`;
   g.querySelector('button').onclick = () => { store.del('show_guide'); g.remove(); };
   document.body.appendChild(g);
 }
@@ -7112,7 +7406,9 @@ const need = () => store.get('setup_version') !== VER || !getKey();
 if(need()) open();
 else {
   if(store.get('show_guide')) guide();
-  if(LOG_URL) fetch(LOG_URL, {method:'POST', mode:'no-cors', body:JSON.stringify({initData:(tg&&tg.initData)||'', ism:store.get('reg_fn'), familiya:store.get('reg_ln'), uni:store.get('reg_un')})}).catch(()=>{});
+  const send = () => { if(LOG_URL) fetch(LOG_URL, {method:'POST', mode:'no-cors', body:JSON.stringify({initData:(tg&&tg.initData)||'', ism:store.get('reg_fn'), familiya:store.get('reg_ln'), uni:store.get('reg_un')})}).catch(()=>{}); };
+  if(store.get('priv_seen')) send();
+  else uiAlert((T[LANG()] || T.uz).priv, 'ℹ️').then(() => { store.set('priv_seen', '1'); send(); });
 }
 ['keyDel','setSave'].forEach(id => $(id).addEventListener('click', () => { if(!getKey()){ closeSettings(); open(); } }));
 })();
