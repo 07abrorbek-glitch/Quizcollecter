@@ -37,7 +37,7 @@
 [hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--tx);font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%}
 body{
-  min-height:100vh;min-height:100dvh;overscroll-behavior-y:none;
+  min-height:100vh;min-height:100dvh;
   background:
     radial-gradient(520px 340px at 12% -4%, rgba(234,185,73,.14), transparent 70%),
     radial-gradient(460px 360px at 92% 8%, rgba(99,178,255,.15), transparent 72%),
@@ -1429,7 +1429,7 @@ html[data-theme] .drop{padding:12px!important}
 html[data-theme] .drop svg{width:30px;height:30px}
 html[data-theme] .card{padding:11px!important;margin-bottom:8px!important}
 html[data-theme] .stepper button{height:42px;min-height:42px;width:48px}
-html,body{overflow-x:hidden}
+html,body{overflow-x:clip}
 /* Flins: metall oltin ramka, yorug'lik faqat ramkada yuradi */
 html[data-theme="night"][data-theme] :is(.lib-card,.qcard,.card,.tutor-hero,.drop,.grp-btn,.grp-row-btn,#opts:not(.locked) button,.fchip:not(.on),.chip:not(.on),.lpill,.lib-review,.exit-btn,.icon-btn,.more-btn,.theme-mini-btn,.quiz-tag){border:2px solid transparent!important;background-color:transparent!important;
   background-image:linear-gradient(#121a30,#0c1224),linear-gradient(110deg,#7a5410,#eab949 18%,#fff6c4 28%,#c8901c 40%,#7a5410 55%,#ffd75e 72%,#8a6212 88%,#7a5410)!important;
@@ -1534,6 +1534,15 @@ html[data-theme="pearl"][data-theme] :is(#suSave,.su-card button,#settings #setS
 @media (prefers-reduced-motion:reduce){.su-screen *,#settings *{animation:none!important}}
 html[data-theme="pearl"][data-theme] #settings .theme-preview :not(.theme-thumb,.theme-thumb *){color:#10162b!important;-webkit-text-fill-color:#10162b!important;opacity:1!important}
 html[data-theme="night"][data-theme] #settings :is(.theme-preview,.xbtn){border:2px solid transparent!important;background:linear-gradient(#0d1428,#0d1428) padding-box,linear-gradient(110deg,#7a5410,#eab949 18%,#fff6c4 28%,#c8901c 40%,#7a5410 55%,#ffd75e 72%,#8a6212 88%,#7a5410) border-box!important;background-size:100% 100%,300% 100%!important;animation:flinsgold 4s linear infinite}
+
+/* ===== Gold: barcha bo'limlarda bir xil effekt (#_ ustunlikni oshiradi) ===== */
+html[data-theme="night"][data-theme]:not(#__) :is(.play-btn,.chip.on,.fchip.on,.wr-mode-btn.on,#_){background:linear-gradient(110deg,#a97714,#eab949 25%,#fff3b8 45%,#d9a227 62%,#a97714)!important;background-size:250% 100%!important;border:2px solid #ffe494!important;opacity:1!important;animation:flinsbtn 4s linear infinite!important}
+html[data-theme="night"][data-theme]:not(#__) .play-btn:not(#_),html[data-theme="night"][data-theme]:not(#__) .play-btn:not(#_) *{color:#1b1200!important;-webkit-text-fill-color:#1b1200!important}
+html[data-theme="night"][data-theme]:not(#__) :is(.tool-bar3 button,.wr-exam-btn,.wr-row-3 .btn,.tchip,.thist-item,#tutorInput,#_){border:2px solid transparent!important;background:linear-gradient(#121a30,#0c1224) padding-box,linear-gradient(110deg,#7a5410,#eab949 18%,#fff6c4 28%,#c8901c 40%,#7a5410 55%,#ffd75e 72%,#8a6212 88%,#7a5410) border-box!important;background-size:100% 100%,300% 100%!important;color:#ffe9a8!important;-webkit-text-fill-color:#ffe9a8;box-shadow:0 0 9px rgba(255,196,50,.3)!important;animation:flinsgold 4s linear infinite!important}
+@media (prefers-reduced-motion:reduce){html[data-theme="night"][data-theme]:not(#__) :is(.play-btn,.tool-bar3 button,.wr-exam-btn,.tchip,.thist-item,#tutorInput,#_){animation:none!important}}
+html .more-btn{padding:0!important;display:grid!important;place-items:center;flex:none}
+html .more-btn svg{display:block}
+html[data-theme] .lib-card .lib-actions{margin-top:10px!important}
 </style>
 </head>
 <body>
@@ -3489,7 +3498,8 @@ function renderLibrary(){
     );
 
     const moreWrap = el('div', 'more-wrap');
-    const moreBtn = el('button', 'more-btn', '•••');
+    const moreBtn = el('button', 'more-btn');
+    moreBtn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
     moreBtn.type = 'button'; moreBtn.setAttribute('aria-label', 'Boshqa amallar');
     moreBtn.onclick = e => {
       e.stopPropagation();
@@ -6209,7 +6219,8 @@ function renderWrPacks(){
     );
 
     const moreWrap = el('div', 'more-wrap');
-    const moreBtn = el('button', 'more-btn', '•••');
+    const moreBtn = el('button', 'more-btn');
+    moreBtn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
     moreBtn.type = 'button'; moreBtn.setAttribute('aria-label', 'Boshqa amallar');
     moreBtn.onclick = e => {
       e.stopPropagation();
@@ -7282,22 +7293,6 @@ $('btnSettings').addEventListener('click', () => {
   new MutationObserver(r => { if(r.some(x => x.target !== pill)) move(); }).observe(dock, {subtree:true, attributes:true, attributeFilter:['class','hidden','style']  });
   if(window.ResizeObserver) new ResizeObserver(move).observe(dock); else addEventListener('resize', move);
   move();
-})();
-
-/* sahifani ekranga sig'dirish */
-(() => {
-  let wait;
-  const fit = () => {
-    const all = [...document.querySelectorAll('.screen')];
-    all.forEach(e => e.style.zoom = '');
-    const sc = all.find(e => e.offsetHeight); if(!sc) return;
-    const dock = $('dock'), free = innerHeight - (sc.getBoundingClientRect().top + scrollY) - (dock.offsetHeight ? dock.offsetHeight + 24 : 12);
-    const z = free / sc.offsetHeight;
-    if(z < 1 && z >= 0.72) sc.style.zoom = z.toFixed(3);
-  };
-  const later = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(fit); };
-  new MutationObserver(later).observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:['class','hidden']});
-  addEventListener('resize', later); later();
 })();
 
 /* ================= Orqaga tugmasi va Escape ================= */
