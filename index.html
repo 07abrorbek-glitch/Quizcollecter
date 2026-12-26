@@ -380,6 +380,19 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 #paperBody .bp-cards *{max-width:100%}
 #paperBody>.step{padding-left:30px}
 .sheet:not(.land) #paperBody>.step .t{font-size:18px;line-height:1.3}
+/* Ixcham ustunlar: tik holatda 2 ta, yotiqda 3 ta */
+.sheet #paperBody{column-count:2;column-width:auto;column-gap:12px}
+.sheet.land #paperBody{column-count:3;column-width:auto}
+@media (min-width:600px){.sheet #paperBody{column-count:3;column-width:auto}}
+.sheet #paperBody,.sheet #paperBody *:not(svg):not(svg *){min-width:0;overflow-wrap:break-word}
+.sheet #paperBody>*{max-width:100%;box-sizing:border-box}
+.sheet #paperBody .step{padding-left:23px;margin-bottom:8px}
+.sheet #paperBody .step .n{width:18px;height:18px;left:0;top:2px;font-size:12px;line-height:14px}
+.sheet #paperBody .step .t{font-size:15px!important;line-height:1.3!important}
+.sheet #paperBody h1,.sheet #paperBody h2,.sheet #paperBody h3,.sheet #paperBody>:first-child{font-size:20px!important}
+.sheet #paperBody :is(.sn-text,.sum-wrap *,.variant-card *){font-size:14px!important;line-height:1.3!important}
+.sheet #paperBody .sn-label{font-size:11px!important}
+@media (max-width:520px) and (orientation:portrait){.sheet.land #voiceLbl{display:none}.sheet.land .bp-next-bar{font-size:12px;padding:0 9px!important}}
 .bp-cards{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px;align-items:start}
 @media (min-width:520px){.bp-cards{grid-template-columns:1.35fr 1fr;gap:16px}
 }
