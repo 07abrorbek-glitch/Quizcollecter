@@ -897,18 +897,21 @@ html body #sheet#sheet#sheet #paperBody .wait{color:#2f6bff!important}
 html body #sheet#sheet#sheet #paperBody .err-line{color:#b4232f!important}
 html body #sheet#sheet#sheet #paperBody .err-line button{color:#b4232f!important;-webkit-text-fill-color:#b4232f!important;background:#ffecee!important}
 
-/* Imtihon tugmalari: ikkala mavzuda bir xil */
-html body #exam#exam button{background:#172541!important;color:#eef3ff!important;-webkit-text-fill-color:#eef3ff!important;border:1px solid #4a6499!important;box-shadow:none!important;backdrop-filter:none!important}
-html body #exam#exam button.main{background:#eab949!important;border-color:#eab949!important;color:#14100a!important;-webkit-text-fill-color:#14100a!important;font-weight:700}
-html body #exam#exam button.quit{border-color:#ff7a80!important;color:#ffb3b7!important;-webkit-text-fill-color:#ffb3b7!important}
-html body #exam#exam button.opt.sel{background:#4a3d12!important;border:2px solid #ffd45c!important}
+/* Imtihon: ilova mavzusi bilan bir xil */
+html body #exam#exam{background:var(--bg)!important;color:var(--tx)!important}
+html body #exam#exam :is(.ex-top,.ex-bot,.box){background:var(--s1)!important;border-color:var(--line)!important}
+html body #exam#exam :is(h2,h3,h4,p,span){color:var(--tx)!important;-webkit-text-fill-color:var(--tx)!important}
+html body #exam#exam .time.low{color:var(--bad)!important;-webkit-text-fill-color:var(--bad)!important}
+html body #exam#exam :is(button,select){background:var(--s2)!important;color:var(--tx)!important;-webkit-text-fill-color:var(--tx)!important;border:1.5px solid var(--line)!important;border-radius:15px!important;box-shadow:none!important}
+html body #exam#exam button.main{background:var(--a1,#eab949)!important;border-color:var(--a1,#eab949)!important;color:var(--aTx,#1f1502)!important;-webkit-text-fill-color:var(--aTx,#1f1502)!important;font-weight:800}
+html body #exam#exam button.quit{border-color:var(--bad)!important}
+html body #exam#exam button.opt.sel{border:2.5px solid var(--gold)!important;font-weight:800}
 html body #exam#exam button:disabled{opacity:.35}
-html body #exam#exam .grid button{background:#b3353f!important;border:2px solid transparent!important}
+html body #exam#exam .grid button{background:#b3353f!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:2px solid transparent!important}
 html body #exam#exam .grid button.ok{background:#1f8a52!important}
-html body #exam#exam .grid button.cur{border-color:#fff!important}
+html body #exam#exam .grid button.cur{border-color:var(--tx)!important}
 html body #exam#exam .ex-top button{padding:9px 12px;white-space:nowrap}
 html body #exam#exam .ex-top .time{white-space:nowrap;font-size:19px}
-
 /* Yengil rejim: kuchsiz telefonlarda qotmasligi uchun */
 *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 *:not([class*="spin"]):not([class*="load"]),*::before,*::after{animation-iteration-count:1!important}
@@ -3802,7 +3805,7 @@ function exSetup(){
   const body = el('div', 'ex-body'), sel = el('select');
   sel.style.cssText = 'width:100%;padding:12px;font:inherit;border-radius:12px';
   [['all', "Barcha to'plamlar"], ...list.map((t, i) => [i, t.name])].forEach(([v, n]) => { const o = el('option', null, n); o.value = v; sel.append(o); });
-  body.append(el('h2', null, '🎓 Real Imtihon Rejimi'), el('p', null, "Har bir testga 1 daqiqa. Aqlli doska ochilmaydi, javoblar oxirida ko'rinadi. Boshqa ilovaga o'tish qayd etiladi."), sel);
+  body.append(el('h2', null, '🎓 Real Imtihon Rejimi'), el('p', null, "Har bir testga 1 daqiqa. Aqlli doska ochilmaydi, javoblar oxirida ko'rinadi."), sel);
   [30, 50].forEach(n => {
     const b = exBtn(n + ' ta test — ' + n + ' daqiqa', 'opt', () => {
       const pool = (sel.value === 'all' ? list : [list[+sel.value]]).flatMap(t => t.questions);
@@ -3826,7 +3829,6 @@ function exStart(pool){
   exSave(); exRun();
 }
 function exRun(){
-  try{ tg?.enableClosingConfirmation?.(); }catch(e){}
   exOpen(); exDraw();
   clearInterval(exTick); exTick = setInterval(exClock, 500); exClock();
 }
@@ -3852,8 +3854,7 @@ function exDraw(){
     const i = ex.cur, t = el('textarea'), f = el('input'), v = ex.ans[i] || {};
     t.rows = 10; t.value = v.t || ''; t.placeholder = 'Javobingizni yozing';
     f.value = v.f || ''; f.placeholder = 'Yakuniy javob (son)';
-    t.style.cssText = f.style.cssText = 'width:100%;box-sizing:border-box;padding:12px;margin-bottom:8px;font:inherit;border-radius:12px;background:#172541;color:#fff;border:1px solid #34486c;user-select:text;-webkit-user-select:text';
-    t.onpaste = f.onpaste = e => e.preventDefault();
+    t.style.cssText = f.style.cssText = 'width:100%;box-sizing:border-box;padding:12px;margin-bottom:8px;font:inherit;border-radius:12px;background:var(--s2);color:var(--tx);border:1px solid var(--line);user-select:text;-webkit-user-select:text';
     t.oninput = f.oninput = () => {
       if(!ex) return;
       ex.ans[i] = t.value.trim() || f.value.trim() ? {t: t.value, f: f.value} : null; exSave();
@@ -3884,7 +3885,7 @@ function exFinish(){
   exBox.innerHTML = '';
   const body = el('div', 'ex-body');
   body.append(el('div', 'ex-pct', pct + '%'), el('h2', null, 'Baho: ' + g + ' — ' + name), el('h3', null, ok + ' / ' + n + " to'g'ri"),
-    el('p', null, 'Sarflangan vaqt: ' + exMMSS(spent)), el('p', null, "Qoidabuzarlik (ilovadan chiqish): " + r.viol), el('p', null, msg),
+    el('p', null, 'Sarflangan vaqt: ' + exMMSS(spent)), el('p', null, msg),
     exBtn("Xatolarni ko'rish", 'opt', e => {
       e.target.remove();
       r.qs.forEach((q, i) => { if(r.ans[i] !== q.a) body.append(el('h4', null, (i + 1) + '. ' + q.q), el('p', null, '❌ Siz: ' + (r.ans[i] === null ? 'belgilanmagan' : q.o[r.ans[i]])), el('p', null, "✅ To'g'ri: " + q.o[q.a])); });
@@ -3944,26 +3945,14 @@ async function exWritten(){
   ex = null; store.del(EX_KEY);
   body.innerHTML = '';
   body.append(el('div', 'ex-pct', pct + '%'), el('h2', null, 'Baho: ' + g + ' — ' + name), el('h3', null, fmtScore(got) + ' / ' + fmtScore(max) + ' ball'),
-    el('p', null, 'Sarflangan vaqt: ' + exMMSS(r.spent)), el('p', null, 'Qoidabuzarlik (ilovadan chiqish): ' + r.viol), el('p', null, msg));
+    el('p', null, 'Sarflangan vaqt: ' + exMMSS(r.spent)), el('p', null, msg));
   r.qs.forEach((q, i) => body.append(el('h4', null, (i + 1) + '. ' + q.prompt), el('p', null, fmtScore(r.res[i].score) + ' / ' + wrMaxPoints(q) + ' ball'),
     el('p', null, r.res[i].errors.join('\n')), el('p', null, r.res[i].better)));
   body.append(exBtn('Yopish', 'opt', exClose));
 }
-/* Anti-chit: chiqib ketish qayd etiladi */
-function exLeave(){ if(ex && !ex.submitted && !exAway){ exAway = true; ex.left = true; ex.viol++; exSave(); } }
-function exWarn(){ exModal('⚠️ Ogohlantirish! Siz imtihon oynasidan chiqdingiz. Bu qoidabuzarlik sifatida qayd etildi (' + ex.viol + '-marta). Vaqt to\'xtamaydi.', [['Davom etish', 'main']]); }
-function exBack(){ if(ex && exAway){ exAway = false; ex.left = false; exSave(); exClock(); if(ex) exWarn(); } }
-document.addEventListener('visibilitychange', () => document.hidden ? exLeave() : exBack());
-window.addEventListener('pagehide', exLeave);
-try{ tg?.onEvent?.('deactivated', exLeave); tg?.onEvent?.('activated', exBack); }catch(e){}
-window.addEventListener('beforeunload', e => { if(ex){ e.preventDefault(); e.returnValue = ''; } });
 $('exEntry').onclick = exSetup;
-/* Oyna yopilgan bo'lsa, imtihon davom etadi */
-try{
-  const old = JSON.parse(store.get(EX_KEY));
-  if(old && old.submitted){ ex = old; exOpen(); const b = el('div', 'ex-body'); b.append(el('h3', null, 'Yozma imtihon tekshiruvi tugamagan.'), exBtn('Tekshirishni davom ettirish', 'opt main', exWritten), exBtn('✕ Natijasiz chiqish', 'opt quit', exQuit)); exBox.append(b); }
-  else if(old){ ex = old; if(!ex.left) ex.viol++; ex.left = false; exSave(); exRun(); if(ex) exWarn(); }
-}catch(e){}
+/* Yopilgan imtihon tiklanmaydi: ilova kutubxonadan boshlanadi */
+store.del(EX_KEY);
 
 /* Doskani barmoq bilan va tugmalar bilan yonga surish (yotiqda ham) */
 (() => {
