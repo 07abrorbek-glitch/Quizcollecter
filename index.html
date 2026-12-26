@@ -908,6 +908,11 @@ html body #exam#exam .grid button.ok{background:#1f8a52!important}
 html body #exam#exam .grid button.cur{border-color:#fff!important}
 html body #exam#exam .ex-top button{padding:9px 12px;white-space:nowrap}
 html body #exam#exam .ex-top .time{white-space:nowrap;font-size:19px}
+
+/* Yengil rejim: kuchsiz telefonlarda qotmasligi uchun */
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+*:not([class*="spin"]):not([class*="load"]),*::before,*::after{animation-iteration-count:1!important}
+body.exam-on>*:not(#exam):not(script):not(style){display:none!important}
 </style>
 </head>
 <body>
@@ -3779,8 +3784,8 @@ const EX_KEY = 'exam_state';
 let ex = null, exTick = 0, exBox = null, exAway = false;
 const exSave = () => { if(ex) store.set(EX_KEY, JSON.stringify(ex)); };
 const exBtn = (text, cls, fn) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = fn; return b; };
-function exOpen(){ if(exBox) exBox.remove(); exBox = el('div'); exBox.id = 'exam'; document.body.append(exBox); }
-function exClose(){ clearInterval(exTick); ex = null; store.del(EX_KEY); if(exBox) exBox.remove(); exBox = null; try{ tg?.disableClosingConfirmation?.(); }catch(e){} }
+function exOpen(){ if(exBox) exBox.remove(); exBox = el('div'); exBox.id = 'exam'; document.body.append(exBox); document.body.classList.add('exam-on'); }
+function exClose(){ clearInterval(exTick); ex = null; store.del(EX_KEY); if(exBox) exBox.remove(); exBox = null; document.body.classList.remove('exam-on'); try{ tg?.disableClosingConfirmation?.(); }catch(e){} }
 function exModal(text, buttons){
   exBox.querySelector('.modal')?.remove();
   const m = el('div', 'modal'), box = el('div', 'box'), row = el('div', 'row');
