@@ -7041,7 +7041,8 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigat
 #sheet.land #paperBody .draw svg{max-height:30vw}
 #sheet .bp-arrow,#sheet #bpDots,#sheet #bpFollowBtn,#sheet .bp-title-pill .pencil-avatar{display:none!important}
 #sheet .bp-top{padding-top:4px!important;padding-bottom:4px!important}
-#livePen{position:absolute;left:0;top:0;width:28px;height:62px;z-index:30;pointer-events:none;transform-origin:14px 60px;filter:drop-shadow(5px 7px 4px rgba(0,0,0,.45))}
+#livePen svg{width:100%;height:100%;display:block;overflow:visible}
+#livePen{position:absolute;left:0;top:0;width:64px;height:64px;z-index:30;pointer-events:none;transform-origin:25.6px 59px;filter:drop-shadow(5px 7px 4px rgba(0,0,0,.45))}
 </style>
 <script>
 (() => {
@@ -7093,55 +7094,50 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigat
 
   const pen = document.createElement('div');
   pen.id = 'livePen'; pen.setAttribute('aria-hidden', 'true');
-  pen.innerHTML = '<svg viewBox="0 0 34 76" width="28" height="62" style="overflow:visible"><path id="pArmL" fill="none" stroke="#7a4f08" stroke-width="3" stroke-linecap="round"/><path id="pArmR" fill="none" stroke="#7a4f08" stroke-width="3" stroke-linecap="round"/><rect x="6" y="2" width="22" height="12" rx="6" fill="#f28b9b"/><rect x="6" y="11" width="22" height="6" fill="#c9ced8"/><rect x="6" y="17" width="22" height="37" fill="#f7c73d"/><path d="M6 54H28L17 74Z" fill="#f3d6a2"/><path d="M13 67H21L17 74Z" fill="#1e2638"/><g id="pOpen"><ellipse cx="12" cy="29" rx="4" ry="4.6" fill="#fff"/><ellipse cx="22" cy="29" rx="4" ry="4.6" fill="#fff"/><g id="pDots" fill="#1e2638"><circle cx="12" cy="29" r="2.4"/><circle cx="22" cy="29" r="2.4"/></g></g><path id="pHappy" d="M9 30Q12 25 15 30M19 30Q22 25 25 30" fill="none" stroke="#1e2638" stroke-width="2" stroke-linecap="round" visibility="hidden"/><g fill="#ff8a80" opacity=".75"><circle cx="9" cy="38" r="2.6"/><circle cx="25" cy="38" r="2.6"/></g><path id="pBrow" fill="none" stroke="#5d3b02" stroke-width="1.4" stroke-linecap="round"/><path id="pMouth" fill="#8e2436" stroke="#3b1a10" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // ilovadagi Aqlli qalam rasmining o'zi (gradient nomlari alohida)
+  const src = document.querySelector('[data-pencil] svg');
+  if(!src) return;
+  pen.innerHTML = src.outerHTML.replace(/pg(Body|Cap|Band)\d+/g, 'pg$1Live');
   paper.append(pen);
+  const eyes = pen.querySelector('.p-eye'), mouth = pen.querySelector('path[stroke="#5c3800"]');
+  const happy = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  Object.entries({d:'M31.5 40Q34.5 35 37.5 40M42.5 40Q45.5 35 48.5 40', fill:'none', stroke:'#1f1505', 'stroke-width':'2', 'stroke-linecap':'round'}).forEach(([k, v]) => happy.setAttribute(k, v));
+  eyes.after(happy);
 
-  // .paper ichidagi joy: yotiq (burilgan) holatda ham to'g'ri ishlaydi
   function pos(n){
     let x = 0, y = 0;
     for(let e = n; e && e !== paper; e = e.offsetParent){ x += e.offsetLeft - (e !== n ? e.scrollLeft : 0); y += e.offsetTop - (e !== n ? e.scrollTop : 0); }
     return {x, y};
   }
-  // harfga mos og'iz (eni, ochilishi) va kayfiyat
-  const LIPS = {a:[6,7], o:[3.8,6], u:[3,4], e:[6.5,4.5], i:[7,3], m:[5,0], b:[5,0], p:[5,0], f:[5.5,1.5], v:[5.5,1.5]};
-  let mw = 6, mh = 0, mood = 'smile', joyUntil = 0, wasBusy = false;
-  function face(t, ch){
-    const talk = !!ch && /[a-z']/i.test(ch), busy = !!point || !!body.querySelector('.fx.on .nib');
-    if(wasBusy && !busy) joyUntil = t + 2600;   // tushuntirib bo'lgach quvonadi
-    wasBusy = busy;
-    mood = body.querySelector('.err-line') ? 'sad' : body.querySelector('.wait') ? 'think' : (t < joyUntil && !busy) ? 'joy' : 'smile';
-    const [w, h] = talk ? (LIPS[ch.toLowerCase()] || [5.5, 3]) : mood === 'joy' ? [7, 7] : [6, 0];
-    mw += (w - mw) * .35; mh += (h - mh) * .35;
-    const set = (id, k, v) => $(id).setAttribute(k, v);
-    const l = 17 - mw, r = 17 + mw, c = mood === 'sad' ? -5 : 4;
-    set('pMouth', 'd', 'M' + l + ' 42Q17 ' + (42 + c) + ' ' + r + ' 42Q17 ' + (42 + c + mh * 1.6) + ' ' + l + ' 42Z');
-    set('pHappy', 'visibility', mood === 'joy' ? 'visible' : 'hidden');
-    set('pOpen', 'visibility', mood === 'joy' ? 'hidden' : 'visible');
-    const blink = t % 3400 < 130;
-    set('pOpen', 'transform', blink ? 'translate(0 26.1) scale(1 .1)' : '');
-    set('pDots', 'transform', mood === 'think' ? 'translate(1.2 -1.6)' : 'translate(' + Math.max(-1.4, Math.min(1.4, vx * .5)) + ' 0)');
-    set('pBrow', 'd', mood === 'sad' ? 'M8 23L15 20M19 20L26 23' : mood === 'think' ? 'M8 22L15 22M19 20Q23 17 26 20' : 'M8 22Q11.500 19 15 22M19 22Q22.500 19 26 22');
-    const g = calm ? 0 : Math.sin(t / 240) * (talk ? 8 : 2), up = mood === 'joy' ? 22 : 0;
-    set('pArmL', 'd', 'M6 42Q-5 ' + (47 - g / 2) + ' -8 ' + (42 - g - up));
-    set('pArmR', 'd', 'M28 42Q39 ' + (47 + g / 2) + ' 42 ' + (42 + g - up));
-  }
-  let x = 200, y = 300, vx = 0, vy = 0, ang = 30;
+  let x = 200, y = 300, ang = 0, lip = 0, last = 0, joyUntil = 0, wasBusy = false;
   (function loop(t){
     requestAnimationFrame(loop);
     if(sheet.hidden) return;
+    const dt = Math.min(50, (t || 0) - last); last = t || 0;
     const nib = body.querySelector('.fx.on .nib');
-    const writing = nib && nib.parentElement.textContent.length > 0;
-    let tx = paper.clientWidth - 44, ty = paper.clientHeight - 130;
-    if(nib){ const p = pos(nib); tx = p.x + 2; ty = p.y + (nib.offsetHeight || 20); }
-    else if(point && point.isConnected){ const p = pos(point); tx = p.x + Math.min(point.offsetWidth - 20, 40 + (Math.sin(t / 420) + 1) * 60); ty = p.y + point.offsetHeight - 2; }
-    // prujina harakati: tezlashadi, sekinlashadi, biroz tebranadi
-    vx = (vx + (tx - x) * .08) * .72; vy = (vy + (ty - y) * .08) * .72;
-    x += vx; y += vy;
-    const lift = calm ? 0 : Math.min(16, Math.hypot(tx - x, ty - y) * .12);
-    const jx = writing && !calm ? Math.sin(t / 38) * 1.8 : 0, jy = writing && !calm ? Math.cos(t / 57) * 1.4 : 0;
-    ang += (30 + Math.max(-22, Math.min(22, vx * 2.2)) - ang) * .15;
-    pen.style.transform = 'translate(' + (x - 14 + jx) + 'px,' + (y - 60 - lift + jy - (mood === 'joy' && !calm ? Math.abs(Math.sin((t || 0) / 170)) * 7 : 0)) + 'px) rotate(' + (ang + jx * 2) + 'deg) scale(' + (1 + lift / 160) + ',' + (1 + lift / 160 + (calm ? 0 : Math.sin((t || 0) / 500) * .025)) + ')';
-    face(t, writing ? nib.parentElement.firstChild.textContent.slice(-1) : (point ? 'aeoim '[Math.floor(t / 130) % 6] : ''));
+    const writing = !!nib && nib.parentElement.textContent.length > 0;
+    let tx = paper.clientWidth - 40, ty = paper.clientHeight - 125;
+    if(nib){ const p = pos(nib); tx = p.x + 3; ty = p.y + (nib.offsetHeight || 20); }
+    else if(point && point.isConnected){ const p = pos(point); tx = p.x + Math.min(point.offsetWidth - 20, 120); ty = p.y + point.offsetHeight; }
+    // silliq, tebranmasdan yaqinlashadi
+    const k = calm ? 1 : 1 - Math.exp(-dt / 140), dx = (tx - x) * k;
+    x += dx; y += (ty - y) * k;
+    ang += (Math.max(-7, Math.min(7, dx * 1.5)) - ang) * .08;
+    const bob = calm || writing ? 0 : Math.sin(t / 700) * 2;
+    pen.style.transform = 'translate(' + (x - 25.6) + 'px,' + (y - 59 + bob) + 'px) rotate(' + ang + 'deg)';
+
+    const busy = writing || !!point;
+    if(wasBusy && !busy) joyUntil = t + 2200;
+    wasBusy = busy;
+    const sad = !!body.querySelector('.err-line'), think = !!body.querySelector('.wait'), joy = !busy && !sad && !think && t < joyUntil;
+    // og'iz sekin va yumshoq ochilib-yopiladi
+    lip += ((busy ? 1.5 + Math.abs(Math.sin(t / 170)) * 3.5 : 0) - lip) * .2;
+    mouth.setAttribute('d', sad ? 'M36 48Q40 44.500 44 48' : lip > .4 ? 'M36 45.500Q40 47 44 45.500Q40 ' + (47 + lip * 1.6) + ' 36 45.500Z' : 'M36 45.500Q40 ' + (joy ? 51 : 49) + ' 44 45.500');
+    mouth.setAttribute('fill', !sad && lip > .4 ? '#7a2a1a' : 'none');
+    happy.style.display = joy ? '' : 'none';
+    eyes.style.display = joy ? 'none' : '';
+    const blink = t % 4200 < 120;
+    eyes.setAttribute('transform', blink ? 'translate(0 35.1) scale(1 .1)' : think ? 'translate(1 -1.5)' : '');
   })(0);
 })();
 </script>
