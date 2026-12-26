@@ -3791,7 +3791,7 @@ function exOpen(){ if(exBox) exBox.remove(); exBox = el('div'); exBox.id = 'exam
 function exClose(){ clearInterval(exTick); ex = null; store.del(EX_KEY); if(exBox) exBox.remove(); exBox = null; document.body.classList.remove('exam-on'); try{ tg?.disableClosingConfirmation?.(); }catch(e){} }
 function exModal(text, buttons){
   exBox.querySelector('.modal')?.remove();
-  const m = el('div', 'modal'), box = el('div', 'box'), row = el('div', 'row');
+  const m = el('div', 'modal open'), box = el('div', 'box'), row = el('div', 'row');
   buttons.forEach(([t, cls, fn]) => row.append(exBtn(t, cls, () => { m.remove(); if(fn) fn(); })));
   box.append(el('p', null, text), row); m.append(box); exBox.append(m);
 }
