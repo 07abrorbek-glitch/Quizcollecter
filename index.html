@@ -393,6 +393,38 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .sheet #paperBody :is(.sn-text,.sum-wrap *,.variant-card *){font-size:14px!important;line-height:1.3!important}
 .sheet #paperBody .sn-label{font-size:11px!important}
 @media (max-width:520px) and (orientation:portrait){.sheet.land #voiceLbl{display:none}.sheet.land .bp-next-bar{font-size:12px;padding:0 9px!important}}
+/* Ko'k doskada yozuv doim och rangda */
+html .sheet .paper #paperBody .ttl{color:#ffd45c!important;-webkit-text-fill-color:#ffd45c!important}
+html .sheet .paper #paperBody .step .t,html .sheet .paper #paperBody .step .t *{color:#f2f7ff!important;-webkit-text-fill-color:#f2f7ff!important;opacity:1}
+html .sheet .paper #paperBody .step .n{color:#ffd45c!important;-webkit-text-fill-color:#ffd45c!important}
+html .sheet .paper #paperBody .draw{color:#f2f7ff}
+html .sheet .paper #paperBody .draw svg text{fill:#f2f7ff!important}
+html .sheet .paper .bp-top button:not(#bpFollowBtn){color:#f2f7ff!important;-webkit-text-fill-color:#f2f7ff!important;opacity:1}
+/* Surish */
+.sheet #paperScroll,.sheet #paperScroll *{touch-action:none}
+.sheet #paperScroll{cursor:grab}
+.sheet .bp-arrow{flex:none;width:38px;height:32px;padding:0;border-radius:12px;border:1px solid rgba(255,212,92,.6);background:#0d1e3a;color:#ffd45c!important;-webkit-text-fill-color:#ffd45c!important;font-size:22px;line-height:1}
+.sheet:not(.land) .bp-next-bar{flex:1 1 0!important;width:auto!important;min-width:0}
+#paperBody .sticky-wrap,#paperBody .bp-cards>*{break-inside:avoid}
+.sheet.land .bp-top{padding-top:3px!important;padding-bottom:3px!important}
+html #sheet .paper .bp-top button:not(#bpFollowBtn),html #sheet .paper .bp-top button:not(#bpFollowBtn) *{color:#f2f7ff!important;-webkit-text-fill-color:#f2f7ff!important;opacity:1}
+html #sheet #paperBody .step .n,html #sheet .paper .bp-arrow{color:#ffd45c!important;-webkit-text-fill-color:#ffd45c!important;opacity:1}
+#paperBody .sticky-wrap{display:inline-block;width:100%;vertical-align:top}
+.bp-nav{display:flex;}
+/* Yorug' doska */
+html #sheet .paper .bp-stage,html #sheet .paper .bp-body-wrap{background:#fbfaf5!important}
+html #sheet .paper #paperScroll{background-color:#fbfaf5!important;background-image:linear-gradient(to right,rgba(40,90,160,.10) 1px,transparent 1px),linear-gradient(to bottom,rgba(40,90,160,.10) 1px,transparent 1px)!important;background-size:22px 22px!important;color:#15233f!important}
+html #sheet .paper #paperBody{column-rule-color:rgba(30,60,110,.28)!important}
+html #sheet .paper #paperBody .ttl{color:#8a5a00!important;-webkit-text-fill-color:#8a5a00!important}
+html #sheet .paper #paperBody .step .t,html #sheet .paper #paperBody .step .t *{color:#15233f!important;-webkit-text-fill-color:#15233f!important}
+html #sheet .paper #paperBody .step .n{color:#8a5a00!important;-webkit-text-fill-color:#8a5a00!important;border-color:#b98712!important;background:#fff3c4!important}
+html #sheet .paper #paperBody .draw{background:transparent!important;border-color:rgba(30,60,110,.3)!important}
+/* chizma ranglari yorug' fonga ag'dariladi */
+html #sheet .paper #paperBody .draw svg{filter:invert(1) hue-rotate(180deg) saturate(1.4) brightness(.9)}
+.bp-nav{gap:6px;align-items:center;flex:1 1 100%;min-width:0}
+html #sheet .bp-nav .bp-next-bar{flex:1 1 0!important;width:auto!important;min-width:0;margin:0!important;white-space:nowrap}
+html #sheet.land .bp-nav{flex:none}
+html #sheet.land .bp-nav .bp-next-bar{flex:none!important;font-size:12px}
 .bp-cards{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px;align-items:start}
 @media (min-width:520px){.bp-cards{grid-template-columns:1.35fr 1fr;gap:16px}
 }
@@ -1332,13 +1364,14 @@ html[data-theme="pearl"] .dock:not(#_) .dtab.on .dicon{background-color:rgba(0, 
       <div class="qcard">
         <div class="qcard-ribbon">
           <span class="qr-s"><i>S</i> COLLECTOR</span>
-          <span class="qr-elem">✦ FLINS · OLTIN</span>
+          
         </div>
         <h2 class="qtext" id="qText"></h2>
       </div>
 
       <div class="opts" id="opts"></div>
       <div class="feedback" id="feedback" aria-live="polite"></div>
+      <button class="btn quiet" type="button" id="btnNextTest" style="width:100%;margin-top:12px">Keyingi test &rarr;</button>
     </section>
 
 
@@ -1497,7 +1530,7 @@ html[data-theme="pearl"] .dock:not(#_) .dtab.on .dicon{background-color:rgba(0, 
           <button type="button" class="bp-send" id="askSend" aria-label="Yuborish">&uarr;</button>
         </div>
 
-        <button type="button" class="bp-next-bar" id="btnNext">Tushundim, keyingi savol &rarr;</button>
+        <button type="button" class="bp-next-bar" id="btnNext">Keyingi test &rarr;</button>
       </div>
     </div>
   </div>
@@ -1685,9 +1718,7 @@ function makePencilSVG(uid){
       '<path d="M36 45.5 Q40 49 44 45.5" fill="none" stroke="#5c3800" stroke-width="2" stroke-linecap="round"/>',
       '<ellipse cx="30.5" cy="43.5" rx="2.3" ry="1.3" fill="#ff9457" opacity=".55"/>',
       '<ellipse cx="49.5" cy="43.5" rx="2.3" ry="1.3" fill="#ff9457" opacity=".55"/>',
-      // Tiny spark star beside pencil
-      '<path d="M62 18 l1.8 4.2 4.2 1.8 -4.2 1.8 -1.8 4.2 -1.8-4.2 -4.2-1.8 4.2-1.8z" fill="#ffe794"/>',
-    '</g>',
+      '</g>',
     '</svg>'
   ].join('');
 }
@@ -2328,6 +2359,7 @@ function renderQuestion(){
     ? ('Takrorlash · ' + (S.test ? S.test.name : ''))
     : (S.test ? (groups(S.test) > 1 ? S.test.name + ' · ' + (S.group + 1) + '-guruh' : S.test.name) : '');
   $('qText').textContent = q.q;
+  $('btnNextTest').hidden = false;
   const wrap = $('opts'); wrap.innerHTML = ''; wrap.classList.remove('locked');
   q.options.forEach((t, idx) => {
     const b = el('button', 'opt'); b.type = 'button';
@@ -2365,6 +2397,7 @@ function showWrongFeedback(q, chosen){
 
 function choose(idx){
   if(S.locked) return; S.locked = true;
+  $('btnNextTest').hidden = true;
   const run = S.run;
   const q = S.quiz[S.i];
   const absIdx = S.mode === 'review' ? S.reviewIdx[S.i] : (S.test ? S.group * S.test.size + S.i : -1);
@@ -2392,6 +2425,14 @@ function choose(idx){
   }
 }
 
+// Javob bermasdan o'tish: savol xatolar ro'yxatiga tushadi
+$('btnNextTest').onclick = () => {
+  if(S.locked) return; S.locked = true;
+  S.wrong++;
+  addMissed(S.test, S.mode === 'review' ? S.reviewIdx[S.i] : (S.test ? S.group * S.test.size + S.i : -1));
+  if(S.mode === 'quiz') saveProg(S.i + 1); else saveState();
+  nextQuestion();
+};
 function nextQuestion(){
   S.i++;
   if(S.i >= S.quiz.length) showResult(); else renderQuestion();
@@ -3453,8 +3494,9 @@ function buildVariantAndSummaryCards(data, ctx, isFollow){
   return grid;
 }
 
+let dragPause = 0; // qo'lda surilganda kuzatish biroz kutadi
 function smartScroll(node){
-  if(!S.follow || !node) return;
+  if(!S.follow || !node || Date.now() < dragPause) return;
   const sc = $('paperScroll');
   if(!sc) return;
   try{
@@ -3629,7 +3671,7 @@ function openBoard(q, chosen, mode){
   resetBoardContent();
   $('askInput').value = ''; $('askSend').disabled = false;
   $('btnNext').hidden = (m !== 'quiz');
-  $('btnNext').textContent = S.i + 1 >= S.quiz.length ? "Tushundim, natijani ko'rish →" : 'Tushundim, keyingi savol →';
+  $('btnNext').textContent = S.i + 1 >= S.quiz.length ? "Tushundim, natijani ko'rish →" : 'Keyingi test →';
 
   const sh = $('sheet'); sh.hidden = false;
   requestAnimationFrame(() => requestAnimationFrame(() => sh.classList.add('open')));
@@ -3844,6 +3886,31 @@ try{
   else if(old){ ex = old; if(!ex.left) ex.viol++; ex.left = false; exSave(); exRun(); if(ex) exWarn(); }
 }catch(e){}
 
+/* Doskani barmoq bilan va tugmalar bilan yonga surish (yotiqda ham) */
+(() => {
+  const sc = $('paperScroll'); let start = null;
+  const pos = e => {
+    const turned = $('sheet').classList.contains('land') && matchMedia('(max-width:520px) and (orientation:portrait)').matches;
+    return turned ? e.clientY : e.clientX;
+  };
+  sc.addEventListener('pointerdown', e => { if(e.target.closest('button,input,textarea,a')) return; start = {p: pos(e), left: sc.scrollLeft, id: e.pointerId}; });
+  sc.addEventListener('pointermove', e => {
+    if(!start || e.pointerId !== start.id) return;
+    const d = pos(e) - start.p;
+    if(Math.abs(d) < 6) return;
+    try{ sc.setPointerCapture(e.pointerId); }catch(err){}
+    dragPause = Date.now() + 6000; sc.scrollLeft = start.left - d;
+  });
+  ['pointerup', 'pointercancel'].forEach(n => sc.addEventListener(n, () => { start = null; }));
+  const next = $('btnNext'), nav = el('div', 'bp-nav');
+  next.before(nav); nav.append(next);
+  [[-1, '‹'], [1, '›']].forEach(([dir, text]) => {
+    const b = el('button', 'bp-arrow', text); b.type = 'button';
+    b.setAttribute('aria-label', dir < 0 ? 'Chapga' : "O'ngga");
+    b.onclick = () => { dragPause = Date.now() + 6000; sc.scrollBy({left: dir * sc.clientWidth * 0.8, behavior: 'smooth'}); };
+    dir < 0 ? next.before(b) : next.after(b);
+  });
+})();
 /* Tik / yotiq doska */
 function setLand(on){
   $('sheet').classList.toggle('land', on);
