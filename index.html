@@ -7041,7 +7041,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigat
 #sheet.land #paperBody .draw svg{max-height:30vw}
 #sheet .bp-arrow,#sheet #bpDots,#sheet #bpFollowBtn,#sheet .bp-title-pill .pencil-avatar{display:none!important}
 #sheet .bp-top{padding-top:4px!important;padding-bottom:4px!important}
-#livePen{position:absolute;left:0;top:0;width:34px;height:96px;z-index:30;pointer-events:none;transform-origin:17px 94px;filter:drop-shadow(5px 7px 4px rgba(0,0,0,.45))}
+#livePen{position:absolute;left:0;top:0;width:28px;height:62px;z-index:30;pointer-events:none;transform-origin:14px 60px;filter:drop-shadow(5px 7px 4px rgba(0,0,0,.45))}
 </style>
 <script>
 (() => {
@@ -7093,7 +7093,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigat
 
   const pen = document.createElement('div');
   pen.id = 'livePen'; pen.setAttribute('aria-hidden', 'true');
-  pen.innerHTML = '<svg viewBox="0 0 34 96" width="34" height="96" style="overflow:visible"><path id="pArmL" fill="none" stroke="#7a4f08" stroke-width="3" stroke-linecap="round"/><path id="pArmR" fill="none" stroke="#7a4f08" stroke-width="3" stroke-linecap="round"/><rect x="6" y="2" width="22" height="12" rx="6" fill="#f28b9b"/><rect x="6" y="12" width="22" height="7" fill="#c9ced8"/><rect x="6" y="19" width="22" height="55" fill="#f7c73d"/><rect x="24" y="19" width="4" height="55" fill="#dca41d"/><path d="M6 74H28L17 94Z" fill="#f3d6a2"/><path d="M13 87H21L17 94Z" fill="#1e2638"/><g fill="#fff"><ellipse id="pEyeL" cx="12" cy="34" rx="4" ry="4.6"/><ellipse id="pEyeR" cx="22" cy="34" rx="4" ry="4.6"/></g><g fill="#1e2638"><circle id="pDotL" cx="12" cy="34" r="2"/><circle id="pDotR" cx="22" cy="34" r="2"/></g><g id="pBrow" stroke="#5d3b02" stroke-width="1.6" stroke-linecap="round"><path d="M8 27L15 26"/><path d="M19 26L26 27"/></g><ellipse id="pMouth" cx="17" cy="48" rx="5" ry="1" fill="#7a1f2b" stroke="#3b1a10" stroke-width="1.2"/></svg>';
+  pen.innerHTML = '<svg viewBox="0 0 34 76" width="28" height="62" style="overflow:visible"><path id="pArmL" fill="none" stroke="#7a4f08" stroke-width="3" stroke-linecap="round"/><path id="pArmR" fill="none" stroke="#7a4f08" stroke-width="3" stroke-linecap="round"/><rect x="6" y="2" width="22" height="12" rx="6" fill="#f28b9b"/><rect x="6" y="11" width="22" height="6" fill="#c9ced8"/><rect x="6" y="17" width="22" height="37" fill="#f7c73d"/><path d="M6 54H28L17 74Z" fill="#f3d6a2"/><path d="M13 67H21L17 74Z" fill="#1e2638"/><g id="pOpen"><ellipse cx="12" cy="29" rx="4" ry="4.6" fill="#fff"/><ellipse cx="22" cy="29" rx="4" ry="4.6" fill="#fff"/><g id="pDots" fill="#1e2638"><circle cx="12" cy="29" r="2.4"/><circle cx="22" cy="29" r="2.4"/></g></g><path id="pHappy" d="M9 30Q12 25 15 30M19 30Q22 25 25 30" fill="none" stroke="#1e2638" stroke-width="2" stroke-linecap="round" visibility="hidden"/><g fill="#ff8a80" opacity=".75"><circle cx="9" cy="38" r="2.6"/><circle cx="25" cy="38" r="2.6"/></g><path id="pBrow" fill="none" stroke="#5d3b02" stroke-width="1.4" stroke-linecap="round"/><path id="pMouth" fill="#8e2436" stroke="#3b1a10" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   paper.append(pen);
 
   // .paper ichidagi joy: yotiq (burilgan) holatda ham to'g'ri ishlaydi
@@ -7102,22 +7102,28 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigat
     for(let e = n; e && e !== paper; e = e.offsetParent){ x += e.offsetLeft - (e !== n ? e.scrollLeft : 0); y += e.offsetTop - (e !== n ? e.scrollTop : 0); }
     return {x, y};
   }
-  // harfga mos og'iz shakli: [eni, balandligi]
-  const LIPS = {a:[5.5,5], o:[3.6,4.6], u:[2.8,3.2], e:[5.8,3], i:[6,2], m:[4.5,.5], b:[4.5,.5], p:[4.5,.5], f:[5,1.2], v:[5,1.2]};
-  let mw = 5, mh = 1;
+  // harfga mos og'iz (eni, ochilishi) va kayfiyat
+  const LIPS = {a:[6,7], o:[3.8,6], u:[3,4], e:[6.5,4.5], i:[7,3], m:[5,0], b:[5,0], p:[5,0], f:[5.5,1.5], v:[5.5,1.5]};
+  let mw = 6, mh = 0, mood = 'smile', joyUntil = 0, wasBusy = false;
   function face(t, ch){
-    const talk = !!ch && /[a-z']/i.test(ch);
-    const [w, h] = talk ? (LIPS[ch.toLowerCase()] || [4.6, 2.4]) : [5, .8];
+    const talk = !!ch && /[a-z']/i.test(ch), busy = !!point || !!body.querySelector('.fx.on .nib');
+    if(wasBusy && !busy) joyUntil = t + 2600;   // tushuntirib bo'lgach quvonadi
+    wasBusy = busy;
+    mood = body.querySelector('.err-line') ? 'sad' : body.querySelector('.wait') ? 'think' : (t < joyUntil && !busy) ? 'joy' : 'smile';
+    const [w, h] = talk ? (LIPS[ch.toLowerCase()] || [5.5, 3]) : mood === 'joy' ? [7, 7] : [6, 0];
     mw += (w - mw) * .35; mh += (h - mh) * .35;
     const set = (id, k, v) => $(id).setAttribute(k, v);
-    set('pMouth', 'rx', mw); set('pMouth', 'ry', mh);
-    const blink = t % 3400 < 130 ? .5 : 4.6;
-    const look = Math.max(-1.6, Math.min(1.6, vx * .5));
-    ['L', 'R'].forEach(k => { set('pEye' + k, 'ry', blink); set('pDot' + k, 'r', blink < 1 ? .4 : 2); set('pDot' + k, 'transform', 'translate(' + look + ' ' + (talk ? 0 : .8) + ')'); });
-    set('pBrow', 'transform', 'translate(0 ' + (talk ? -1.5 - Math.sin(t / 310) : 0) + ')');
-    const g = calm ? 0 : Math.sin(t / 260) * (talk ? 9 : 2);
-    set('pArmL', 'd', 'M6 54Q-5 ' + (58 - g / 2) + ' -8 ' + (52 - g));
-    set('pArmR', 'd', 'M28 54Q39 ' + (58 + g / 2) + ' 42 ' + (52 + g));
+    const l = 17 - mw, r = 17 + mw, c = mood === 'sad' ? -5 : 4;
+    set('pMouth', 'd', 'M' + l + ' 42Q17 ' + (42 + c) + ' ' + r + ' 42Q17 ' + (42 + c + mh * 1.6) + ' ' + l + ' 42Z');
+    set('pHappy', 'visibility', mood === 'joy' ? 'visible' : 'hidden');
+    set('pOpen', 'visibility', mood === 'joy' ? 'hidden' : 'visible');
+    const blink = t % 3400 < 130;
+    set('pOpen', 'transform', blink ? 'translate(0 26.1) scale(1 .1)' : '');
+    set('pDots', 'transform', mood === 'think' ? 'translate(1.2 -1.6)' : 'translate(' + Math.max(-1.4, Math.min(1.4, vx * .5)) + ' 0)');
+    set('pBrow', 'd', mood === 'sad' ? 'M8 23L15 20M19 20L26 23' : mood === 'think' ? 'M8 22L15 22M19 20Q23 17 26 20' : 'M8 22Q11.500 19 15 22M19 22Q22.500 19 26 22');
+    const g = calm ? 0 : Math.sin(t / 240) * (talk ? 8 : 2), up = mood === 'joy' ? 22 : 0;
+    set('pArmL', 'd', 'M6 42Q-5 ' + (47 - g / 2) + ' -8 ' + (42 - g - up));
+    set('pArmR', 'd', 'M28 42Q39 ' + (47 + g / 2) + ' 42 ' + (42 + g - up));
   }
   let x = 200, y = 300, vx = 0, vy = 0, ang = 30;
   (function loop(t){
@@ -7134,7 +7140,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigat
     const lift = calm ? 0 : Math.min(16, Math.hypot(tx - x, ty - y) * .12);
     const jx = writing && !calm ? Math.sin(t / 38) * 1.8 : 0, jy = writing && !calm ? Math.cos(t / 57) * 1.4 : 0;
     ang += (30 + Math.max(-22, Math.min(22, vx * 2.2)) - ang) * .15;
-    pen.style.transform = 'translate(' + (x - 17 + jx) + 'px,' + (y - 94 - lift + jy) + 'px) rotate(' + (ang + jx * 2) + 'deg) scale(' + (1 + lift / 160) + ',' + (1 + lift / 160 + (calm ? 0 : Math.sin((t || 0) / 500) * .025)) + ')';
+    pen.style.transform = 'translate(' + (x - 14 + jx) + 'px,' + (y - 60 - lift + jy - (mood === 'joy' && !calm ? Math.abs(Math.sin((t || 0) / 170)) * 7 : 0)) + 'px) rotate(' + (ang + jx * 2) + 'deg) scale(' + (1 + lift / 160) + ',' + (1 + lift / 160 + (calm ? 0 : Math.sin((t || 0) / 500) * .025)) + ')';
     face(t, writing ? nib.parentElement.firstChild.textContent.slice(-1) : (point ? 'aeoim '[Math.floor(t / 130) % 6] : ''));
   })(0);
 })();
