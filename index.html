@@ -3132,7 +3132,7 @@ function speakWeb(text, est, extSig){
   return new Promise(done => {
     if(!voiceOn() || (extSig && extSig.aborted)) return done();
     const fail = () => { lastVoiceSource = ''; notifyTtsErr('no_web', "Bu qurilmada zaxira ovoz yo'q. Matnni o'qing yoki Sozlamalarda ovozni tekshiring."); };
-    if(!window.speechSynthesis){ voiceWhy = voiceWhy || 'bu oynada nutq funksiyasi yo\'q'; fail(); return done(); }
+    if(!window.speechSynthesis){ voiceWhy = voiceWhy || 'bu oynada nutq funksiyasi yo\'q'; fail(); return setTimeout(done, est * 1.5); }
     const myGen = ++activeVoiceGen;
     let settled = false, kick = null;
     const end = () => {
@@ -3160,10 +3160,10 @@ function speakWeb(text, est, extSig){
         if(v) u.voice = v;
         if(v) u.lang = v.lang;
         u.rate = +(store.get('rate') || 1);
-        const guard = setTimeout(() => { if(!settled){ voiceWhy = voiceWhy || 'ovoz boshlanmadi, topilgan ovozlar: ' + vs.length; fail(); } }, 6000);
+        const guard = setTimeout(() => { if(!settled){ voiceWhy = voiceWhy || 'ovoz boshlanmadi, topilgan ovozlar: ' + vs.length; fail(); try{ speechSynthesis.cancel(); }catch(e){} setTimeout(end, Math.max(1500, est * 1.5 - 5000)); } }, 5000);
         u.onstart = () => { clearTimeout(guard); lastVoiceSource = 'Telefon ovozi'; };
         u.onend = () => { clearTimeout(guard); end(); };
-        u.onerror = e => { clearTimeout(guard); voiceWhy = voiceWhy || 'xato: ' + (e.error || 'noma\'lum') + ', ovozlar: ' + vs.length; end(); };
+        u.onerror = e => { clearTimeout(guard); voiceWhy = voiceWhy || 'xato: ' + (e.error || 'noma\'lum') + ', ovozlar: ' + vs.length; setTimeout(end, est * 1.5); };
         speechSynthesis.speak(u);
       }catch(e){ end(); }
     };
@@ -3188,7 +3188,7 @@ function audioCtx(){
   return actx;
 }
 document.addEventListener('pointerdown', audioCtx, true);
-let uzVoiceOff = false;
+let uzVoiceOff = true; // UzbekVoice vaqtincha o'chirilgan, ovoz Gemini orqali
 async function uzVoiceClip(text, extSig){
   const init = window.Telegram?.WebApp?.initData;
   if(uzVoiceOff || !init || LANG() !== 'uz' || !/\s/.test(text.trim())) return null;
@@ -3263,10 +3263,11 @@ function playClip(buf, rate, extSig){
 async function prepareVoice(text, extSig){
   const spoken = cleanForSpeech(text), rate = +(store.get('rate') || 1);
   const est = Math.max(1100, spoken.length * 72 / rate);
-  if(!voiceOn() || !spoken) return {ms: est * 0.65, play: async () => {}};
+  if(!voiceOn() || !spoken) return {ms: est * 0.65, play: () => sleep(est * 1.5)};
   // Telegram oynasida (yoki telefon ovozi yo'q joyda) Gemini ovozi ishlatiladi
   if(window.Telegram?.WebApp?.initData || !window.speechSynthesis){
-    const buf = await geminiClip(spoken, extSig);
+    const buf = await Promise.race([geminiClip(spoken, extSig), sleep(8000).then(() => null)]);
+    if(!buf && !voiceWhy) voiceWhy = 'javob kechikdi';
     if(buf) return {ms: buf.duration * 1000 / rate, play: () => playClip(buf, rate, extSig)};
     if(!(extSig && extSig.aborted)) notifyTtsErr('gem', 'Ovoz: ' + voiceWhy);
   }
@@ -7023,6 +7024,120 @@ else {
 </script>
 <script>
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+<style>
+/* ===== Fokus doska + harakatlanuvchi Aqlli qalam ===== */
+#sheet #paperScroll{overflow:hidden!important;padding:8px 10px!important}
+#sheet #paperBody{display:flex!important;flex-direction:column;gap:6px;height:100%!important;column-count:auto!important;column-width:auto!important;column-rule:0!important}
+#paperBody>br,#paperBody>.ttl,#paperBody .nib,#paperBody .sticky-mascot{visibility:hidden}
+#paperBody>br,#paperBody>.ttl{display:none}
+#paperBody .bp-cards{display:contents!important}
+#paperBody .fx{flex:none;margin:0!important;cursor:pointer}
+#paperBody .fx.off{height:34px;min-height:34px;overflow:hidden;opacity:.7;font-size:15px!important;border:1px solid rgba(185,216,255,.3);border-radius:10px}
+#paperBody .fx.off *{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px!important;line-height:22px!important}
+#paperBody .fx.on *:not(.n):not(.vl){font-size:1em!important;line-height:1.28}
+#paperBody .draw{flex:0 1 auto;min-height:0;margin:0!important}
+#paperBody .draw svg{max-height:24vh}
+#sheet.land #paperBody .draw svg{max-height:30vw}
+#sheet .bp-arrow,#sheet #bpDots,#sheet #bpFollowBtn,#sheet .bp-title-pill .pencil-avatar{display:none!important}
+#sheet .bp-top{padding-top:4px!important;padding-bottom:4px!important}
+#livePen{position:absolute;left:0;top:0;width:34px;height:96px;z-index:30;pointer-events:none;transform-origin:17px 94px;filter:drop-shadow(5px 7px 4px rgba(0,0,0,.45))}
+</style>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const sheet = $('sheet'), body = $('paperBody'), paper = sheet && sheet.querySelector('.paper');
+  if(!paper) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SEL = '.bp-qcard,.step,.variant-card,.sticky-wrap,.me,.wait,.err-line';
+  let point = null, run = 0;
+
+  function fit(n){
+    let s = 23; n.style.fontSize = s + 'px';
+    while(s > 13 && body.scrollHeight > body.clientHeight + 1) n.style.fontSize = (--s) + 'px';
+  }
+  function open(n){
+    body.querySelectorAll('.fx').forEach(x => { x.classList.toggle('off', x !== n); x.classList.toggle('on', x === n); });
+    fit(n);
+  }
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function tour(vc){
+    const id = ++run; open(vc);
+    for(const row of vc.querySelectorAll('.vc-item')){
+      point = row; await wait(1300);
+      if(id !== run || !row.isConnected) return;
+    }
+    const st = body.querySelector('.sticky-wrap');
+    if(st){ open(st); point = st.querySelector('.sn-text'); await wait(2500); }
+    if(id === run) point = null;
+  }
+  new MutationObserver(list => {
+    for(const m of list) for(const a of m.addedNodes){
+      if(a.nodeType !== 1) continue;
+      const found = a.matches(SEL) ? [a] : [...a.querySelectorAll(SEL)];
+      if(!found.length) continue;
+      run++; point = null;
+      found.forEach(n => n.classList.add('fx'));
+      const vc = found.find(n => n.matches('.variant-card'));
+      vc ? tour(vc) : open(found[found.length - 1]);
+    }
+  }).observe(body, {childList:true, subtree:true});
+
+  body.addEventListener('click', e => {
+    const n = e.target.closest('.fx.off');
+    if(n){ run++; point = null; open(n); }
+  });
+  const refit = () => { const n = body.querySelector('.fx.on'); if(n) fit(n); };
+  addEventListener('resize', refit);
+  $('bpRotBtn').addEventListener('click', () => setTimeout(refit, 60));
+
+  const pen = document.createElement('div');
+  pen.id = 'livePen'; pen.setAttribute('aria-hidden', 'true');
+  pen.innerHTML = '<svg viewBox="0 0 34 96" width="34" height="96" style="overflow:visible"><path id="pArmL" fill="none" stroke="#7a4f08" stroke-width="3" stroke-linecap="round"/><path id="pArmR" fill="none" stroke="#7a4f08" stroke-width="3" stroke-linecap="round"/><rect x="6" y="2" width="22" height="12" rx="6" fill="#f28b9b"/><rect x="6" y="12" width="22" height="7" fill="#c9ced8"/><rect x="6" y="19" width="22" height="55" fill="#f7c73d"/><rect x="24" y="19" width="4" height="55" fill="#dca41d"/><path d="M6 74H28L17 94Z" fill="#f3d6a2"/><path d="M13 87H21L17 94Z" fill="#1e2638"/><g fill="#fff"><ellipse id="pEyeL" cx="12" cy="34" rx="4" ry="4.6"/><ellipse id="pEyeR" cx="22" cy="34" rx="4" ry="4.6"/></g><g fill="#1e2638"><circle id="pDotL" cx="12" cy="34" r="2"/><circle id="pDotR" cx="22" cy="34" r="2"/></g><g id="pBrow" stroke="#5d3b02" stroke-width="1.6" stroke-linecap="round"><path d="M8 27L15 26"/><path d="M19 26L26 27"/></g><ellipse id="pMouth" cx="17" cy="48" rx="5" ry="1" fill="#7a1f2b" stroke="#3b1a10" stroke-width="1.2"/></svg>';
+  paper.append(pen);
+
+  // .paper ichidagi joy: yotiq (burilgan) holatda ham to'g'ri ishlaydi
+  function pos(n){
+    let x = 0, y = 0;
+    for(let e = n; e && e !== paper; e = e.offsetParent){ x += e.offsetLeft - (e !== n ? e.scrollLeft : 0); y += e.offsetTop - (e !== n ? e.scrollTop : 0); }
+    return {x, y};
+  }
+  // harfga mos og'iz shakli: [eni, balandligi]
+  const LIPS = {a:[5.5,5], o:[3.6,4.6], u:[2.8,3.2], e:[5.8,3], i:[6,2], m:[4.5,.5], b:[4.5,.5], p:[4.5,.5], f:[5,1.2], v:[5,1.2]};
+  let mw = 5, mh = 1;
+  function face(t, ch){
+    const talk = !!ch && /[a-z']/i.test(ch);
+    const [w, h] = talk ? (LIPS[ch.toLowerCase()] || [4.6, 2.4]) : [5, .8];
+    mw += (w - mw) * .35; mh += (h - mh) * .35;
+    const set = (id, k, v) => $(id).setAttribute(k, v);
+    set('pMouth', 'rx', mw); set('pMouth', 'ry', mh);
+    const blink = t % 3400 < 130 ? .5 : 4.6;
+    const look = Math.max(-1.6, Math.min(1.6, vx * .5));
+    ['L', 'R'].forEach(k => { set('pEye' + k, 'ry', blink); set('pDot' + k, 'r', blink < 1 ? .4 : 2); set('pDot' + k, 'transform', 'translate(' + look + ' ' + (talk ? 0 : .8) + ')'); });
+    set('pBrow', 'transform', 'translate(0 ' + (talk ? -1.5 - Math.sin(t / 310) : 0) + ')');
+    const g = calm ? 0 : Math.sin(t / 260) * (talk ? 9 : 2);
+    set('pArmL', 'd', 'M6 54Q-5 ' + (58 - g / 2) + ' -8 ' + (52 - g));
+    set('pArmR', 'd', 'M28 54Q39 ' + (58 + g / 2) + ' 42 ' + (52 + g));
+  }
+  let x = 200, y = 300, vx = 0, vy = 0, ang = 30;
+  (function loop(t){
+    requestAnimationFrame(loop);
+    if(sheet.hidden) return;
+    const nib = body.querySelector('.fx.on .nib');
+    const writing = nib && nib.parentElement.textContent.length > 0;
+    let tx = paper.clientWidth - 44, ty = paper.clientHeight - 130;
+    if(nib){ const p = pos(nib); tx = p.x + 2; ty = p.y + (nib.offsetHeight || 20); }
+    else if(point && point.isConnected){ const p = pos(point); tx = p.x + Math.min(point.offsetWidth - 20, 40 + (Math.sin(t / 420) + 1) * 60); ty = p.y + point.offsetHeight - 2; }
+    // prujina harakati: tezlashadi, sekinlashadi, biroz tebranadi
+    vx = (vx + (tx - x) * .08) * .72; vy = (vy + (ty - y) * .08) * .72;
+    x += vx; y += vy;
+    const lift = calm ? 0 : Math.min(16, Math.hypot(tx - x, ty - y) * .12);
+    const jx = writing && !calm ? Math.sin(t / 38) * 1.8 : 0, jy = writing && !calm ? Math.cos(t / 57) * 1.4 : 0;
+    ang += (30 + Math.max(-22, Math.min(22, vx * 2.2)) - ang) * .15;
+    pen.style.transform = 'translate(' + (x - 17 + jx) + 'px,' + (y - 94 - lift + jy) + 'px) rotate(' + (ang + jx * 2) + 'deg) scale(' + (1 + lift / 160) + ',' + (1 + lift / 160 + (calm ? 0 : Math.sin((t || 0) / 500) * .025)) + ')';
+    face(t, writing ? nib.parentElement.firstChild.textContent.slice(-1) : (point ? 'aeoim '[Math.floor(t / 130) % 6] : ''));
+  })(0);
+})();
 </script>
 </body>
 </html>
