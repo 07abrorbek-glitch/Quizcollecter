@@ -336,20 +336,11 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 /* Yotiq doska: chizma chapda, tushuntirish o'ngda */
 .sheet .paper{max-width:1100px}
 .paper-scroll{position:relative}
-.pair{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start;margin-bottom:14px}
-.pair .draw{position:sticky;top:0;margin:0}
-.pair .draw svg{max-height:max(180px,calc(100vw - 190px))}
-.pcol{min-width:0}
 /* Tik holat: ustunlar tor ekranga moslanadi */
 .bp-rot{display:none;height:34px;padding:0 10px;border-radius:99px;flex:none;border:1px solid rgba(234,185,73,.42);background:rgba(13,30,58,.86);color:var(--bp-gold);font-size:12px;font-weight:800;white-space:nowrap}
 @media (max-width:520px) and (orientation:portrait){
   .bp-rot{display:inline-block}
-  .sheet:not(.land) .pair{gap:8px}
-  .sheet:not(.land) .pair .draw{padding:4px}
   .sheet:not(.land) .paper-scroll{padding-left:8px;padding-right:8px}
-  .sheet:not(.land) .pair .step{padding:2px 0 2px 24px;margin-bottom:10px}
-  .sheet:not(.land) .pair .step .n{width:19px;height:19px;font-size:13px;line-height:15px;left:0;top:3px}
-  .sheet:not(.land) .pair .step .t{font-size:17px;line-height:1.25}
   .sheet:not(.land) .bp-dots,.sheet:not(.land) .bp-dots-cnt,.sheet:not(.land) .bp-ruler-top,.sheet:not(.land) .bp-ruler-left{display:none}
   /* ixcham tugmalar, katta doska */
   .sheet:not(.land) .paper{height:100vh;height:100dvh;border-radius:0}
@@ -364,10 +355,6 @@ button{font-family:inherit;color:inherit;cursor:pointer}
   .sheet:not(.land) .bp-ask-row input{height:34px;padding:0 10px}
   .sheet:not(.land) .bp-send{width:34px;height:34px}
   .sheet:not(.land) .bp-next-bar{margin:0;height:32px;font-size:13px}
-  .sheet:not(.land) .pair{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
-  /* chizmaga bosilsa, butun eniga kattalashadi */
-  .sheet:not(.land) .pair.big{grid-template-columns:minmax(0,1fr)}
-  .sheet:not(.land) .pair.big .draw{position:static}
 }
 @media (max-width:520px) and (orientation:portrait){
   .sheet.land .paper{position:fixed;top:0;left:100vw;width:100vh;width:100dvh;height:100vw;max-width:none;transform-origin:0 0;transform:rotate(90deg);transition:none;border-radius:0;padding:0 env(safe-area-inset-bottom,0px) 0 env(safe-area-inset-top,0px)}
@@ -382,6 +369,17 @@ button{font-family:inherit;color:inherit;cursor:pointer}
   .sheet.land .bp-ask-row{flex:1;min-width:0}
   .sheet.land .bp-next-bar{margin:0;width:auto;flex:none;padding:0 14px}
 }
+.sheet .paper-scroll{overflow-x:auto;overflow-y:hidden;padding-bottom:10px}
+/* Doska ustunlarga bo'linadi: | | | */
+#paperBody{height:100%;column-width:165px;column-gap:18px;column-rule:1.5px solid rgba(205,230,255,.35);column-fill:auto}
+.sheet.land #paperBody{column-width:240px}
+@media (min-width:600px){#paperBody{column-width:260px}}
+#paperBody>.step,#paperBody>.draw,#paperBody .variant-card{break-inside:avoid}
+#paperBody>.draw{margin:0 0 12px;padding:4px}
+#paperBody .bp-cards{display:block;margin-top:0}
+#paperBody .bp-cards *{max-width:100%}
+#paperBody>.step{padding-left:30px}
+.sheet:not(.land) #paperBody>.step .t{font-size:18px;line-height:1.3}
 .bp-cards{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px;align-items:start}
 @media (min-width:520px){.bp-cards{grid-template-columns:1.35fr 1fr;gap:16px}
 }
@@ -809,6 +807,25 @@ html[data-theme="pearl"] .dock:not(#_) .lg-pill{background-color:rgba(0, 0, 0, 0
 html[data-theme="pearl"] .dock:not(#_) .dtab .dicon{background-color:rgba(0, 0, 0, 0);background-image:none;background-size:auto;background-origin:padding-box;background-clip:border-box;border-width:0px;border-style:none;border-color:rgb(22, 26, 38);border-radius:0px;box-shadow:none;backdrop-filter:none;animation:none;overflow:visible;padding:0px;color:rgb(22, 26, 38);-webkit-text-fill-color:rgb(22, 26, 38);transform:none;min-height:auto;font-size:11px;font-weight:700;letter-spacing:-0.22px}
 html[data-theme="pearl"] .dock:not(#_) .dtab.on .dicon{background-color:rgba(0, 0, 0, 0);background-image:none;background-size:auto;background-origin:padding-box;background-clip:border-box;border-width:0px;border-style:none;border-color:rgb(34, 49, 138);border-radius:0px;box-shadow:none;backdrop-filter:none;animation:none;overflow:visible;padding:0px;color:rgb(34, 49, 138);-webkit-text-fill-color:rgb(34, 49, 138);transform:matrix(1.12, 0, 0, 1.12, 0, 0);min-height:auto;font-size:11px;font-weight:700;letter-spacing:-0.22px}
 </style>
+<style>
+.ex-entry{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;padding:18px 16px;margin:18px 0;border-radius:16px;border:1px solid #eab949;background:#0d1e3a;color:#fff;font:inherit}
+.ex-entry b{color:#ffd45c;font-size:17px}.ex-entry span{font-size:13px;opacity:.8}
+#exam{position:fixed;inset:0;z-index:99999;background:#0b1424;color:#eef3ff;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+#exam .ex-top,#exam .ex-bot{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;background:#111d33}
+#exam .ex-body{flex:1;overflow-y:auto;padding:16px 14px;width:100%;max-width:700px;margin:0 auto;box-sizing:border-box}
+#exam button{font:inherit;color:inherit;border:1px solid #34486c;background:#172541;border-radius:12px;padding:10px 14px;cursor:pointer}
+#exam button.main{background:#eab949;border-color:#eab949;color:#14100a;font-weight:700}
+#exam .opt{display:block;width:100%;text-align:left;margin:8px 0}
+#exam .opt.sel{border-color:#ffd45c;background:#3a3216}
+#exam .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:18px}
+#exam .grid button{padding:8px 0;border:2px solid transparent;background:#b3353f;color:#fff}
+#exam .grid button.ok{background:#1f8a52}#exam .grid button.cur{border-color:#fff}
+#exam .time{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}#exam .time.low{color:#ff5a5f}
+#exam .modal{position:absolute;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:20px}
+#exam .box{background:#172541;border-radius:18px;padding:20px;max-width:340px;width:100%;text-align:center}
+#exam .ex-pct{font-size:64px;font-weight:800;text-align:center;color:#ffd45c}
+#exam .row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+</style>
 </head>
 <body>
 
@@ -969,6 +986,7 @@ html[data-theme="pearl"] .dock:not(#_) .dtab.on .dicon{background-color:rgba(0, 
         <p>PDF, DOCX yoki JSON fayl yuklang — barcha testlaringiz S Collector ko'rinishida shu yerda saqlanadi.</p>
         <button class="btn primary" type="button" id="emptyCreate">+ Yangi test yaratish</button>
       </div>
+      <button type="button" class="ex-entry" id="exEntry"><b>🎓 Real Imtihon Rejimi</b></button>
       <div id="libList"></div>
     </section>
 
@@ -3427,16 +3445,12 @@ function smartScroll(node){
   const sc = $('paperScroll');
   if(!sc) return;
   try{
-    // offsetTop burilgan (yotiq) doskada ham to'g'ri ishlaydi
-    let y = 0;
-    for(let n = node; n && n !== sc; n = n.offsetParent) y += n.offsetTop;
-    const target = y - Math.max(24, sc.clientHeight * 0.25);
-    sc.scrollTo({
-      top: Math.max(0, target),
-      behavior: REDUCE ? 'auto' : 'smooth'
-    });
+    // offsetLeft burilgan (yotiq) doskada ham to'g'ri ishlaydi
+    let x = 0;
+    for(let n = node; n && n !== sc; n = n.offsetParent) x += n.offsetLeft;
+    sc.scrollTo({left: Math.max(0, x + node.offsetWidth - sc.clientWidth + 14), behavior: REDUCE ? 'auto' : 'smooth'});
   }catch(e){
-    sc.scrollTop = sc.scrollHeight;
+    sc.scrollLeft = sc.scrollWidth;
   }
 }
 
@@ -3471,14 +3485,7 @@ async function renderNote(data, tok, withTitle, isFollow){
     });
     wrap.append(svg);
   }
-  // Chizma va qadamlar yonma-yon
-  let col = body;
-  if(svg){
-    const pair = el('div', 'pair');
-    col = el('div', 'pcol');
-    pair.append(wrap, col); body.append(pair);
-    wrap.onclick = () => pair.classList.toggle('big');
-  }
+  if(svg) body.append(wrap);
 
   for(let i = 0; i < steps.length; i++){
     if(!live()) return;
@@ -3487,7 +3494,7 @@ async function renderNote(data, tok, withTitle, isFollow){
     const row = el('div', 'step'), t = el('span', 't');
     t.append(el('i', 'nib'));
     row.append(el('span', 'n', String(i + 1)), t);
-    col.append(row);
+    body.append(row);
     if(!isFollow) S.stepEls.push(row);
     smartScroll(row);
 
@@ -3500,6 +3507,7 @@ async function renderNote(data, tok, withTitle, isFollow){
     const drawing = svg ? drawParts(svg, grps[i], voice.ms, live) : null;
     await Promise.all([speaking, writing, drawing]);
     if(!live()) return;
+    smartScroll(row);
     await sleep(200);
   }
 
@@ -3590,6 +3598,7 @@ function resetBoardContent(){
   body.append(buildQuestionCard(S.ctx.q, S.ctx.chosen, S.ctx.mode));
   S.stepEls = [body.firstChild];
   $('paperScroll').scrollTop = 0;
+  $('paperScroll').scrollLeft = 0;
 }
 
 function openBoard(q, chosen, mode){
@@ -3640,6 +3649,188 @@ function replayBoard(){
 $('bpBack').onclick = () => closeBoard(false); // Close WITHOUT skipping question!
 $('btnSheetClose').onclick = () => closeBoard(false);
 $('btnNext').onclick = () => closeBoard(true);
+/* ===== Imtihon rejimi ===== */
+const EX_KEY = 'exam_state';
+let ex = null, exTick = 0, exBox = null, exAway = false;
+const exSave = () => { if(ex) store.set(EX_KEY, JSON.stringify(ex)); };
+const exBtn = (text, cls, fn) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = fn; return b; };
+function exOpen(){ if(exBox) exBox.remove(); exBox = el('div'); exBox.id = 'exam'; document.body.append(exBox); }
+function exClose(){ clearInterval(exTick); ex = null; store.del(EX_KEY); if(exBox) exBox.remove(); exBox = null; try{ tg?.disableClosingConfirmation?.(); }catch(e){} }
+function exModal(text, buttons){
+  exBox.querySelector('.modal')?.remove();
+  const m = el('div', 'modal'), box = el('div', 'box'), row = el('div', 'row');
+  buttons.forEach(([t, cls, fn]) => row.append(exBtn(t, cls, () => { m.remove(); if(fn) fn(); })));
+  box.append(el('p', null, text), row); m.append(box); exBox.append(m);
+}
+function exSetup(){
+  const list = tests.filter(t => t.questions && t.questions.length);
+  if(!list.length) return toast('Avval test yuklang');
+  exOpen();
+  const body = el('div', 'ex-body'), sel = el('select');
+  sel.style.cssText = 'width:100%;padding:12px;font:inherit;border-radius:12px';
+  [['all', "Barcha to'plamlar"], ...list.map((t, i) => [i, t.name])].forEach(([v, n]) => { const o = el('option', null, n); o.value = v; sel.append(o); });
+  body.append(el('h2', null, '🎓 Real Imtihon Rejimi'), el('p', null, "Har bir testga 1 daqiqa. Aqlli doska ochilmaydi, javoblar oxirida ko'rinadi. Boshqa ilovaga o'tish qayd etiladi."), sel);
+  [30, 50].forEach(n => {
+    const b = exBtn(n + ' ta test — ' + n + ' daqiqa', 'opt', () => {
+      const pool = (sel.value === 'all' ? list : [list[+sel.value]]).flatMap(t => t.questions);
+      const k = Math.min(n, pool.length);
+      const go = () => exStart(shuffle(pool.slice()).slice(0, k));
+      if(k < n) exModal("To'plamda faqat " + k + " ta test bor. " + k + " daqiqalik imtihon boshlansinmi?", [["Yo'q", ''], ['Ha', 'main', go]]);
+      else go();
+    });
+    body.append(b);
+  });
+  body.append(exBtn('← Ortga', 'opt', exClose));
+  exBox.append(body);
+}
+function exStart(pool){
+  const qs = pool.map(x => {
+    const right = x.options[x.answer];
+    const o = x.options.some(v => FIXED_ORDER.test(v)) ? x.options.slice() : shuffle(x.options.slice());
+    return {q: x.q, o, a: o.indexOf(right)};
+  });
+  ex = {qs, ans: qs.map(() => null), cur: 0, start: Date.now(), end: Date.now() + qs.length * 60000, viol: 0};
+  exSave(); exRun();
+}
+function exRun(){
+  try{ tg?.enableClosingConfirmation?.(); }catch(e){}
+  exOpen(); exDraw();
+  clearInterval(exTick); exTick = setInterval(exClock, 500); exClock();
+}
+const exMMSS = ms => { const t = Math.max(0, Math.ceil(ms / 1000)); return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+function exClock(){
+  if(!ex) return;
+  const left = ex.end - Date.now();
+  if(left <= 0) return exFinish();
+  const t = exBox.querySelector('.time');
+  t.textContent = '⏱ ' + exMMSS(left); t.classList.toggle('low', left <= 300000);
+}
+function exDraw(){
+  const keep = exBox.querySelector('.ex-body')?.scrollTop || 0;
+  exBox.innerHTML = '';
+  const q = ex.qs[ex.cur], done = ex.ans.filter(v => v !== null).length;
+  const top = el('div', 'ex-top'), body = el('div', 'ex-body'), bot = el('div', 'ex-bot'), grid = el('div', 'grid');
+  top.append(el('span', 'time'), el('span', null, done + '/' + ex.qs.length), exBtn('Testni yakunlash', 'main', () => {
+    const rest = ex.ans.filter(v => v === null).length;
+    exModal("Rostdan ham testni yakunlamoqchimisiz?" + (rest ? ' ' + rest + ' ta test belgilanmagan.' : ''), [["Yo'q", ''], ['Ha', 'main', exFinish]]);
+  }));
+  body.append(el('h3', null, (ex.variant ? ex.variant + '-variant · ' : '') + (ex.cur + 1) + '. ' + (ex.wr ? q.prompt : q.q)));
+  if(ex.wr){
+    const i = ex.cur, t = el('textarea'), f = el('input'), v = ex.ans[i] || {};
+    t.rows = 10; t.value = v.t || ''; t.placeholder = 'Javobingizni yozing';
+    f.value = v.f || ''; f.placeholder = 'Yakuniy javob (son)';
+    t.style.cssText = f.style.cssText = 'width:100%;box-sizing:border-box;padding:12px;margin-bottom:8px;font:inherit;border-radius:12px;background:#172541;color:#fff;border:1px solid #34486c;user-select:text;-webkit-user-select:text';
+    t.onpaste = f.onpaste = e => e.preventDefault();
+    t.oninput = f.oninput = () => {
+      if(!ex) return;
+      ex.ans[i] = t.value.trim() || f.value.trim() ? {t: t.value, f: f.value} : null; exSave();
+      grid.children[i].classList.toggle('ok', ex.ans[i] !== null);
+      top.children[1].textContent = ex.ans.filter(a => a !== null).length + '/' + ex.qs.length;
+    };
+    body.append(t); if(q.numeric_answer) body.append(f);
+  } else q.o.forEach((o, i) => body.append(exBtn(String.fromCharCode(65 + i) + ') ' + o, 'opt' + (ex.ans[ex.cur] === i ? ' sel' : ''), () => { ex.ans[ex.cur] = i; exSave(); exDraw(); })));
+  ex.qs.forEach((_, i) => grid.append(exBtn(i + 1, (ex.ans[i] !== null ? 'ok' : '') + (i === ex.cur ? ' cur' : ''), () => exGo(i))));
+  body.append(grid);
+  bot.append(exBtn('← Oldingi', '', () => exGo(ex.cur - 1)), exBtn('Keyingi →', '', () => exGo(ex.cur + 1)));
+  exBox.append(top, body, bot); body.scrollTop = keep; exClock();
+}
+function exGo(i){
+  if(i < 0 || i >= ex.qs.length) return;
+  ex.cur = i; exSave(); exDraw(); exBox.querySelector('.ex-body').scrollTop = 0;
+}
+function exFinish(){
+  if(!ex) return;
+  clearInterval(exTick);
+  if(ex.wr) return exWritten();
+  const r = ex, n = r.qs.length, ok = r.qs.filter((q, i) => r.ans[i] === q.a).length, pct = Math.floor(ok * 100 / n);
+  const spent = Math.min(Date.now(), r.end) - r.start;
+  const [g, name, msg] = exGradeOf(pct);
+  exRecord('Test', pct, g);
+  ex = null; store.del(EX_KEY); try{ tg?.disableClosingConfirmation?.(); }catch(e){}
+  exBox.innerHTML = '';
+  const body = el('div', 'ex-body');
+  body.append(el('div', 'ex-pct', pct + '%'), el('h2', null, 'Baho: ' + g + ' — ' + name), el('h3', null, ok + ' / ' + n + " to'g'ri"),
+    el('p', null, 'Sarflangan vaqt: ' + exMMSS(spent)), el('p', null, "Qoidabuzarlik (ilovadan chiqish): " + r.viol), el('p', null, msg),
+    exBtn("Xatolarni ko'rish", 'opt', e => {
+      e.target.remove();
+      r.qs.forEach((q, i) => { if(r.ans[i] !== q.a) body.append(el('h4', null, (i + 1) + '. ' + q.q), el('p', null, '❌ Siz: ' + (r.ans[i] === null ? 'belgilanmagan' : q.o[r.ans[i]])), el('p', null, "✅ To'g'ri: " + q.o[q.a])); });
+      if(ok === n) body.append(el('p', null, "Xato yo'q!"));
+    }), exBtn('Kutubxonaga qaytish', 'opt', exClose));
+  exBox.append(body);
+}
+/* Imtihon natijalari tarixi (profil statistikasi uchun) */
+function exHistory(){ try{ const h = JSON.parse(store.get('exam_history')); return Array.isArray(h) ? h : []; }catch(e){ return []; } }
+function exRecord(type, pct, grade){ store.set('exam_history', JSON.stringify([{type, pct, grade, at: Date.now()}, ...exHistory()].slice(0, 100))); }
+function exStatsText(){
+  const h = exHistory();
+  if(!h.length) return 'Real imtihonlar: hali topshirilmagan';
+  return 'Real imtihonlar: ' + h.length + " · O'rtacha: " + Math.round(h.reduce((n, x) => n + x.pct, 0) / h.length) + '% · Eng yaxshi: ' + Math.max(...h.map(x => x.pct)) + '% · Yiqilgan: ' + h.filter(x => x.grade < 3).length
+    + '\n' + h.slice(0, 5).map(x => new Date(x.at).toLocaleDateString('uz-UZ') + ' · ' + x.type + ' · ' + x.pct + '% · baho ' + x.grade).join('\n');
+}
+function exGradeOf(pct){
+  return pct >= 90 ? [5, "A'lo", "Ajoyib natija! Mehnatingiz samarasi ko'rinib turibdi."]
+    : pct >= 70 ? [4, 'Yaxshi', "Zo'r! Xatolaringizni ko'rib chiqsangiz, a'lo baho juda yaqin."]
+    : pct >= 60 ? [3, 'Qoniqarli', "O'tdingiz, lekin ko'proq tayyorlansangiz bundan ancha yaxshisini qilasiz."]
+    : [pct >= 30 ? 2 : 1, 'Imtihondan yiqildingiz', "Taslim bo'lmang. Mavzularni qayta o'qing, xatolar ustida ishlang va yana urinib ko'ring."];
+}
+/* Yozma javoblarni AI tekshiradi; javoblar tekshiruv tugaguncha saqlanadi */
+async function exWritten(){
+  const r = ex;
+  if(!r.submitted){ r.submitted = true; r.spent = Math.min(Date.now(), r.end) - r.start; exSave(); }
+  try{ tg?.disableClosingConfirmation?.(); }catch(e){}
+  exBox.innerHTML = '';
+  const body = el('div', 'ex-body'), status = el('h3');
+  body.append(status); exBox.append(body);
+  r.res = r.res || [];
+  const pk = writtenPacks.find(p => p.pack_id === r.pid);
+  let failed = 0;
+  for(const [i, q] of r.qs.entries()){
+    if(r.res[i]) continue;
+    status.textContent = 'Tekshirilmoqda ' + (i + 1) + ' / ' + r.qs.length;
+    const a = r.ans[i] || {t: '', f: ''}, text = (a.t || '').trim() + (a.f ? '\nYakuniy javob: ' + a.f : '');
+    try{
+      let d = {steps: []};
+      const mc = checkNumericSpec(text, q.numeric_answer, a.f);
+      if(text.trim()) d = parseJSON(await gemini(promptEvaluateWritten(q, 'exam', text, mc), {raw: true, timeoutMs: 90000, temperature: 0.1}));
+      const score = q.steps.reduce((sum, st, j) => { const h = d.steps.find(x => x.id === st.id) || d.steps[j] || {}; return sum + Math.max(0, Math.min(st.points, Number(h.score) || 0)); }, 0);
+      r.res[i] = {score, errors: d.errors || [], better: d.improved_short_answer || ''}; exSave();
+      if(pk){ WR.pack = pk; WR.idx = i; WR.sessionScores = []; WR.done = {};
+        await recordWrittenResult(q, {total_score: score, steps: d.steps, errors: d.errors, conclusion_status: d.conclusion_status, mathCheck: mc}, 'exam').catch(() => {}); }
+    }catch(e){ failed++; }
+    if(ex !== r) return;
+  }
+  if(failed){
+    status.textContent = failed + " ta javobni tekshirib bo'lmadi. Javoblaringiz saqlangan.";
+    body.append(exBtn('Qayta tekshirish', 'opt main', exWritten), exBtn('Natijasiz chiqish', 'opt', exClose));
+    return;
+  }
+  const max = r.qs.reduce((n, q) => n + wrMaxPoints(q), 0), got = r.res.reduce((n, x) => n + x.score, 0);
+  const pct = Math.floor(got * 100 / max + 1e-9), [g, name, msg] = exGradeOf(pct);
+  exRecord('Bilet', pct, g);
+  ex = null; store.del(EX_KEY);
+  body.innerHTML = '';
+  body.append(el('div', 'ex-pct', pct + '%'), el('h2', null, 'Baho: ' + g + ' — ' + name), el('h3', null, fmtScore(got) + ' / ' + fmtScore(max) + ' ball'),
+    el('p', null, 'Sarflangan vaqt: ' + exMMSS(r.spent)), el('p', null, 'Qoidabuzarlik (ilovadan chiqish): ' + r.viol), el('p', null, msg));
+  r.qs.forEach((q, i) => body.append(el('h4', null, (i + 1) + '. ' + q.prompt), el('p', null, fmtScore(r.res[i].score) + ' / ' + wrMaxPoints(q) + ' ball'),
+    el('p', null, r.res[i].errors.join('\n')), el('p', null, r.res[i].better)));
+  body.append(exBtn('Yopish', 'opt', exClose));
+}
+/* Anti-chit: chiqib ketish qayd etiladi */
+function exLeave(){ if(ex && !ex.submitted && !exAway){ exAway = true; ex.left = true; ex.viol++; exSave(); } }
+function exWarn(){ exModal('⚠️ Ogohlantirish! Siz imtihon oynasidan chiqdingiz. Bu qoidabuzarlik sifatida qayd etildi (' + ex.viol + '-marta). Vaqt to\'xtamaydi.', [['Davom etish', 'main']]); }
+function exBack(){ if(ex && exAway){ exAway = false; ex.left = false; exSave(); exClock(); if(ex) exWarn(); } }
+document.addEventListener('visibilitychange', () => document.hidden ? exLeave() : exBack());
+window.addEventListener('pagehide', exLeave);
+try{ tg?.onEvent?.('deactivated', exLeave); tg?.onEvent?.('activated', exBack); }catch(e){}
+window.addEventListener('beforeunload', e => { if(ex){ e.preventDefault(); e.returnValue = ''; } });
+$('exEntry').onclick = exSetup;
+/* Oyna yopilgan bo'lsa, imtihon davom etadi */
+try{
+  const old = JSON.parse(store.get(EX_KEY));
+  if(old && old.submitted){ ex = old; exOpen(); const b = el('div', 'ex-body'); b.append(el('h3', null, 'Yozma imtihon tekshiruvi tugamagan.'), exBtn('Tekshirishni davom ettirish', 'opt main', exWritten)); exBox.append(b); }
+  else if(old){ ex = old; if(!ex.left) ex.viol++; ex.left = false; exSave(); exRun(); if(ex) exWarn(); }
+}catch(e){}
+
 /* Tik / yotiq doska */
 function setLand(on){
   $('sheet').classList.toggle('land', on);
@@ -4794,6 +4985,7 @@ function normalizeWrittenQuestion(raw, idx){
   if(!raw || typeof raw !== 'object') return null;
   const prompt = String(raw.prompt || raw.q || raw.question || raw.savol || '').trim();
   if(!prompt) return null;
+  const variant = String(raw.variant ?? raw.variant_no ?? '').trim();
   const type = String(raw.type || '').toLowerCase() === 'calculation' ? 'calculation' : 'theory';
   let steps = Array.isArray(raw.steps) ? raw.steps.map((st, si) => {
     if(!st || typeof st !== 'object') return null;
@@ -4824,7 +5016,8 @@ function normalizeWrittenQuestion(raw, idx){
             if(!x || typeof x !== 'object') return null;
             const v = Number(String(x.value).replace(',', '.'));
             if(!Number.isFinite(v)) return null;
-            return {label: String(x.label || '').trim() || 'Qo\'shimcha', value: v};
+            return {
+    variant,label: String(x.label || '').trim() || 'Qo\'shimcha', value: v};
           }).filter(Boolean)
         : [];
       numeric_answer = {
@@ -4998,6 +5191,7 @@ function promptConvertExtract(chunkText, subject){
     "Fayl nomi / fan: " + subject,
     "Qoidalar:",
     "- Savol va barcha maydonlarni manba hujjat tilida yoz (agar o'zbekcha bo'lsa — o'zbek lotin yozuvida).",
+    "- Agar hujjat variantlarga bo'lingan bo'lsa, har savolga \"variant\": variant raqami (butun son) qo'sh. Oddiy savollar banki bo'lsa \"variant\" yozma.",
     "- Har bir savolni \"type\": \"theory\" (nazariy/tahliliy) yoki \"calculation\" (hisob-kitob/formula) deb belgilagin.",
     "- \"steps\": 3 yoki 4 ta ixcham qadam, points yig'indisi ROPPA-ROSA 10 bo'lsin.",
     "  * theory uchun mos reja: Asosiy tushuncha (2), Mexanizm/Tahlil (3), Misol/Qo'llanish (3), Xulosa (2).",
@@ -6457,44 +6651,26 @@ function review(){
   const f = findWrQuestion(due[0].pack_id, due[0].question_id);
   startWrSession(f.pack, due.filter(e => e.pack_id === f.pack.pack_id).map(e => findWrQuestion(e.pack_id, e.question_id).q), 'exam');
 }
-/* Imtihon bileti: izoh faqat oxirida */
+/* Imtihon bileti: real imtihon sharoiti, 60 daqiqa */
 function exam(){
   if(!writtenPacks.length) return toast("Avval to'plam saqlang");
   if(!getKey()) return openSettings();
   const o = sheet('Imtihon bileti'), sel = el('select', 'wr-in'), cnt = el('select', 'wr-in');
   writtenPacks.forEach((p, i) => sel.add(new Option(p.subject, i)));
-  [3,4,5].forEach(n => cnt.add(new Option(n + ' ta savol', n)));
-  const start = btn('Boshlash', () => {
-    const pk = writtenPacks[sel.value], qs = shuffle(pk.questions.slice()).slice(0, +cnt.value);
-    [sel, cnt, start].forEach(x => x.remove());
-    const clock = el('h3'), rows = qs.map(q => {
-      const t = el('textarea', 'wr-ta'), f = el('input', 'wr-in'); t.rows = 6; f.placeholder = 'Yakuniy javob (son)';
-      o.append(el('p', null, q.prompt), t); if(q.numeric_answer) o.append(f);
-      return {q, t, f};
-    });
-    const end = Date.now() + qs.length * 10 * 60000; let sent = false;
-    const finish = async () => {
-      if(sent) return; sent = true; clearInterval(o.timer); done.disabled = true; let sum = 0;
-      WR.pack = pk; WR.sessionScores = []; WR.done = {};
-      for(const [i, r] of rows.entries()){
-        const text = r.t.value.trim() + (r.f.value ? '\nYakuniy javob: ' + r.f.value : '');
-        clock.textContent = 'Tekshirilmoqda ' + (i + 1) + ' / ' + rows.length;
-        try{
-          let d = {steps:[]}; const mc = checkNumericSpec(text, r.q.numeric_answer, r.f.value);
-          if(text) d = await ask(promptEvaluateWritten(r.q, 'exam', text, mc), {temperature:0.1});
-          const score = r.q.steps.reduce((a, s, j) => { const h = d.steps.find(x => x.id === s.id) || d.steps[j] || {}; return a + Math.max(0, Math.min(s.points, Number(h.score) || 0)); }, 0);
-          WR.idx = i;
-          await recordWrittenResult(r.q, {total_score:score, steps:d.steps, errors:d.errors, conclusion_status:d.conclusion_status, mathCheck:mc}, 'exam');
-          sum += score / wrMaxPoints(r.q) * 10;
-          r.t.after(el('div', 'wr-improved', fmtScore(score) + ' / ' + wrMaxPoints(r.q) + ' ball\n' + (d.errors || []).join('\n') + '\n' + (d.improved_short_answer || '')));
-        }catch(e){ r.t.after(el('p', null, 'Tekshirilmadi: ' + e.message)); }
-      }
-      clock.textContent = "O'rtacha: " + fmtScore(sum / rows.length) + ' / 10';
-    };
-    const done = btn('Topshirish', finish, 'primary'); o.append(clock, done);
-    o.timer = setInterval(() => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); clock.textContent = 'Qolgan vaqt ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); if(!s) finish(); }, 1000);
-  }, 'primary');
-  o.append(sel, cnt, start);
+  [3,5].forEach(n => cnt.add(new Option(n + ' ta savol', n)));
+  const variants = () => [...new Set(writtenPacks[sel.value].questions.map(q => q.variant).filter(Boolean))];
+  const info = el('p');
+  const paint = () => { const v = variants().length; cnt.hidden = v > 1; info.textContent = (v > 1 ? v + " ta variantdan bittasi tasodifiy tushadi. " : "Savollar bankdan tasodifiy tushadi. ") + "Vaqt: 60 daqiqa."; };
+  sel.onchange = paint; paint();
+  o.append(sel, cnt, info, btn('Boshlash', () => {
+    const pk = writtenPacks[sel.value], v = variants();
+    let qs;
+    if(v.length > 1){ const pick = v[Math.floor(Math.random() * v.length)]; qs = pk.questions.filter(q => q.variant === pick); }
+    else qs = shuffle(pk.questions.slice()).slice(0, +cnt.value);
+    o.remove();
+    ex = {wr: true, pid: pk.pack_id, variant: v.length > 1 ? qs[0].variant : '', qs, ans: qs.map(() => null), cur: 0, start: Date.now(), end: Date.now() + 60 * 60000, viol: 0};
+    exSave(); exRun();
+  }, 'primary'));
 }
 /* Zaif mavzular va guruh hisoboti */
 function report(){
@@ -6557,7 +6733,8 @@ renderWrEvaluation = function(q, ev, mode){
 $('btnSettings').addEventListener('click', () => {
   ['pfFn','pfLn','pfUn'].forEach((id, n) => $(id).value = store.get(['reg_fn','reg_ln','reg_un'][n]) || '');
   const st = tests.map(getTestStats);
-  $('pfStat').textContent = 'Testlar: ' + tests.length + ' · Xato savollar: ' + st.reduce((a, x) => a + x.missedCount, 0);
+  $('pfStat').textContent = 'Testlar: ' + tests.length + ' · Xato savollar: ' + st.reduce((a, x) => a + x.missedCount, 0) + '\n' + exStatsText();
+  $('pfStat').style.whiteSpace = 'pre-line';
 });
 /* suyuq shisha indikatori */
 (() => {
