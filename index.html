@@ -6985,10 +6985,10 @@ async function importShared(code){
 (function(){
   const list = $('libList');
   const wrap = el('div'); wrap.style.cssText = 'display:flex;gap:8px;margin:0 0 12px';
-  const inp = el('input'); inp.placeholder = 'Test kodi'; inp.maxLength = 10; inp.setAttribute('aria-label','Test kodi');
-  inp.style.cssText = 'flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid #888;background:#fff;color:#111;font-size:16px';
-  const btn = el('button', null, 'Kod bilan test ochish'); btn.type = 'button';
-  btn.style.cssText = 'padding:12px;border-radius:12px;border:0;background:#e8c46a;color:#1b1400;font-weight:700';
+  const inp = el('input', 'sh-code'); inp.placeholder = 'Test kodi'; inp.maxLength = 10; inp.setAttribute('aria-label','Test kodi');
+  inp.style.cssText = 'flex:1;min-width:0;padding:12px;font-size:16px';
+  const btn = el('button', 'btn quiet', 'Kod bilan test ochish'); btn.type = 'button';
+  btn.style.cssText = 'width:auto;margin:0';
   btn.onclick = () => importShared(inp.value);
   wrap.append(inp, btn); list.parentNode.insertBefore(wrap, list);
 })();
@@ -6997,7 +6997,7 @@ async function importShared(code){
   const css = 'display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:13px;border-radius:12px;border:1px solid #6b7391;background:#152044;color:#f4f1e8;font-size:16px;text-align:left';
   let box;
   const add = (tag, text, style) => { const n = el(tag, null, text); if(style) n.style.cssText = style; box.append(n); return n; };
-  const btn = (text, fn) => { const b = add('button', text, css); b.type = 'button'; b.onclick = fn; return b; };
+  const btn = (text, fn, kind) => { const b = add('button', text); b.className = 'btn ' + (kind || 'quiet'); b.type = 'button'; b.onclick = fn; return b; };
   const screen = title => { box.textContent = ''; add('h2', title); };
   async function rpc(name, body){
     const r = await fetch(SB_URL + '/rest/v1/rpc/' + name, {method:'POST', headers:{apikey:SB_KEY, 'Content-Type':'application/json'}, body:JSON.stringify(body)});
@@ -7014,7 +7014,7 @@ async function importShared(code){
   const fail = e => { screen('Diqqat'); add('p', e.message); btn('Orqaga', menu); };
   function menu(){
     screen('🏆 Musobaqa');
-    btn('Haftalik musobaqada qatnashish', () => play(null));
+    btn('Haftalik musobaqada qatnashish', () => play(null), 'primary');
     btn('Haftalik reyting', () => board(null));
     const inp = add('input', null, css); inp.placeholder = 'Do\'st bilan: test kodi'; inp.maxLength = 10;
     const code = () => inp.value.trim().toLowerCase();
@@ -7052,9 +7052,9 @@ async function importShared(code){
       ask(0);
     }catch(e){ fail(e); }
   }
-  const open = el('button', null, '🏆 Musobaqa va reyting'); open.type = 'button';
-  open.style.cssText = css + ';text-align:center;font-weight:700';
-  open.onclick = () => { box = el('div'); box.style.cssText = 'position:fixed;inset:0;z-index:2147483000;overflow:auto;background:#0b1224;color:#f4f1e8;padding:calc(20px + env(safe-area-inset-top)) 18px 40px'; document.body.append(box); menu(); };
+  const open = el('button', 'btn quiet', '🏆 Musobaqa va reyting'); open.type = 'button';
+  open.style.marginBottom = '10px';
+  open.onclick = () => { box = el('div'); box.id = 'arena'; box.style.cssText = 'position:fixed;inset:0;z-index:2147483000;overflow:auto;padding:calc(20px + env(safe-area-inset-top)) 18px 40px'; box.style.background = getComputedStyle(document.body).background; if(getComputedStyle(document.body).backgroundColor === 'rgba(0, 0, 0, 0)') box.style.backgroundColor = 'var(--bg)'; document.body.append(box); menu(); };
   $('libList').parentNode.insertBefore(open, $('libList'));
 })();
 })();
@@ -7233,6 +7233,16 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigat
 #sheet #livePen svg{transform:scale(.7);transform-origin:25.6px 59px}
 
 
+</style>
+<style id="arena-css">
+/* musobaqa, kod maydoni va imtihon asosiy dizayn ranglarida */
+html body #arena#arena{color:var(--tx)}
+html body #arena#arena :is(h2,p){color:var(--tx);-webkit-text-fill-color:var(--tx)}
+html body :is(#arena input,.sh-code){background:var(--s2)!important;color:var(--tx)!important;-webkit-text-fill-color:var(--tx)!important;border:1px solid rgba(234,185,73,.45)!important;border-radius:15px!important}
+html body #arena#arena .btn{margin:8px 0}
+html body #exam#exam#exam :is(.opt,.ex-bot button,.quit,select){background:var(--s2)!important;color:var(--tx)!important;-webkit-text-fill-color:var(--tx)!important;border:1px solid rgba(234,185,73,.4)!important;border-radius:15px;font-weight:700}
+html body #exam#exam#exam .opt.sel{border:2px solid var(--gold)!important;background:rgba(234,185,73,.22)!important}
+html body #exam#exam#exam button.main{background:linear-gradient(180deg,var(--gold2) 0%,var(--gold) 55%,#cf9320 100%)!important;color:#1f1502!important;-webkit-text-fill-color:#1f1502!important;border:0!important;font-weight:800}
 </style>
 </body>
 </html>
