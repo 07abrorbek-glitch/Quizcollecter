@@ -6948,8 +6948,13 @@ async function sbRpc(fn, body){
 }
 async function shareTest(t){
   try{
-    toast('Yuklanmoqda…');
-    const code = await sbRpc('share_test', {p_name:t.name, p_questions:t.questions, p_size:t.size || 20});
+    /* test o'zgarmagan bo'lsa, avvalgi kod qaytadi */
+    const body = {p_name:t.name, p_questions:t.questions, p_size:t.size || 20};
+    const sig = JSON.stringify(body);
+    let h = 0; for(let i = 0; i < sig.length; i++) h = (Math.imul(h, 31) + sig.charCodeAt(i)) | 0;
+    const key = 'share_' + t.id, old = String(store.get(key) || '').split(':');
+    let code = old[0] === String(h) ? old[1] : '';
+    if(!code){ toast('Yuklanmoqda…'); code = await sbRpc('share_test', body); store.set(key, h + ':' + code); }
     if(APP_LINK && tg && tg.openTelegramLink){
       const link = APP_LINK + '?startapp=' + code;
       tg.openTelegramLink('https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(t.name));
@@ -6986,6 +6991,71 @@ async function importShared(code){
   btn.style.cssText = 'padding:12px;border-radius:12px;border:0;background:#e8c46a;color:#1b1400;font-weight:700';
   btn.onclick = () => importShared(inp.value);
   wrap.append(inp, btn); list.parentNode.insertBefore(wrap, list);
+})();
+/* Musobaqa va reyting */
+(function(){
+  const css = 'display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:13px;border-radius:12px;border:1px solid #6b7391;background:#152044;color:#f4f1e8;font-size:16px;text-align:left';
+  let box;
+  const add = (tag, text, style) => { const n = el(tag, null, text); if(style) n.style.cssText = style; box.append(n); return n; };
+  const btn = (text, fn) => { const b = add('button', text, css); b.type = 'button'; b.onclick = fn; return b; };
+  const screen = title => { box.textContent = ''; add('h2', title); };
+  async function rpc(name, body){
+    const r = await fetch(SB_URL + '/rest/v1/rpc/' + name, {method:'POST', headers:{apikey:SB_KEY, 'Content-Type':'application/json'}, body:JSON.stringify(body)});
+    const d = await r.json();
+    if(!r.ok) throw new Error(d.message || 'HTTP ' + r.status);
+    return d;
+  }
+  function auth(){
+    const p = new URLSearchParams((tg && tg.initData) || ''), hash = p.get('hash');
+    if(!hash) throw new Error('Musobaqa faqat Telegram bot ichida ishlaydi.');
+    p.delete('hash');
+    return {p_hash:hash, p_data:[...p].map(([k,v]) => k + '=' + v).sort().join('\n')};
+  }
+  const fail = e => { screen('Diqqat'); add('p', e.message); btn('Orqaga', menu); };
+  function menu(){
+    screen('🏆 Musobaqa');
+    btn('Haftalik musobaqada qatnashish', () => play(null));
+    btn('Haftalik reyting', () => board(null));
+    const inp = add('input', null, css); inp.placeholder = 'Do\'st bilan: test kodi'; inp.maxLength = 10;
+    const code = () => inp.value.trim().toLowerCase();
+    btn('Do\'st bilan bellashish', () => code() ? play(code()) : inp.focus());
+    btn('Bellashuv natijalari', () => code() ? board(code()) : inp.focus());
+    btn('Yopish', () => { box.remove(); box = null; });
+  }
+  async function board(code){
+    screen('Yuklanmoqda…');
+    try{
+      const rows = await rpc('board', {p_code:code});
+      screen(code ? 'Bellashuv natijalari' : 'Haftalik reyting');
+      if(!rows.length) add('p', 'Hali natija yo\'q.');
+      rows.forEach((r, i) => add('p', (i+1) + '. ' + r.name + ' — ' + r.score + '/' + r.total + ' (' + r.sec + ' s)'));
+      btn('Orqaga', menu);
+    }catch(e){ fail(e); }
+  }
+  async function play(code){
+    screen('Yuklanmoqda…');
+    try{
+      const a = auth(), qs = await rpc('start_contest', {...a, p_code:code}), ans = [];
+      const send = async () => {
+        screen('Yuborilmoqda…');
+        try{
+          const r = await rpc('finish_contest', {...a, p_code:code, p_answers:ans});
+          screen('Natija: ' + r.score + '/' + r.total);
+          btn('Reytingni ko\'rish', () => board(code));
+        }catch(e){ screen('Yuborilmadi'); add('p', e.message); btn('Qayta yuborish', send); }
+      };
+      const ask = i => {
+        if(i >= qs.length) return send();
+        screen((i+1) + '/' + qs.length); add('p', qs[i].q);
+        qs[i].options.map(o => [Math.random(), o]).sort((x,y) => x[0]-y[0]).forEach(([,o]) => btn(o, () => { ans.push(o); ask(i+1); }));
+      };
+      ask(0);
+    }catch(e){ fail(e); }
+  }
+  const open = el('button', null, '🏆 Musobaqa va reyting'); open.type = 'button';
+  open.style.cssText = css + ';text-align:center;font-weight:700';
+  open.onclick = () => { box = el('div'); box.style.cssText = 'position:fixed;inset:0;z-index:2147483000;overflow:auto;background:#0b1224;color:#f4f1e8;padding:calc(20px + env(safe-area-inset-top)) 18px 40px'; document.body.append(box); menu(); };
+  $('libList').parentNode.insertBefore(open, $('libList'));
 })();
 })();
 </script>
