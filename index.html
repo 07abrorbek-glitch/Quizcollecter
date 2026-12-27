@@ -7141,5 +7141,75 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigat
   })(0);
 })();
 </script>
+<style>
+/* ===== Doska: ixcham qator (tik) va ustun (yotiq) ===== */
+html #sheet#sheet #paperScroll{overflow:hidden auto!important;cursor:auto;padding:8px 10px!important}
+html #sheet#sheet #paperScroll,html #sheet#sheet #paperScroll *{touch-action:pan-x pan-y!important}
+html #sheet#sheet#sheet #paperBody{--fs:18px;display:block!important;height:auto!important;column-count:auto!important;column-width:auto!important;padding:0 0 44px}
+html #sheet#sheet#sheet.cols #paperScroll{overflow:auto hidden!important}
+html #sheet#sheet#sheet.cols #paperBody{height:100%!important;column-width:230px!important;column-gap:18px!important;column-fill:auto!important;column-rule:1px solid #c5d0e3!important;padding:0}
+html #sheet#sheet#sheet #paperBody :is(.fx,.fx.off,.fx.on,.me){display:block!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;opacity:1!important;margin:0 0 6px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;transform:none!important;width:auto!important;break-inside:auto}
+html #sheet#sheet#sheet #paperBody :is(.fx,.me,.fx :not(svg,svg *)){font-family:'Manrope',system-ui,sans-serif!important;font-size:var(--fs)!important;line-height:1.35!important;letter-spacing:0!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;opacity:1!important;-webkit-line-clamp:unset!important;color:#0b1530!important;-webkit-text-fill-color:#0b1530!important}
+html #sheet#sheet#sheet #paperBody .fx::before,html #sheet#sheet#sheet #paperBody .fx::after,html #sheet#sheet#sheet #paperBody .sticky-note::before,html #sheet#sheet#sheet #paperBody .variant-card::before,html #sheet#sheet#sheet #paperBody .variant-card::after{display:none!important}
+html #sheet#sheet#sheet #paperBody .bp-qcard{padding:0 0 5px!important;border-bottom:2px solid #2f6bff!important}
+html #sheet#sheet#sheet #paperBody .bp-qcard .q{font-weight:800!important}
+html #sheet#sheet#sheet #paperBody .step{position:relative;padding:0 0 0 22px!important}
+html #sheet#sheet#sheet #paperBody .step .n{position:absolute;left:0;top:2px;width:17px!important;height:17px!important;font-size:11px!important;line-height:15px!important;font-weight:800!important;text-align:center;border:1px solid #8a5a00!important;border-radius:50%!important;background:#fff0bd!important;color:#3d2800!important;-webkit-text-fill-color:#3d2800!important}
+html #sheet#sheet#sheet #paperBody .variant-card{padding:0!important}
+html #sheet#sheet#sheet #paperBody .vc-title{margin:4px 0 2px!important;padding:0!important;border:0!important;font-weight:800!important}
+html #sheet#sheet#sheet #paperBody .vc-list{gap:3px!important}
+html #sheet#sheet#sheet #paperBody .vc-item.ok .vt{color:#07603a!important;-webkit-text-fill-color:#07603a!important;font-weight:700!important}
+html #sheet#sheet#sheet #paperBody .vc-item.bad .vt{color:#a01225!important;-webkit-text-fill-color:#a01225!important}
+html #sheet#sheet#sheet #paperBody .vc-item .vl{color:#0b1530!important;-webkit-text-fill-color:#0b1530!important;font-size:11px!important;height:18px;min-width:18px}
+html #sheet#sheet#sheet #paperBody .sticky-wrap{padding:0!important}
+html #sheet#sheet#sheet #paperBody .sticky-note{padding:2px 0 2px 8px!important;background:none!important;box-shadow:none!important;border:0!important;border-left:4px solid #e3a81c!important;border-radius:0!important;transform:none!important}
+html #sheet#sheet#sheet #paperBody .sn-label{margin:0!important;padding:0!important;font-weight:800!important}
+html #sheet#sheet#sheet #paperBody .draw{display:block;margin:0 0 6px!important;padding:0!important;border:0!important;background:none!important;overflow:hidden;break-inside:avoid}
+html #sheet#sheet#sheet #paperBody .draw svg{width:100%!important;height:auto!important;max-height:22vh!important}
+html #sheet#sheet#sheet.land #paperBody .draw svg{max-height:34vw!important}
+#sheet#sheet #livePen svg{transform:scale(.7);transform-origin:25.6px 59px}
+</style>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), sheet = $('sheet'), body = $('paperBody'), sc = $('paperScroll');
+  if(!sheet || !body || !sc) return;
+  let queued = false;
+  /* chizmadagi tashqi ramka va bo'sh joyni olib tashlaydi */
+  function trim(){
+    body.querySelectorAll('.draw svg').forEach(svg => {
+      const v = svg.viewBox.baseVal; if(!v || !v.width || !svg.getClientRects().length) return;
+      const w = v.width, h = v.height;
+      const boxes = [...svg.querySelectorAll('rect,line,path,circle,ellipse,polyline,polygon,text')].filter(e => !e.closest('defs,marker')).map(e => {
+        const r = e.getBBox();
+        if(e.tagName === 'rect' && r.width > w * .65 && r.height > h * .65){ e.style.display = 'none'; return null; }
+        return r;
+      }).filter(r => r && (r.width || r.height) && !e_transformed(svg));
+      if(!boxes.length) return;
+      const x = Math.min(...boxes.map(r => r.x)) - 10, y = Math.min(...boxes.map(r => r.y)) - 10;
+      const x2 = Math.max(...boxes.map(r => r.x + r.width)) + 10, y2 = Math.max(...boxes.map(r => r.y + r.height)) + 10;
+      svg.setAttribute('viewBox', [x, y, x2 - x, y2 - y].join(' '));
+    });
+  }
+  /* ichida transform bo'lsa, o'lchov noto'g'ri chiqadi: qirqmaymiz */
+  function e_transformed(svg){ return !!svg.querySelector('[transform]'); }
+  const over = cols => cols ? sc.scrollWidth > sc.clientWidth + 1 : sc.scrollHeight > sc.clientHeight + 1;
+  function fit(){
+    queued = false;
+    if(!sc.clientHeight) return;
+    const cols = sheet.classList.contains('land') || innerWidth > innerHeight;
+    sheet.classList.toggle('cols', cols);
+    trim();
+    let s = 18; body.style.setProperty('--fs', s + 'px');
+    while(s > 14 && over(cols)) body.style.setProperty('--fs', (--s) + 'px');
+    const nib = body.querySelector('.fx.on .nib');
+    if(nib && over(cols)) nib.scrollIntoView({block:'nearest', inline:'nearest'});
+  }
+  const later = () => { if(!queued){ queued = true; requestAnimationFrame(fit); } };
+  new MutationObserver(later).observe(body, {childList:true, subtree:true, characterData:true});
+  new MutationObserver(later).observe(sheet, {attributes:true, attributeFilter:['hidden']});
+  addEventListener('resize', later);
+  $('bpRotBtn')?.addEventListener('click', () => setTimeout(later, 80));
+})();
+</script>
 </body>
 </html>
