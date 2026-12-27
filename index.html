@@ -7035,21 +7035,45 @@ async function importShared(code){
   async function play(code){
     screen('Yuklanmoqda…');
     try{
-      const a = auth(), qs = await rpc('start_contest', {...a, p_code:code}), ans = [];
+      const a = auth(), qs = await rpc('start_contest', {...a, p_code:code});
+      const end = Date.now() + 1000 * await rpc('contest_left', {...a, p_code:code});
+      /* holat telefonda saqlanadi: qayta kirganda o'sha savoldan davom etadi */
+      const key = 'arena_' + (code || 'week'), sig = qs.length + '|' + qs.map(x => x.q).join('|');
+      let st = null; try{ st = JSON.parse(store.get(key)); }catch(e){}
+      if(!st || st.sig !== sig) st = {sig, order:qs.map((x,i) => [Math.random(), i]).sort((x,y) => x[0]-y[0]).map(x => x[1]), i:0, ans:qs.map(() => null), leaves:0, until:0};
+      const save = () => store.set(key, JSON.stringify(st));
+      const clock = el('p'); clock.style.cssText = 'font-size:20px;font-weight:800';
+      const warn = el('p');
+      const secs = t => Math.max(0, Math.ceil((t - Date.now()) / 1000));
+      const paint = () => clock.textContent = '⏱ Savol: ' + secs(st.until) + ' s · Jami: ' + Math.floor(secs(end) / 60) + ':' + String(secs(end) % 60).padStart(2, '0');
+      let sent = false, tick = 0;
       const send = async () => {
+        sent = true; clearInterval(tick); document.removeEventListener('visibilitychange', away);
         screen('Yuborilmoqda…');
         try{
-          const r = await rpc('finish_contest', {...a, p_code:code, p_answers:ans});
+          const r = await rpc('finish_contest', {...a, p_code:code, p_answers:st.ans});
           screen('Natija: ' + r.score + '/' + r.total);
           btn('Reytingni ko\'rish', () => board(code));
         }catch(e){ screen('Yuborilmadi'); add('p', e.message); btn('Qayta yuborish', send); }
       };
-      const ask = i => {
-        if(i >= qs.length) return send();
-        screen((i+1) + '/' + qs.length); add('p', qs[i].q);
-        qs[i].options.map(o => [Math.random(), o]).sort((x,y) => x[0]-y[0]).forEach(([,o]) => btn(o, () => { ans.push(o); ask(i+1); }));
+      const ask = () => {
+        if(st.i >= qs.length || st.leaves >= 3 || !secs(end)) return send();
+        const n = st.order[st.i];
+        if(!st.until) st.until = Date.now() + 60000;
+        save();
+        screen((st.i+1) + '/' + qs.length); paint(); box.append(clock, warn); add('p', qs[n].q);
+        qs[n].options.map(o => [Math.random(), o]).sort((x,y) => x[0]-y[0]).forEach(([,o]) => btn(o, () => { st.ans[n] = o; next(); }));
       };
-      ask(0);
+      const next = () => { st.i++; st.until = 0; ask(); };
+      function away(){
+        if(!document.hidden || sent) return;
+        st.leaves++; save();
+        warn.textContent = '⚠️ Ilovadan chiqdingiz: ' + st.leaves + '/3. Uchinchisida test yakunlanadi.';
+        if(st.leaves >= 3) send();
+      }
+      document.addEventListener('visibilitychange', away);
+      ask();
+      if(!sent) tick = setInterval(() => { paint(); if(!secs(end)) send(); else if(!secs(st.until)) next(); }, 500);
     }catch(e){ fail(e); }
   }
   const open = el('button', 'btn quiet', '🏆 Musobaqa va reyting'); open.type = 'button';
