@@ -7028,7 +7028,7 @@ async function importShared(code){
       const rows = await rpc('board', {p_code:code});
       screen(code ? 'Bellashuv natijalari' : 'Haftalik reyting');
       if(!rows.length) add('p', 'Hali natija yo\'q.');
-      rows.forEach((r, i) => add('p', (i+1) + '. ' + r.name + ' — ' + r.score + '/' + r.total + ' (' + r.sec + ' s)'));
+      rows.forEach((r, i) => add('p', (i+1) + '. ' + r.name + ' — ' + r.score + '/' + r.total + ' (' + Math.floor(r.sec / 60) + ':' + String(r.sec % 60).padStart(2, '0') + ')'));
       btn('Orqaga', menu);
     }catch(e){ fail(e); }
   }
