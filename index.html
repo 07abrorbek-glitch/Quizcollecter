@@ -1565,6 +1565,8 @@ body.exam-on>*:not(#exam):not(script):not(style){display:none!important}
     <label style="display:block;margin:6px 0">Ism <input id="pfFn" maxlength="100" style="width:100%;padding:11px;border-radius:12px"></label>
     <label style="display:block;margin:6px 0">Familiya <input id="pfLn" maxlength="100" style="width:100%;padding:11px;border-radius:12px"></label>
     <label style="display:block;margin:6px 0">Universitet <input id="pfUn" maxlength="100" style="width:100%;padding:11px;border-radius:12px"></label>
+    <label style="display:block;margin:6px 0">Soha <input id="pfSo" maxlength="100" style="width:100%;padding:11px;border-radius:12px"></label>
+    <label style="display:block;margin:6px 0">Kurs <select id="pfKr" style="width:100%;padding:11px;border-radius:12px"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
     <p class="hint" id="pfStat"></p>
 
     <hr class="sec-div">
@@ -2817,6 +2819,7 @@ function renderLibrary(){
       };
       if(st.nG > 1) addItem('Guruhlarni tanlash', () => openGroupSheet(t));
       addItem('Tahrirlash', () => openEditor(t));
+      addItem('Ulashish', () => shareTest(t));
       addItem('Qaytadan boshlash', async () => {
         if(await uiConfirm((st.nG > 1 ? (st.g + 1) + '-guruh' : 'Test') + " jarayoni 0 ga tushadi. Davom etilsinmi?")) startTest(t, st.g, true);
       });
@@ -6687,7 +6690,7 @@ setCount(10);
 renderTutorHist();
 refreshKeyNote();
 refreshGen();
-Promise.all([loadTests(), loadWrittenData()]).then(() => { refreshWrittenBadges(); renderLibrary(); show(tests.length ? 'sc-library' : 'sc-upload'); });
+Promise.all([loadTests(), loadWrittenData()]).then(() => { refreshWrittenBadges(); renderLibrary(); show(tests.length ? 'sc-library' : 'sc-upload'); const sp = window.Telegram?.WebApp?.initDataUnsafe?.start_param; if(sp && /^[a-f0-9]{10}$/.test(sp)) importShared(sp); });
 if(!getKey()) setTimeout(openSettings, 420);
 
 /* v15: yangi imkoniyatlar */
@@ -6784,9 +6787,9 @@ renderWrEvaluation = function(q, ev, mode){
 })();
 
 /* ===== Profil (sozlamalar ichida) ===== */
-[['pfFn','reg_fn'],['pfLn','reg_ln'],['pfUn','reg_un']].forEach(([id,k]) => { $(id).value = store.get(k) || ''; $(id).onchange = () => { if($(id).value.trim()) store.set(k, $(id).value.trim()); }; });
+[['pfFn','reg_fn'],['pfLn','reg_ln'],['pfUn','reg_un'],['pfSo','reg_so'],['pfKr','reg_kr']].forEach(([id,k]) => { $(id).value = store.get(k) || ''; $(id).onchange = () => { const v = $(id).value.trim(), f = k.slice(4), L = (v.match(/\p{L}/gu) || []).join('').toLowerCase(); if(f === 'kr' || (L.length >= 2 && new Set(L).size > 1 && !/[_*=+\/\\|<>@#$%^&!?;:]/.test(v) && (!['fn','ln'].includes(f) || !/[.,\d]/.test(v)))) store.set(k, v); else $(id).value = store.get(k) || ''; }; });
 $('btnSettings').addEventListener('click', () => {
-  ['pfFn','pfLn','pfUn'].forEach((id, n) => $(id).value = store.get(['reg_fn','reg_ln','reg_un'][n]) || '');
+  ['pfFn','pfLn','pfUn','pfSo','pfKr'].forEach((id, n) => $(id).value = store.get(['reg_fn','reg_ln','reg_un','reg_so','reg_kr'][n]) || '');
   const st = tests.map(getTestStats);
   $('pfStat').textContent = 'Testlar: ' + tests.length + ' · Xato savollar: ' + st.reduce((a, x) => a + x.missedCount, 0) + '\n' + exStatsText();
   $('pfStat').style.whiteSpace = 'pre-line';
@@ -6846,12 +6849,18 @@ $('btnSettings').addEventListener('click', () => {
 
 /* ================= Majburiy sozlash (setup v2) ================= */
 (function(){
-const VER = 'v3';
+const VER = 'v4';
+/* kamida 2 ta harf; faqat harf, raqam va nomlarda uchraydigan belgilar; bir xil harf takrori emas */
+const regOk = (k, v) => { v = String(v || '').trim(); if(k === 'kr') return /^[1-6]$/.test(v);
+  const letters = (v.match(/\p{L}/gu) || []).join('').toLowerCase();
+  const allowed = (k === 'fn' || k === 'ln') ? /^[\p{L}\p{M} '’‘`-]+$/u : /^[\p{L}\p{M}\d '’‘`"«»().,№-]+$/u;
+  return allowed.test(v) && letters.length >= 2 && new Set(letters).size > 1; };
+const REG = ['fn','ln','un','so','kr'];
 const LOG_URL = 'https://quiz-bot.07abrorbek.workers.dev/app'; // ixtiyoriy: Apps Script Web App manzili (foydalanuvchilar ro'yxati)
 const T = {
-uz:{h:"Ro'yxatdan o'tish",fn:'Ism',ln:'Familiya',un:'Universitet nomi',all:"Ism, familiya va universitetni kiriting.",priv:"Ism, familiya, universitet va Telegram ma'lumotlari ilova egasiga yuborilishi mumkin. API kalit yuborilmaydi.",ok:'Tushunarli, boshlash',gh:'Bot qanday ishlaydi',g:['Yaratish: PDF yoki DOCX yuklang, AI undan test tuzadi','Kutubxona: saqlangan testlarni oching va ishlang','Aqlli qalam: xato javobni doskada tushuntiradi','Yozma ish: yozgan javobingizni tekshiradi','Lug\\\'at: so\\\'z qidiring va saqlang'],lang:'Til (interfeys va AI javoblari)',th:"Mavzu (qulay o'qish muhiti)",img:"Fon rasmi (ixtiyoriy)",pick:"Rasm tanlang",key:'Gemini API kaliti (majburiy, AI va ovoz uchun)',how:"Kalitni Google AI Studio'dan oling",save:'Saqlash va boshlash',need:"Gemini kalitini to'liq kiriting.",bad:'Kalit qabul qilinmadi. Tekshirib qayta kiriting.',wait:'Tekshirilmoqda...'},
-ru:{h:'Регистрация',fn:'Имя',ln:'Фамилия',un:'Название университета',all:'Введите имя, фамилию и университет.',ok:'Понятно, начать',priv:'Имя, фамилия, университет и данные Telegram могут отправляться владельцу приложения. API-ключ не отправляется.',gh:'Как работает бот',g:['Создать: загрузите PDF или DOCX, ИИ составит тест','Библиотека: открывайте и проходите сохранённые тесты','Умное перо: объясняет ошибку на доске','Письменная работа: проверяет ваш ответ','Словарь: ищите и сохраняйте слова'],lang:'Язык (интерфейс и ответы ИИ)',th:'Тема (удобная обстановка для учёбы)',img:"Фон (необязательно)",pick:"Выберите фото",key:'Ключ Gemini API (обязательно, для ИИ и озвучки)',how:"Получить ключ в Google AI Studio",save:'Сохранить и начать',need:'Введите ключ Gemini полностью.',bad:'Ключ не принят. Проверьте и введите снова.',wait:'Проверка...'},
-en:{h:'Registration',fn:'First name',ln:'Last name',un:'University',all:'Enter your first name, last name and university.',ok:'Got it, start',priv:'Your name, university and Telegram data may be sent to the app owner. The API key is not sent.',gh:'How the bot works',g:['Create: upload a PDF or DOCX and AI makes a test','Library: open and take your saved tests','Smart pen: explains a wrong answer on a board','Written work: checks your answer','Dictionary: search and save words'],lang:'Language (interface and AI replies)',th:'Theme (a comfortable study space)',img:"Background (optional)",pick:"Choose a picture",key:'Gemini API key (required, for AI and voice)',how:"Get a key from Google AI Studio",save:'Save and start',need:'Enter the full Gemini key.',bad:'The key was rejected. Check it and try again.',wait:'Checking...'}};
+uz:{h:"Ro'yxatdan o'tish",fn:'Ism',ln:'Familiya',un:'Universitet nomi',so:"Soha (yo'nalish)",kr:'Kurs',pick_kr:'Kursni tanlang',all:"Barcha maydonlarni to'liq va to'g'ri to'ldiring:",priv:"Ism, familiya, universitet va Telegram ma'lumotlari ilova egasiga yuborilishi mumkin. API kalit yuborilmaydi.",ok:'Tushunarli, boshlash',gh:'Bot qanday ishlaydi',g:['Yaratish: PDF yoki DOCX yuklang, AI undan test tuzadi','Kutubxona: saqlangan testlarni oching va ishlang','Aqlli qalam: xato javobni doskada tushuntiradi','Yozma ish: yozgan javobingizni tekshiradi','Lug\\\'at: so\\\'z qidiring va saqlang'],lang:'Til (interfeys va AI javoblari)',th:"Mavzu (qulay o'qish muhiti)",img:"Fon rasmi (ixtiyoriy)",pick:"Rasm tanlang",key:'Gemini API kaliti (majburiy, AI va ovoz uchun)',how:"Kalitni Google AI Studio'dan oling",save:'Saqlash va boshlash',need:"Gemini kalitini to'liq kiriting.",bad:'Kalit qabul qilinmadi. Tekshirib qayta kiriting.',wait:'Tekshirilmoqda...'},
+ru:{h:'Регистрация',fn:'Имя',ln:'Фамилия',un:'Название университета',so:'Направление',kr:'Курс',pick_kr:'Выберите курс',all:'Заполните все поля полностью и правильно:',ok:'Понятно, начать',priv:'Имя, фамилия, университет и данные Telegram могут отправляться владельцу приложения. API-ключ не отправляется.',gh:'Как работает бот',g:['Создать: загрузите PDF или DOCX, ИИ составит тест','Библиотека: открывайте и проходите сохранённые тесты','Умное перо: объясняет ошибку на доске','Письменная работа: проверяет ваш ответ','Словарь: ищите и сохраняйте слова'],lang:'Язык (интерфейс и ответы ИИ)',th:'Тема (удобная обстановка для учёбы)',img:"Фон (необязательно)",pick:"Выберите фото",key:'Ключ Gemini API (обязательно, для ИИ и озвучки)',how:"Получить ключ в Google AI Studio",save:'Сохранить и начать',need:'Введите ключ Gemini полностью.',bad:'Ключ не принят. Проверьте и введите снова.',wait:'Проверка...'},
+en:{h:'Registration',fn:'First name',ln:'Last name',un:'University',so:'Field of study',kr:'Year',pick_kr:'Choose your year',all:'Fill in every field fully and correctly:',ok:'Got it, start',priv:'Your name, university and Telegram data may be sent to the app owner. The API key is not sent.',gh:'How the bot works',g:['Create: upload a PDF or DOCX and AI makes a test','Library: open and take your saved tests','Smart pen: explains a wrong answer on a board','Written work: checks your answer','Dictionary: search and save words'],lang:'Language (interface and AI replies)',th:'Theme (a comfortable study space)',img:"Background (optional)",pick:"Choose a picture",key:'Gemini API key (required, for AI and voice)',how:"Get a key from Google AI Studio",save:'Save and start',need:'Enter the full Gemini key.',bad:'The key was rejected. Check it and try again.',wait:'Checking...'}};
 let box;
 function open(){
   if(box) return;
@@ -6861,14 +6870,15 @@ function open(){
   box.style.cssText = 'position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#0b1224;color:#f4f1e8;padding:calc(20px + env(safe-area-inset-top)) 18px 40px';
   document.body.appendChild(box);
   [...document.body.children].forEach(e => { if(e !== box) e.inert = true; });
-  draw({lang:LANG(), theme:store.get('theme')||'night', key:store.get('gemini_key')||'', fn:store.get('reg_fn')||(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.first_name)||'', ln:store.get('reg_ln')||'', un:store.get('reg_un')||''});
+  draw({lang:LANG(), theme:store.get('theme')||'night', key:store.get('gemini_key')||'', fn:store.get('reg_fn')||(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.first_name)||'', ln:store.get('reg_ln')||'', un:store.get('reg_un')||'', so:store.get('reg_so')||'', kr:store.get('reg_kr')||''});
 }
 function draw(v){
   const t = T[v.lang] || T.uz;
   const inp = 'display:block;width:100%;box-sizing:border-box;margin:6px 0 16px;padding:12px;border-radius:10px;border:1px solid #6b7391;background:#fff;color:#111;font-size:16px';
   const opt = (o,c) => o.map(([a,b]) => `<option value="${a}"${a===c?' selected':''}>${b}</option>`).join('');
   box.innerHTML = `<div class="su-card" style="max-width:480px;margin:auto;line-height:1.5"><h2>${t.h}</h2>
-  ${['fn','ln','un'].map(k=>`<label>${t[k]}<input id="su_${k}" maxlength="100" style="${inp}"></label>`).join('')}
+  ${['fn','ln','un','so'].map(k=>`<label>${t[k]}<input id="su_${k}" maxlength="100" style="${inp}"></label>`).join('')}
+  <label>${t.kr}<select id="su_kr" style="${inp}">${opt([['',t.pick_kr],['1','1'],['2','2'],['3','3'],['4','4'],['5','5'],['6','6']],v.kr)}</select></label>
   <label>${t.lang}<select id="suLang" style="${inp}">${opt([['uz',"O'zbekcha"],['ru','Русский'],['en','English']],v.lang)}</select></label>
   <label>${t.th}<select id="suTheme" style="${inp}">${opt([['night','Flins Gold'],['pearl','Liquid Glass']],v.theme === 'night' ? 'night' : 'pearl')}</select></label>
   <div>${t.img}</div><label style="${inp};text-align:center;cursor:pointer"><span id="suName">${t.pick}</span><input id="suFile" type="file" accept="image/*" hidden></label>
@@ -6880,14 +6890,15 @@ function draw(v){
   const q = id => box.querySelector('#'+id);
   const preview = th => { document.documentElement.dataset.theme = th; };
   preview(q('suTheme').value); q('suTheme').onchange = () => preview(q('suTheme').value);
-  q('suKey').value = v.key; ['fn','ln','un'].forEach(k => q('su_'+k).value = v[k]);
+  q('suKey').value = v.key; REG.forEach(k => q('su_'+k).value = v[k]);
   q('suLink').onclick = e => { e.preventDefault(); openLink('https://aistudio.google.com/apikey'); };
   q('suFile').onchange = e => { const f = e.target.files[0]; if(f) q('suName').textContent = f.name; };
-  const read = () => ({lang:q('suLang').value, theme:q('suTheme').value, key:q('suKey').value.trim(), fn:q('su_fn').value.trim(), ln:q('su_ln').value.trim(), un:q('su_un').value.trim()});
+  const read = () => ({lang:q('suLang').value, theme:q('suTheme').value, key:q('suKey').value.trim(), fn:q('su_fn').value.trim(), ln:q('su_ln').value.trim(), un:q('su_un').value.trim(), so:q('su_so').value.trim(), kr:q('su_kr').value});
   q('suLang').onchange = () => { const f = q('suFile'); draw(read()); if(f.files[0]){ q('suFile').replaceWith(f); q('suName').textContent = f.files[0].name; } };
   q('suSave').onclick = async () => {
     const d = read(), err = q('suErr'), btn = q('suSave');
-    if(!d.fn || !d.ln || !d.un){ err.textContent = t.all; return; }
+    const bad = REG.filter(k => !regOk(k, d[k]));
+    if(bad.length){ err.textContent = t.all + ' ' + bad.map(k => t[k]).join(', '); q('su_'+bad[0]).focus(); return; }
     if(d.key.length < 20 || /\s/.test(d.key)){ err.textContent = t.need; return; }
     btn.disabled = true; err.textContent = t.wait;
     try{
@@ -6899,7 +6910,7 @@ function draw(v){
       const bg = f ? await compressImage(f) : null;
       if(bg){ await WallDB.set(bg); applyFlinsStyle(bg); }
     }catch(e){}
-    store.set('lang', d.lang); store.set('theme', d.theme); store.set('gemini_key', d.key); ['fn','ln','un'].forEach(k => store.set('reg_'+k, d[k])); store.set('show_guide', '1'); store.set('priv_seen', '1');
+    store.set('lang', d.lang); store.set('theme', d.theme); store.set('gemini_key', d.key); REG.forEach(k => store.set('reg_'+k, d[k])); store.set('show_guide', '1'); store.set('priv_seen', '1');
     if(store.set('setup_version', VER)) return location.reload();
     [...document.body.children].forEach(e => e.inert = false);
     applyTheme(d.theme); refreshKeyNote(); box.remove(); box = null; guide();
@@ -6914,17 +6925,68 @@ function guide(){
   g.querySelector('button').onclick = () => { store.del('show_guide'); g.remove(); };
   document.body.appendChild(g);
 }
-const need = () => store.get('setup_version') !== VER || !getKey();
+const need = () => store.get('setup_version') !== VER || !getKey() || REG.some(k => !regOk(k, store.get('reg_'+k)));
 if(need()) open();
 else {
   if(store.get('show_guide')) guide();
-  const send = () => { if(LOG_URL) fetch(LOG_URL, {method:'POST', mode:'no-cors', body:JSON.stringify({initData:(tg&&tg.initData)||'', ism:store.get('reg_fn'), familiya:store.get('reg_ln'), uni:store.get('reg_un')})}).catch(()=>{}); };
+  const send = () => { if(LOG_URL) fetch(LOG_URL, {method:'POST', mode:'no-cors', body:JSON.stringify({initData:(tg&&tg.initData)||'', ism:store.get('reg_fn'), familiya:store.get('reg_ln'), uni:store.get('reg_un'), soha:store.get('reg_so'), kurs:store.get('reg_kr')})}).catch(()=>{}); };
   if(store.get('priv_seen')) send();
   else uiAlert((T[LANG()] || T.uz).priv, 'ℹ️').then(() => { store.set('priv_seen', '1'); send(); });
 }
 ['keyDel','setSave'].forEach(id => $(id).addEventListener('click', () => { if(!getKey()){ closeSettings(); open(); } }));
 })();
 
+/* Test ulashish (Supabase) */
+const SB_URL = 'https://vmhanxkjermalphlugxz.supabase.co';
+const SB_KEY = 'sb_publishable_UkJu1e7UU8aFSSLByawcMQ_TUYqGI9V';
+const APP_LINK = ''; // masalan: https://t.me/bot_nomi/app_nomi
+
+async function sbRpc(fn, body){
+  const r = await fetch(SB_URL + '/rest/v1/rpc/' + fn, {method:'POST', headers:{apikey:SB_KEY, 'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  if(!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+async function shareTest(t){
+  try{
+    toast('Yuklanmoqda…');
+    const code = await sbRpc('share_test', {p_name:t.name, p_questions:t.questions, p_size:t.size || 20});
+    if(APP_LINK && tg && tg.openTelegramLink){
+      const link = APP_LINK + '?startapp=' + code;
+      tg.openTelegramLink('https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(t.name));
+      return;
+    }
+    let copied = false;
+    try{ await navigator.clipboard.writeText(code); copied = true; }catch(e){}
+    uiAlert('Test kodi: ' + code + (copied ? ' (nusxalandi)' : '') + '. Do\'stingiz Kutubxonada «Kod bilan test ochish» tugmasiga shu kodni yozsin.');
+  }catch(e){ uiAlert('Ulashib bo\'lmadi. Internetni va Supabase sozlamasini tekshiring. ' + e.message); }
+}
+/* Begona matndagi HTML teglarini zararsizlantirish */
+const sbClean = v => typeof v === 'string' ? v.replace(/</g,'＜').replace(/>/g,'＞')
+  : Array.isArray(v) ? v.map(sbClean)
+  : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k,x]) => [k, sbClean(x)])) : v;
+
+async function importShared(code){
+  code = String(code || '').trim().toLowerCase();
+  if(!/^[a-f0-9]{10}$/.test(code)){ uiAlert('Kod 10 ta belgidan iborat bo\'lishi kerak.'); return; }
+  const id = 'sh_' + code;
+  if(tests.some(t => t.id === id)){ show('sc-library'); toast('Bu test kutubxonangizda bor.'); return; }
+  try{
+    const d = await sbRpc('get_shared_test', {p_code:code});
+    const qs = d && Array.isArray(d.questions) ? sbClean(d.questions).filter(q => q && typeof q.q === 'string' && Array.isArray(q.options) && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length) : [];
+    if(!qs.length){ uiAlert('Bu kod bo\'yicha test topilmadi.'); return; }
+    if(await addTest(id, sbClean(String(d.name || 'Ulashilgan test')), qs, +d.size || 20)){ renderLibrary(); show('sc-library'); toast('Test qo\'shildi.'); }
+  }catch(e){ uiAlert('Testni ochib bo\'lmadi. ' + e.message); }
+}
+(function(){
+  const list = $('libList');
+  const wrap = el('div'); wrap.style.cssText = 'display:flex;gap:8px;margin:0 0 12px';
+  const inp = el('input'); inp.placeholder = 'Test kodi'; inp.maxLength = 10; inp.setAttribute('aria-label','Test kodi');
+  inp.style.cssText = 'flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid #888;background:#fff;color:#111;font-size:16px';
+  const btn = el('button', null, 'Kod bilan test ochish'); btn.type = 'button';
+  btn.style.cssText = 'padding:12px;border-radius:12px;border:0;background:#e8c46a;color:#1b1400;font-weight:700';
+  btn.onclick = () => importShared(inp.value);
+  wrap.append(inp, btn); list.parentNode.insertBefore(wrap, list);
+})();
 })();
 </script>
 <script>
