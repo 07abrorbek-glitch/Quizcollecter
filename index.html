@@ -2358,6 +2358,7 @@ function showWrongFeedback(q, chosen){
 
 function choose(idx){
   if(S.locked) return; S.locked = true;
+  (S.picks || (S.picks = {}))[S.run + ':' + S.i] = idx;
   $('btnNextTest').hidden = true;
   const run = S.run;
   const q = S.quiz[S.i];
@@ -7121,6 +7122,29 @@ async function importShared(code){
     draw(); document.body.append(box);
   };
   $('libList').parentNode.insertBefore(lib, $('libList'));
+  /* Oldingi savollar faqat ko'rish uchun: ball va jarayon o'zgarmaydi */
+  const prev = el('button', 'btn quiet', '← Oldingi test'); prev.type = 'button';
+  const next = $('btnNextTest'), row = el('div'); row.style.cssText = 'display:flex;gap:10px;margin-top:12px';
+  next.parentNode.insertBefore(row, next); row.append(prev, next);
+  [prev, next].forEach(b => b.style.cssText = 'flex:1;min-width:0;width:auto;margin:0;padding-left:6px;padding-right:6px;white-space:nowrap');
+  prev.onclick = () => {
+    let n = S.i - 1; if(n < 0) return;
+    const box = el('div'); box.id = 'arena';
+    box.style.cssText = 'position:fixed;inset:0;z-index:2147483000;overflow:auto;padding:calc(20px + env(safe-area-inset-top)) 18px 40px';
+    box.style.background = getComputedStyle(document.body).background;
+    const button = (t, fn) => { const b = el('button', 'btn quiet', t); b.type = 'button'; b.onclick = fn; return b; };
+    const draw = () => {
+      box.textContent = '';
+      const q = S.quiz[n], pick = (S.picks || {})[S.run + ':' + n];
+      box.append(el('h2', null, (n + 1) + ' / ' + S.quiz.length), el('p', null, q.q));
+      q.options.forEach((t, k) => box.append(el('p', null, (k === q.answer ? '✅ ' : k === pick ? '❌ ' : '▫️ ') + t)));
+      if(n > 0) box.append(button('← Yana oldingisi', () => { n--; draw(); }));
+      if(n < S.i - 1) box.append(button('Keyingisi →', () => { n++; draw(); }));
+      box.append(button('Testga qaytish', () => box.remove()));
+    };
+    draw(); document.body.append(box);
+  };
+  new MutationObserver(() => prev.hidden = !S.i).observe($('qText'), {childList:true, characterData:true, subtree:true});
   new MutationObserver(paint).observe($('qText'), {childList:true, characterData:true, subtree:true});
   paint();
 })();
