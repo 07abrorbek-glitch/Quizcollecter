@@ -7083,6 +7083,47 @@ async function importShared(code){
   open.onclick = () => { box = el('div'); box.id = 'arena'; box.style.cssText = 'position:fixed;inset:0;z-index:2147483000;overflow:auto;padding:calc(20px + env(safe-area-inset-top)) 18px 40px'; box.style.background = getComputedStyle(document.body).background; if(getComputedStyle(document.body).backgroundColor === 'rgba(0, 0, 0, 0)') box.style.backgroundColor = 'var(--bg)'; document.body.append(box); menu(); };
   $('libList').parentNode.insertBefore(open, $('libList'));
 })();
+/* Saqlangan savollar */
+(function(){
+  const load = () => { try{ return JSON.parse(store.get('bookmarks')) || []; }catch(e){ return []; } };
+  const mark = el('button', 'btn quiet'); mark.type = 'button'; mark.style.cssText = 'width:100%;margin-top:12px';
+  $('opts').parentNode.insertBefore(mark, $('feedback'));
+  const lib = el('button', 'btn quiet'); lib.type = 'button'; lib.style.marginBottom = '10px';
+  const paint = () => {
+    const l = load(), q = S.quiz && S.quiz[S.i];
+    lib.textContent = '⭐ Saqlangan savollar (' + l.length + ')';
+    mark.textContent = q && l.some(x => x.q === q.q) ? '★ Saqlandi (bekor qilish)' : '☆ Savolni saqlash';
+  };
+  mark.onclick = () => {
+    const q = S.quiz[S.i]; if(!q) return;
+    let l = load();
+    if(l.some(x => x.q === q.q)) l = l.filter(x => x.q !== q.q);
+    else l.push({q:q.q, a:q.options[q.answer], test:S.test ? S.test.name : ''});
+    store.set('bookmarks', JSON.stringify(l)); paint();
+  };
+  lib.onclick = () => {
+    const box = el('div'); box.id = 'arena';
+    box.style.cssText = 'position:fixed;inset:0;z-index:2147483000;overflow:auto;padding:calc(20px + env(safe-area-inset-top)) 18px 40px';
+    box.style.background = getComputedStyle(document.body).background;
+    const draw = () => {
+      box.textContent = '';
+      const close = el('button', 'btn quiet', 'Yopish'); close.type = 'button'; close.onclick = () => { box.remove(); paint(); };
+      box.append(el('h2', null, '⭐ Saqlangan savollar'), close);
+      const l = load();
+      if(!l.length) box.append(el('p', null, 'Hali savol saqlanmagan. Test paytida «Savolni saqlash» ni bosing.'));
+      l.forEach(x => {
+        const del = el('button', 'btn quiet', 'O\'chirish'); del.type = 'button';
+        del.onclick = () => { store.set('bookmarks', JSON.stringify(load().filter(y => y.q !== x.q))); draw(); };
+        const q = el('p', null, x.q); q.style.cssText = 'font-weight:700;margin-top:22px';
+        box.append(q, el('p', null, '✅ ' + x.a), del);
+      });
+    };
+    draw(); document.body.append(box);
+  };
+  $('libList').parentNode.insertBefore(lib, $('libList'));
+  new MutationObserver(paint).observe($('qText'), {childList:true, characterData:true, subtree:true});
+  paint();
+})();
 })();
 </script>
 <script>
